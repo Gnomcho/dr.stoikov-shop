@@ -1,13 +1,13 @@
-import { AnalyticsEvent, getSelectedProductOptions, gql } from '@shopify/hydrogen'
-import { useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router'
-import type { Route } from './+types/product'
-import { ProductGallery } from '~/components/product/product-gallery'
-import { ProductInfoTabs } from '~/components/product/product-info-tabs'
-import { ProductPurchase, variantUrl } from '~/components/product/product-purchase'
-import { pageTitle } from '~/lib/meta'
-import { ProductProvider } from '~/lib/product'
-import { storefrontClientContext } from '~/lib/storefront'
+import { AnalyticsEvent, getSelectedProductOptions, gql } from "@shopify/hydrogen";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { ProductGallery } from "~/components/product/product-gallery";
+import { ProductInfoTabs } from "~/components/product/product-info-tabs";
+import { ProductPurchase, variantUrl } from "~/components/product/product-purchase";
+import { pageTitle } from "~/lib/meta";
+import { ProductProvider } from "~/lib/product";
+import { storefrontClientContext } from "~/lib/storefront";
+import type { Route } from "./+types/product";
 
 const PRODUCT_VARIANT_FRAGMENT = gql(`
   fragment ProductVariantFields on ProductVariant {
@@ -39,7 +39,7 @@ const PRODUCT_VARIANT_FRAGMENT = gql(`
       handle
     }
   }
-`)
+`);
 
 const PRODUCT_QUERY = gql(
   `
@@ -105,7 +105,7 @@ const PRODUCT_QUERY = gql(
     }
   `,
   [PRODUCT_VARIANT_FRAGMENT],
-)
+);
 
 export async function loader({ context, params, request }: Route.LoaderArgs) {
   const { data } = await context.get(storefrontClientContext).graphql(PRODUCT_QUERY, {
@@ -113,53 +113,53 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
       handle: params.handle,
       selectedOptions: getSelectedProductOptions({ searchParams: new URL(request.url).searchParams }),
     },
-  })
+  });
 
-  if (!data?.product) throw new Response('Not Found', { status: 404 })
-  return { product: data.product }
+  if (!data?.product) throw new Response("Not Found", { status: 404 });
+  return { product: data.product };
 }
 
 export function meta({ data }: Route.MetaArgs) {
-  if (!data) return [{ title: pageTitle() }]
-  const { product } = data
-  const title = pageTitle(product.seo.title ?? product.title)
-  const description = product.seo.description ?? product.description
-  const image = product.featuredImage?.url
-  const { amount, currencyCode } = product.priceRange.minVariantPrice
+  if (!data) return [{ title: pageTitle() }];
+  const { product } = data;
+  const title = pageTitle(product.seo.title ?? product.title);
+  const description = product.seo.description ?? product.description;
+  const image = product.featuredImage?.url;
+  const { amount, currencyCode } = product.priceRange.minVariantPrice;
 
   return [
     { title },
-    { name: 'description', content: description },
-    { property: 'og:type', content: 'product' },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: description },
-    ...(image ? [{ property: 'og:image', content: image }] : []),
+    { name: "description", content: description },
+    { property: "og:type", content: "product" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    ...(image ? [{ property: "og:image", content: image }] : []),
     {
-      'script:ld+json': {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "Product",
         name: product.title,
         description,
         image,
-        brand: { '@type': 'Brand', name: product.vendor },
+        brand: { "@type": "Brand", name: product.vendor },
         offers: {
-          '@type': 'Offer',
+          "@type": "Offer",
           price: amount,
           priceCurrency: currencyCode,
           availability: `https://schema.org/${
-            product.selectedOrFirstAvailableVariant?.availableForSale ? 'InStock' : 'OutOfStock'
+            product.selectedOrFirstAvailableVariant?.availableForSale ? "InStock" : "OutOfStock"
           }`,
         },
       },
     },
-  ]
+  ];
 }
 
-type ProductData = Route.ComponentProps['loaderData']['product']
+type ProductData = Route.ComponentProps["loaderData"]["product"];
 
 function ProductViewedTracker({ product }: { product: ProductData }) {
   useEffect(() => {
-    const variant = product.selectedOrFirstAvailableVariant
+    const variant = product.selectedOrFirstAvailableVariant;
     window.Shopify?.analytics?.publish(AnalyticsEvent.PRODUCT_VIEWED, {
       products: [
         {
@@ -173,16 +173,16 @@ function ProductViewedTracker({ product }: { product: ProductData }) {
           sku: variant?.sku,
         },
       ],
-    })
-  }, [product])
+    });
+  }, [product]);
 
-  return null
+  return null;
 }
 
 export default function Product({ loaderData }: Route.ComponentProps) {
-  const { product } = loaderData
-  const navigate = useNavigate()
-  const location = useLocation()
+  const { product } = loaderData;
+  const navigate = useNavigate();
+  const location = useLocation();
 
   // Keyed by product: moving between products reuses this route's element, and the
   // selected image and quantity must not carry over.
@@ -196,17 +196,17 @@ export default function Product({ loaderData }: Route.ComponentProps) {
           result.selectedOptions,
           result.selectedVariant?.product?.handle,
           new URLSearchParams(location.search),
-        )
+        );
         void navigate(url, {
           replace: true,
           preventScrollReset: true,
-          ...(result.status === 'resolved' ? { defaultShouldRevalidate: false } : {}),
-        })
+          ...(result.status === "resolved" ? { defaultShouldRevalidate: false } : {}),
+        });
       }}
     >
       <ProductViewedTracker product={product} />
       <div className="font-sans">
-        <div className="mx-auto grid max-w-[1200px] items-start gap-8 px-5 py-[60px] md:grid-cols-[1.2fr_0.8fr] md:gap-[60px]">
+        <div className="mx-auto grid max-w-300 items-start gap-8 px-5 py-15 md:grid-cols-[1.2fr_0.8fr] md:gap-15">
           <ProductGallery images={product.images.nodes} />
           <div className="pt-2.5">
             <h1 className="mb-5 text-[28px] leading-[1.1] font-bold tracking-[1px] uppercase md:text-[40px]">
@@ -218,5 +218,5 @@ export default function Product({ loaderData }: Route.ComponentProps) {
         <ProductInfoTabs descriptionHtml={product.descriptionHtml} />
       </div>
     </ProductProvider>
-  )
+  );
 }

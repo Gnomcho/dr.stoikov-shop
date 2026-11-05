@@ -1,21 +1,21 @@
-import { cn } from 'cn'
-import { Link } from 'react-router'
-import { paths } from '~/lib/paths'
-import { Eyebrow } from './eyebrow'
+import { cn } from "cn";
+import { Link } from "react-router";
+import { paths } from "~/lib/paths";
+import { Eyebrow } from "./eyebrow";
 
 interface BenefitSectionProps {
-  eyebrow: string
-  title: string
-  description: string
-  bullets: string[]
-  image: string
-  imageAlt: string
+  eyebrow: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  image: string;
+  imageAlt: string;
   /** Puts the image on the left on desktop. */
-  reverse?: boolean
+  reverse?: boolean;
 }
 
 const linkClass =
-  'border-b-2 border-gold/30 pb-1.5 text-xs font-semibold tracking-[1px] text-gold uppercase transition-all duration-300 hover:border-gold hover:pb-2.5 hover:text-white'
+  "border-b-2 border-gold/30 pb-1.5 text-xs font-semibold tracking-[1px] text-gold uppercase transition-all duration-300 hover:border-gold hover:pb-2.5 hover:text-white";
 
 export function BenefitSection({
   eyebrow,
@@ -30,15 +30,13 @@ export function BenefitSection({
     <section className="dark overflow-hidden bg-black py-20 text-white">
       <div
         className={cn(
-          'mx-auto flex max-w-[1200px] flex-col items-center gap-12 px-5 lg:flex-row lg:gap-20',
-          reverse && 'lg:flex-row-reverse',
+          "mx-auto flex max-w-300 flex-col items-center gap-12 px-5 lg:flex-row lg:gap-20",
+          reverse && "lg:flex-row-reverse",
         )}
       >
         <div className="flex-1">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mb-6 text-[clamp(32px,4.5vw,56px)] leading-[1.1] font-normal tracking-[-0.01em]">
-            {title}
-          </h2>
+          <h2 className="mb-6 text-[clamp(32px,4.5vw,56px)] leading-[1.1] font-normal tracking-[-0.01em]">{title}</h2>
           <p className="mb-8 max-w-[90%] text-[clamp(16px,1.25vw,18px)] leading-relaxed font-light tracking-[-0.01em] text-muted-foreground">
             {description}
           </p>
@@ -46,7 +44,7 @@ export function BenefitSection({
             {bullets.map((bullet) => (
               <li
                 key={bullet}
-                className="flex items-start gap-[15px] text-[clamp(14px,1.1vw,16px)] leading-relaxed text-[#e0e0e0]"
+                className="flex items-start gap-3.75 text-[clamp(14px,1.1vw,16px)] leading-relaxed text-[#e0e0e0]"
               >
                 <span aria-hidden className="text-gold">
                   ✦
@@ -69,5 +67,5 @@ export function BenefitSection({
         </div>
       </div>
     </section>
-  )
+  );
 }

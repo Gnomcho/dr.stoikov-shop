@@ -9,15 +9,17 @@ The live site keeps running on its current theme until this is deployed and the 
 
 ## Commands
 
-| Command                | What it does                                                        |
-| ---------------------- | ------------------------------------------------------------------- |
-| `pnpm dev`             | Runs the site locally. Reads the real store, no setup needed.       |
-| `pnpm storybook`       | Component and page explorer on port 6006.                           |
-| `pnpm test`            | Unit tests and every story, in headless Chromium.                   |
-| `pnpm typecheck`       | Types, route types, and every GraphQL query against Shopify's schema. |
-| `pnpm build`           | Production build into `dist/`.                                      |
-| `pnpm preview`         | Builds, then serves it under the Oxygen runtime.                    |
-| `pnpm deploy`          | Deploys to Oxygen (see Going live).                                 |
+| Command          | What it does                                                          |
+| ---------------- | --------------------------------------------------------------------- |
+| `pnpm dev`       | Runs the site locally. Reads the real store, no setup needed.         |
+| `pnpm storybook` | Component and page explorer on port 6006.                             |
+| `pnpm test`      | Unit tests and every story, in headless Chromium.                     |
+| `pnpm typecheck` | Types, route types, and every GraphQL query against Shopify's schema. |
+| `pnpm lint`      | ESLint. `pnpm lint:fix` applies the automatic fixes.                  |
+| `pnpm format`    | Prettier. `pnpm format:check` only reports.                           |
+| `pnpm build`     | Production build into `dist/`.                                        |
+| `pnpm preview`   | Builds, then serves it under the Oxygen runtime.                      |
+| `pnpm deploy`    | Deploys to Oxygen (see Going live).                                   |
 
 First-time setup: `pnpm install`, then `pnpm exec playwright install chromium` for the tests.
 
@@ -47,6 +49,18 @@ cover how the cart looks. To try the cart flow without touching the real store's
 
 `pnpm dev` can log a `__manifest` 500 or "hanging Promise" warning on the first requests after
 starting. It comes from MiniOxygen's dev module loader and doesn't occur in `pnpm preview`.
+
+## Linting and formatting
+
+Prettier formats everything (120 columns) and sorts Tailwind classes. ESLint covers the rest:
+
+- **Tailwind:** `enforce-canonical-classes` gives the same warning as the editor's "can be written as" hint,
+  such as `max-w-[400px]` → `max-w-100`, and `lint:fix` applies it. Unknown and conflicting classes are errors.
+  Arbitrary `rounded-[…]` values are exempt: Tailwind assumes `--radius` is 4px, but `globals.css` sets it to 0, so
+  its suggestions there would change how things look.
+- **Imports:** sorted alphabetically (packages, then `~/`, then relative), and duplicates merged.
+- **React:** the Rules of Hooks and the React Compiler checks (purity, refs, setState in effects, and so on). The
+  compiler itself isn't enabled in the build.
 
 ## Styling
 

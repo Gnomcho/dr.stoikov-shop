@@ -1,21 +1,21 @@
-import { ChevronRight } from 'lucide-react'
-import { Link } from 'react-router'
-import { buttonVariants } from '~/components/ui/button'
-import { storeFile } from '~/lib/images'
-import { paths } from '~/lib/paths'
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router";
+import { buttonVariants } from "~/components/ui/button";
+import { storeFile } from "~/lib/images";
+import { paths } from "~/lib/paths";
 
 const BENEFITS = [
-  'Спира хроничните възпаления',
-  'Мощен имунен бустер',
-  'Дълбока тъканна регенерация',
-  'Максимална бионаличност (3х по-бързо)',
-]
+  "Спира хроничните възпаления",
+  "Мощен имунен бустер",
+  "Дълбока тъканна регенерация",
+  "Максимална бионаличност (3х по-бързо)",
+];
 
 export function HeroSection() {
   return (
     <section className="dark relative overflow-hidden bg-black text-white">
       <img
-        src={storeFile('product-hero.png', 2000)}
+        src={storeFile("product-hero.png", 2000)}
         alt=""
         fetchPriority="high"
         className="absolute inset-0 size-full origin-top scale-105 object-cover object-[77%_top] lg:object-[53%_top]"
@@ -24,21 +24,20 @@ export function HeroSection() {
         aria-hidden
         className="absolute inset-0 bg-black/35 lg:bg-transparent lg:bg-linear-to-r lg:from-black/60 lg:via-black/30 lg:to-black/5"
       />
-      <div className="relative mx-auto flex max-w-[1400px] flex-col items-center px-5 pt-10 pb-10 text-center lg:min-h-[85vh] lg:items-start lg:pb-20 lg:text-left">
-        <div className="animate-in duration-700 fade-in slide-in-from-bottom-5 lg:max-w-[800px]">
+      <div className="relative mx-auto flex max-w-350 flex-col items-center px-5 py-10 text-center lg:min-h-[85vh] lg:items-start lg:pb-20 lg:text-left">
+        <div className="animate-in duration-700 slide-in-from-bottom-5 fade-in lg:max-w-200">
           <h1 className="mb-6 text-[clamp(30px,4.5vw,48px)] leading-[1.1] font-normal tracking-[-0.01em]">
             Клетъчна регенерация и имунен щит
             <br />
             <span className="text-gold italic">от ново поколение.</span>
           </h1>
           <p className="mb-8 text-[clamp(18px,1.3vw,20px)] leading-relaxed font-light text-[#e0e0e0] lg:max-w-[90%]">
-            Клинично формулиран протокол за възстановяване на кожата, контрол на възпаленията и
-            дълголетие.
+            Клинично формулиран протокол за възстановяване на кожата, контрол на възпаленията и дълголетие.
           </p>
-          <ul className="mx-auto mb-[260px] flex w-fit flex-col gap-3 text-left lg:mx-0 lg:mb-10">
+          <ul className="mx-auto mb-65 flex w-fit flex-col gap-3 text-left lg:mx-0 lg:mb-10">
             {BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-center gap-3 text-lg font-light">
-                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-gold text-black">
+                <span className="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gold text-black">
                   <ChevronRight aria-hidden className="size-4" />
                 </span>
                 {benefit}
@@ -47,7 +46,7 @@ export function HeroSection() {
           </ul>
           <Link
             to={paths.deflamax}
-            className={buttonVariants({ variant: 'cta', size: 'cta', className: 'lg:mt-[50px]' })}
+            className={buttonVariants({ variant: "cta", size: "cta", className: "lg:mt-[50px]" })}
           >
             Поръчай Deflamax сега
           </Link>
@@ -64,5 +63,5 @@ export function HeroSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

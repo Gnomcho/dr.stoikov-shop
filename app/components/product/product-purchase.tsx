@@ -1,18 +1,18 @@
-import { buildProductSelectionSearchParams, canAddToCart, type SelectedOption } from '@shopify/hydrogen'
-import { cn } from 'cn'
-import { Minus, Plus } from 'lucide-react'
-import { useMemo, useState, type MouseEvent } from 'react'
-import { Link, useLocation } from 'react-router'
-import { useCartDrawer } from '~/components/cart/cart-drawer-context'
-import { buttonVariants } from '~/components/ui/button'
-import { useProductForm } from '~/lib/product'
-import { Price } from './price'
+import { buildProductSelectionSearchParams, canAddToCart, type SelectedOption } from "@shopify/hydrogen";
+import { cn } from "cn";
+import { Minus, Plus } from "lucide-react";
+import { type MouseEvent, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router";
+import { useCartDrawer } from "~/components/cart/cart-drawer-context";
+import { buttonVariants } from "~/components/ui/button";
+import { useProductForm } from "~/lib/product";
+import { Price } from "./price";
 
-type ProductData = Parameters<typeof canAddToCart>[0] & Parameters<typeof variantUrl>[0]
+type ProductData = Parameters<typeof canAddToCart>[0] & Parameters<typeof variantUrl>[0];
 
-const MAX_QUANTITY = 99
+const MAX_QUANTITY = 99;
 
-const actionClass = 'h-[50px] flex-1 font-serif text-sm font-semibold tracking-[2px] uppercase'
+const actionClass = "h-[50px] flex-1 font-serif text-sm font-semibold tracking-[2px] uppercase";
 
 export function variantUrl(
   product: { handle: string; options: { name: string }[] },
@@ -24,8 +24,8 @@ export function variantUrl(
     selectedOptions,
     optionNames: product.options.map(({ name }) => name),
     base,
-  }).toString()
-  return `/products/${handle}${query ? `?${query}` : ''}`
+  }).toString();
+  return `/products/${handle}${query ? `?${query}` : ""}`;
 }
 
 // A modified or non-primary click belongs to the browser (new tab, new window).
@@ -37,44 +37,42 @@ function isPlainClick(event: MouseEvent<HTMLAnchorElement>) {
     !event.altKey &&
     !event.ctrlKey &&
     !event.shiftKey
-  )
+  );
 }
 
 function VariantOptions({ product }: { product: ProductData }) {
-  const { options, register } = useProductForm()
-  const location = useLocation()
-  const baseParams = useMemo(() => new URLSearchParams(location.search), [location.search])
+  const { options, register } = useProductForm();
+  const location = useLocation();
+  const baseParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
 
   // Shopify gives every product a "Title" option; a product with one value has no choice to make.
-  const choices = options.filter((option) => option.values.length > 1)
-  if (choices.length === 0) return null
+  const choices = options.filter((option) => option.values.length > 1);
+  if (choices.length === 0) return null;
 
   return (
     <div className="mb-6 flex flex-col gap-4">
       {choices.map((option) => (
         <fieldset key={option.name}>
-          <legend className="mb-3 font-serif text-sm font-semibold tracking-[1.5px] uppercase">
-            {option.name}
-          </legend>
+          <legend className="mb-3 font-serif text-sm font-semibold tracking-[1.5px] uppercase">{option.name}</legend>
           <div className="flex flex-wrap gap-2">
             {option.values.map((value) => {
-              const registered = register('optionValue', {
+              const registered = register("optionValue", {
                 optionName: option.name,
                 value: value.name,
-              })
-              const isCrossProduct = value.handle !== product.handle
+              });
+              const isCrossProduct = value.handle !== product.handle;
               const pillClass = cn(
-                'border px-4 py-2 text-sm transition-colors',
-                value.selected && 'border-gold bg-gold/10',
-                !value.available && 'line-through opacity-50',
-              )
+                "border px-4 py-2 text-sm transition-colors",
+                value.selected && "border-gold bg-gold/10",
+                !value.available && "line-through opacity-50",
+              );
 
               if (!isCrossProduct && !value.exists) {
                 return (
                   <button key={value.name} type="button" disabled className={pillClass}>
                     {value.name}
                   </button>
-                )
+                );
               }
 
               return (
@@ -83,35 +81,35 @@ function VariantOptions({ product }: { product: ProductData }) {
                   to={variantUrl(product, value.selectedOptions, value.handle, baseParams)}
                   replace={!isCrossProduct}
                   preventScrollReset
-                  aria-current={value.selected ? 'true' : undefined}
+                  aria-current={value.selected ? "true" : undefined}
                   className={pillClass}
                   onClick={
                     isCrossProduct
                       ? undefined
                       : (event) => {
-                          if (!isPlainClick(event)) return
-                          registered.onClick()
+                          if (!isPlainClick(event)) return;
+                          registered.onClick();
                           // onSelect has already navigated; a second navigation would refetch
                           // the loader that a resolved selection just skipped.
-                          event.preventDefault()
+                          event.preventDefault();
                         }
                   }
                 >
                   {value.name}
                 </Link>
-              )
+              );
             })}
           </div>
         </fieldset>
       ))}
     </div>
-  )
+  );
 }
 
 function FormErrors() {
-  const { errors } = useProductForm()
-  const messages = [...errors.userErrors, ...errors.warnings, ...errors.networkErrors]
-  if (messages.length === 0) return null
+  const { errors } = useProductForm();
+  const messages = [...errors.userErrors, ...errors.warnings, ...errors.networkErrors];
+  if (messages.length === 0) return null;
 
   return (
     <div role="alert" className="mb-5 flex flex-col gap-1 text-sm text-destructive">
@@ -119,18 +117,18 @@ function FormErrors() {
         <p key={message}>{message}</p>
       ))}
     </div>
-  )
+  );
 }
 
 /** Price, option and quantity selection, and the add-to-cart and buy-now actions. */
 export function ProductPurchase({ product }: { product: ProductData }) {
-  const { options, register, formProps, pending, selectedVariant } = useProductForm()
-  const { setOpen } = useCartDrawer()
-  const [quantity, setQuantity] = useState(1)
+  const { options, register, formProps, pending, selectedVariant } = useProductForm();
+  const { setOpen } = useCartDrawer();
+  const [quantity, setQuantity] = useState(1);
 
-  const canAdd = canAddToCart(product, options)
-  const price = selectedVariant?.price
-  const clamp = (value: number) => Math.min(MAX_QUANTITY, Math.max(1, value))
+  const canAdd = canAddToCart(product, options);
+  const price = selectedVariant?.price;
+  const clamp = (value: number) => Math.min(MAX_QUANTITY, Math.max(1, value));
 
   return (
     <div>
@@ -145,9 +143,9 @@ export function ProductPurchase({ product }: { product: ProductData }) {
       <VariantOptions product={product} />
 
       <form {...formProps({ afterSubmit: () => setOpen(true) })}>
-        <input type="hidden" {...register('merchandiseId', {})} />
+        <input type="hidden" {...register("merchandiseId", {})} />
         <div className="mb-5 flex gap-5">
-          <div className="flex h-[50px] w-[120px] items-center border border-foreground">
+          <div className="flex h-12.5 w-30 items-center border border-foreground">
             <button
               type="button"
               aria-label="Намали количеството"
@@ -159,13 +157,11 @@ export function ProductPurchase({ product }: { product: ProductData }) {
             <input
               type="number"
               aria-label="Количество"
-              {...register('quantity', { value: quantity })}
+              {...register("quantity", { value: quantity })}
               min={1}
               max={MAX_QUANTITY}
-              onChange={(event) =>
-                setQuantity(clamp(Number.parseInt(event.currentTarget.value, 10) || 1))
-              }
-              className="w-full min-w-0 flex-1 appearance-none bg-transparent text-center [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+              onChange={(event) => setQuantity(clamp(Number.parseInt(event.currentTarget.value, 10) || 1))}
+              className="w-full min-w-0 flex-1 [appearance:textfield] bg-transparent text-center focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
             />
             <button
               type="button"
@@ -177,15 +173,11 @@ export function ProductPurchase({ product }: { product: ProductData }) {
             </button>
           </div>
           <button
-            {...register('addToCart', {})}
+            {...register("addToCart", {})}
             disabled={!canAdd || pending}
-            className={cn(
-              buttonVariants(),
-              actionClass,
-              'border-foreground hover:bg-background hover:text-foreground',
-            )}
+            className={cn(buttonVariants(), actionClass, "border-foreground hover:bg-background hover:text-foreground")}
           >
-            {canAdd ? 'Добави в количката' : 'Изчерпано'}
+            {canAdd ? "Добави в количката" : "Изчерпано"}
           </button>
         </div>
       </form>
@@ -199,9 +191,9 @@ export function ProductPurchase({ product }: { product: ProductData }) {
           <button
             type="submit"
             className={cn(
-              buttonVariants({ variant: 'outline' }),
+              buttonVariants({ variant: "outline" }),
               actionClass,
-              'flex w-full border-foreground hover:bg-foreground hover:text-background',
+              "flex w-full border-foreground hover:bg-foreground hover:text-background",
             )}
           >
             Купи сега
@@ -209,5 +201,5 @@ export function ProductPurchase({ product }: { product: ProductData }) {
         </form>
       )}
     </div>
-  )
+  );
 }

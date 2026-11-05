@@ -1,6 +1,6 @@
-import { redirect } from 'react-router'
-import { paths } from '~/lib/paths'
+import { redirect } from "react-router";
+import { paths } from "~/lib/paths";
 
 export function loader() {
-  return redirect(paths.catalog)
+  return redirect(paths.catalog);
 }

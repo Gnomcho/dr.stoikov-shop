@@ -2,16 +2,16 @@
 /// <reference types="react-router" />
 /// <reference types="@shopify/oxygen-workers-types" />
 
-import type { CacheInstance } from '@shopify/hydrogen'
-import type { Env as AppEnv } from './app/lib/env'
+import type { CacheInstance } from "@shopify/hydrogen";
+import type { Env as AppEnv } from "./app/lib/env";
 
 type StorefrontRouterContext = {
-  cache: CacheInstance
-  env: Env
-  waitUntil: ExecutionContext['waitUntil']
-}
+  cache: CacheInstance;
+  env: Env;
+  waitUntil: ExecutionContext["waitUntil"];
+};
 
-declare module 'react-router' {
+declare module "react-router" {
   interface AppLoadContext extends StorefrontRouterContext {}
   interface RouterContextProvider extends StorefrontRouterContext {}
 }

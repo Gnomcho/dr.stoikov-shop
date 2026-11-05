@@ -1,20 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { createRoutesStub, Outlet } from 'react-router'
-import { expect, within } from 'storybook/test'
-import { CartDrawer } from '~/components/cart/cart-drawer'
-import { SiteFooter } from '~/components/layout/site-footer'
-import { SiteHeader } from '~/components/layout/site-header'
-import { StoreProviders } from '~/test/decorators'
-import catalog from '~/test/fixtures/catalog.json'
-import productBurn from '~/test/fixtures/product-burn.json'
-import productDeflamax from '~/test/fixtures/product-deflamax.json'
-import Blog from './blog'
-import CartPage from './cart'
-import Collection from './collection'
-import Home from './home'
-import Page from './page'
-import Product from './product'
-import RouteBoundary, { ErrorBoundary } from './route-boundary'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { createRoutesStub, Outlet } from "react-router";
+import { expect, within } from "storybook/test";
+import { CartDrawer } from "~/components/cart/cart-drawer";
+import { SiteFooter } from "~/components/layout/site-footer";
+import { SiteHeader } from "~/components/layout/site-header";
+import { StoreProviders } from "~/test/decorators";
+import catalog from "~/test/fixtures/catalog.json";
+import productBurn from "~/test/fixtures/product-burn.json";
+import productDeflamax from "~/test/fixtures/product-deflamax.json";
+import Blog from "./blog";
+import CartPage from "./cart";
+import Collection from "./collection";
+import Home from "./home";
+import Page from "./page";
+import Product from "./product";
+import RouteBoundary, { ErrorBoundary } from "./route-boundary";
 
 function StoryLayout() {
   return (
@@ -26,12 +26,12 @@ function StoryLayout() {
       <SiteFooter />
       <CartDrawer />
     </StoreProviders>
-  )
+  );
 }
 
 const notFound = () => {
-  throw new Response('Not Found', { status: 404 })
-}
+  throw new Response("Not Found", { status: 404 });
+};
 
 /** Real route components with loaders stubbed by fixtures captured from the Storefront API. */
 const Routes = createRoutesStub([
@@ -42,147 +42,145 @@ const Routes = createRoutesStub([
         Component: RouteBoundary,
         ErrorBoundary: ErrorBoundary as never,
         children: [
-          { path: '/', Component: Home },
+          { path: "/", Component: Home },
           {
-            path: '/collections/all',
+            path: "/collections/all",
             Component: Collection as never,
-            loader: () => ({ title: 'Продукти', products: catalog }),
+            loader: () => ({ title: "Продукти", products: catalog }),
           },
           {
-            path: '/products/burn-by-dr-stoykov',
+            path: "/products/burn-by-dr-stoykov",
             Component: Product as never,
             loader: () => ({ product: productBurn }),
           },
           {
-            path: '/products/deflamax-by-dr-stoykov',
+            path: "/products/deflamax-by-dr-stoykov",
             Component: Product as never,
             loader: () => ({ product: productDeflamax }),
           },
-          { path: '/blogs/news', Component: Blog as never, loader: () => ({ title: 'Новини' }) },
+          { path: "/blogs/news", Component: Blog as never, loader: () => ({ title: "Новини" }) },
           {
-            path: '/pages/formula',
+            path: "/pages/formula",
             Component: Page as never,
-            loader: () => ({ page: { title: 'Наука зад формулата', body: '', seo: null } }),
+            loader: () => ({ page: { title: "Наука зад формулата", body: "", seo: null } }),
           },
           {
-            path: '/pages/terms',
+            path: "/pages/terms",
             Component: Page as never,
             loader: () => ({
-              page: { title: 'Общи условия', body: '<h1>Общи условия</h1><p>Текст</p>', seo: null },
+              page: { title: "Общи условия", body: "<h1>Общи условия</h1><p>Текст</p>", seo: null },
             }),
           },
-          { path: '/cart', Component: CartPage },
-          { path: '*', Component: () => null, loader: notFound },
+          { path: "/cart", Component: CartPage },
+          { path: "*", Component: () => null, loader: notFound },
         ],
       },
     ],
   },
-])
+]);
 
 const meta = {
-  title: 'Pages',
+  title: "Pages",
   component: Routes,
-} satisfies Meta<typeof Routes>
+} satisfies Meta<typeof Routes>;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const HomePage: Story = {
-  args: { initialEntries: ['/'] },
+  args: { initialEntries: ["/"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('heading', { level: 1 })).toHaveTextContent(
-      'Клетъчна регенерация и имунен щит',
-    )
-    await expect(canvas.getByRole('link', { name: 'Поръчай Deflamax сега' })).toHaveAttribute(
-      'href',
-      '/products/deflamax-by-dr-stoykov',
-    )
-    await expect(canvas.getByRole('heading', { name: 'Науката зад Deflamax' })).toBeVisible()
-    await expect(canvas.getByRole('heading', { name: 'Резултати, които говорят сами' })).toBeVisible()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "Клетъчна регенерация и имунен щит",
+    );
+    await expect(canvas.getByRole("link", { name: "Поръчай Deflamax сега" })).toHaveAttribute(
+      "href",
+      "/products/deflamax-by-dr-stoykov",
+    );
+    await expect(canvas.getByRole("heading", { name: "Науката зад Deflamax" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Резултати, които говорят сами" })).toBeVisible();
   },
-}
+};
 
 export const CatalogPage: Story = {
-  args: { initialEntries: ['/collections/all'] },
+  args: { initialEntries: ["/collections/all"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('heading', { level: 1, name: 'Продукти' })).toBeVisible()
-    await expect(canvas.getAllByRole('heading', { level: 2, name: /Dr. Stoykov/ })).toHaveLength(3)
-    await expect(canvas.getAllByText('Разпродажба')).toHaveLength(2)
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Продукти" })).toBeVisible();
+    await expect(canvas.getAllByRole("heading", { level: 2, name: /Dr. Stoykov/ })).toHaveLength(3);
+    await expect(canvas.getAllByText("Разпродажба")).toHaveLength(2);
   },
-}
+};
 
 export const ProductPage: Story = {
-  args: { initialEntries: ['/products/burn-by-dr-stoykov'] },
+  args: { initialEntries: ["/products/burn-by-dr-stoykov"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('heading', { level: 1, name: /^BURN/ })).toBeVisible()
-    await expect(canvas.getByRole('tab', { name: 'Подробности' })).toBeVisible()
-    await expect(canvas.getByText('€29,99')).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Добави в количката' })).toBeEnabled()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /^BURN/ })).toBeVisible();
+    await expect(canvas.getByRole("tab", { name: "Подробности" })).toBeVisible();
+    await expect(canvas.getByText("€29,99")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Добави в количката" })).toBeEnabled();
 
     // A POST to our own route, never a Shop Pay permalink.
-    const buyNow = canvas.getByRole('button', { name: 'Купи сега' }).closest('form')
-    await expect(buyNow).toHaveAttribute('action', '/buy-now')
-    await expect(buyNow).toHaveAttribute('method', 'post')
+    const buyNow = canvas.getByRole("button", { name: "Купи сега" }).closest("form");
+    await expect(buyNow).toHaveAttribute("action", "/buy-now");
+    await expect(buyNow).toHaveAttribute("method", "post");
   },
-}
+};
 
 /** Deflamax has an empty description in Shopify: its tab must not render. */
 export const ProductWithoutDescription: Story = {
-  args: { initialEntries: ['/products/deflamax-by-dr-stoykov'] },
+  args: { initialEntries: ["/products/deflamax-by-dr-stoykov"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('tab', { name: 'Доставка' })).toBeVisible()
-    await expect(canvas.queryByRole('tab', { name: 'Подробности' })).not.toBeInTheDocument()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("tab", { name: "Доставка" })).toBeVisible();
+    await expect(canvas.queryByRole("tab", { name: "Подробности" })).not.toBeInTheDocument();
   },
-}
+};
 
 export const BlogPage: Story = {
-  args: { initialEntries: ['/blogs/news'] },
+  args: { initialEntries: ["/blogs/news"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('heading', { level: 1, name: 'Новини' })).toBeVisible()
-    await expect(canvas.getByText('Все още няма публикации.')).toBeVisible()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Новини" })).toBeVisible();
+    await expect(canvas.getByText("Все още няма публикации.")).toBeVisible();
   },
-}
+};
 
 export const PageWithoutContent: Story = {
-  args: { initialEntries: ['/pages/formula'] },
+  args: { initialEntries: ["/pages/formula"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(
-      await canvas.findByRole('heading', { level: 1, name: 'Наука зад формулата' }),
-    ).toBeVisible()
-    await expect(canvas.getByText('Съдържанието на тази страница предстои.')).toBeVisible()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Наука зад формулата" })).toBeVisible();
+    await expect(canvas.getByText("Съдържанието на тази страница предстои.")).toBeVisible();
   },
-}
+};
 
 /** The merchant's HTML brings its own title, so the page must not add a second one. */
 export const PageWithOwnHeading: Story = {
-  args: { initialEntries: ['/pages/terms'] },
+  args: { initialEntries: ["/pages/terms"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByText('Текст')).toBeVisible()
-    await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Текст")).toBeVisible();
+    await expect(canvas.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   },
-}
+};
 
 export const EmptyCartPage: Story = {
-  args: { initialEntries: ['/cart'] },
+  args: { initialEntries: ["/cart"] },
   play: async ({ canvasElement }) => {
-    await expect(await within(canvasElement).findByText('Количката е празна.')).toBeVisible()
+    await expect(await within(canvasElement).findByText("Количката е празна.")).toBeVisible();
   },
-}
+};
 
 /** 404s stay inside the header and footer. */
 export const NotFound: Story = {
-  args: { initialEntries: ['/does-not-exist'] },
+  args: { initialEntries: ["/does-not-exist"] },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('heading', { name: 'Страницата не е намерена' })).toBeVisible()
-    await expect(canvas.getByRole('banner')).toBeVisible()
-    await expect(canvas.getByRole('contentinfo')).toBeVisible()
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { name: "Страницата не е намерена" })).toBeVisible();
+    await expect(canvas.getByRole("banner")).toBeVisible();
+    await expect(canvas.getByRole("contentinfo")).toBeVisible();
   },
-}
+};

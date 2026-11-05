@@ -1,47 +1,47 @@
-import { Link } from 'react-router'
-import { storeFile } from '~/lib/images'
-import { paths } from '~/lib/paths'
+import { Link } from "react-router";
+import { storeFile } from "~/lib/images";
+import { paths } from "~/lib/paths";
 
 const SOCIAL_LINKS = [
-  { href: 'https://www.instagram.com/dr.martin_stoykov', label: 'Instagram' },
-  { href: 'https://www.facebook.com/share/1ZnA5GhEW9/?mibextid=wwXIfr', label: 'Facebook' },
-  { href: 'https://www.tiktok.com/@dr.stoykov', label: 'TikTok' },
-  { href: 'https://youtube.com/@dr.stoykov', label: 'YouTube' },
-  { href: 'https://superdoc.bg/klinika/dkts-2-medika', label: 'SuperDoc' },
-  { href: 'https://www.healee.com/bg/274533', label: 'Healee' },
-]
+  { href: "https://www.instagram.com/dr.martin_stoykov", label: "Instagram" },
+  { href: "https://www.facebook.com/share/1ZnA5GhEW9/?mibextid=wwXIfr", label: "Facebook" },
+  { href: "https://www.tiktok.com/@dr.stoykov", label: "TikTok" },
+  { href: "https://youtube.com/@dr.stoykov", label: "YouTube" },
+  { href: "https://superdoc.bg/klinika/dkts-2-medika", label: "SuperDoc" },
+  { href: "https://www.healee.com/bg/274533", label: "Healee" },
+];
 
 const PHONES = [
-  { href: 'tel:082502430', label: '082 502 430' },
-  { href: 'tel:082502480', label: '082 502 480' },
-  { href: 'tel:0884517551', label: '0884 517 551' },
-]
+  { href: "tel:082502430", label: "082 502 430" },
+  { href: "tel:082502480", label: "082 502 480" },
+  { href: "tel:0884517551", label: "0884 517 551" },
+];
 
 const QUICK_LINKS = [
-  { to: paths.home, label: 'Начало' },
-  { to: paths.catalog, label: 'Продукти' },
-  { to: paths.blog, label: 'Новини' },
-  { to: paths.mission, label: 'Философия зад бранда' },
-  { to: paths.contact, label: 'Контакти' },
-  { to: paths.terms, label: 'Общи условия' },
-]
+  { to: paths.home, label: "Начало" },
+  { to: paths.catalog, label: "Продукти" },
+  { to: paths.blog, label: "Новини" },
+  { to: paths.mission, label: "Философия зад бранда" },
+  { to: paths.contact, label: "Контакти" },
+  { to: paths.terms, label: "Общи условия" },
+];
 
-const columnTitle = 'mb-8 font-serif text-sm font-medium tracking-[2px] text-gold uppercase'
+const columnTitle = "mb-8 font-serif text-sm font-medium tracking-[2px] text-gold uppercase";
 
 export function SiteFooter() {
   return (
     <footer className="dark border-t border-white/10 bg-black px-5 pt-20 pb-5 font-sans text-white">
-      <div className="mx-auto mb-14 grid max-w-[1400px] gap-12 md:grid-cols-3 md:gap-20">
+      <div className="mx-auto mb-14 grid max-w-350 gap-12 md:grid-cols-3 md:gap-20">
         <div>
           <img
-            src={storeFile('logo.jpg', 400)}
+            src={storeFile("logo.jpg", 400)}
             alt="Dr. Stoykov Plastic Surgery"
             loading="lazy"
-            className="mb-6 w-full max-w-[180px] mix-blend-screen brightness-90 contrast-125"
+            className="mb-6 w-full max-w-45 mix-blend-screen brightness-90 contrast-125"
           />
-          <p className="mb-8 max-w-[90%] text-sm leading-relaxed text-muted-foreground">
-            Премиум грижа и естетична медицина от ново поколение. Доверете се на опита на д-р Стойков
-            за постигане на хармония и здраве.
+          <p className="mb-8 max-w-[90%] text-sm/relaxed text-muted-foreground">
+            Премиум грижа и естетична медицина от ново поколение. Доверете се на опита на д-р Стойков за постигане на
+            хармония и здраве.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {SOCIAL_LINKS.map(({ href, label }) => (
@@ -99,5 +99,5 @@ export function SiteFooter() {
         © {new Date().getFullYear()} Dr. Stoykov. Всички права запазени.
       </p>
     </footer>
-  )
+  );
 }

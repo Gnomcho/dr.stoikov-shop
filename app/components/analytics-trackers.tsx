@@ -1,36 +1,36 @@
-import { AnalyticsEvent, type AnalyticsCart } from '@shopify/hydrogen'
-import { useCartAnalytics } from '@shopify/hydrogen/react'
-import { useEffect } from 'react'
-import { useLocation } from 'react-router'
-import type { CartData } from '~/lib/cart'
+import { type AnalyticsCart, AnalyticsEvent } from "@shopify/hydrogen";
+import { useCartAnalytics } from "@shopify/hydrogen/react";
+import { useEffect } from "react";
+import { useLocation } from "react-router";
+import type { CartData } from "~/lib/cart";
 
 export function PageViewedTracker() {
-  const { pathname, search } = useLocation()
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
-    window.Shopify?.analytics?.publish(AnalyticsEvent.PAGE_VIEWED)
-  }, [pathname, search])
+    window.Shopify?.analytics?.publish(AnalyticsEvent.PAGE_VIEWED);
+  }, [pathname, search]);
 
-  return null
+  return null;
 }
 
 export function CartAnalyticsTracker() {
-  useCartAnalytics()
-  return null
+  useCartAnalytics();
+  return null;
 }
 
 function toAnalyticsCart(cart: CartData): AnalyticsCart | null {
-  if (!cart.id || !cart.updatedAt) return null
+  if (!cart.id || !cart.updatedAt) return null;
 
   return {
     id: cart.id,
     updatedAt: cart.updatedAt,
     lines: {
       nodes: cart.lines.nodes.flatMap((line) => {
-        const merchandise = line.merchandise
-        const product = merchandise?.product
+        const merchandise = line.merchandise;
+        const product = merchandise?.product;
         // Optimistic lines may not have product details yet.
-        if (!merchandise?.id || !product?.id || !product.title || !product.vendor) return []
+        if (!merchandise?.id || !product?.id || !product.title || !product.vendor) return [];
         return [
           {
             id: line.id,
@@ -49,12 +49,12 @@ function toAnalyticsCart(cart: CartData): AnalyticsCart | null {
               },
             },
           },
-        ]
+        ];
       }),
     },
-  }
+  };
 }
 
 export function publishCartViewed(cart: CartData) {
-  window.Shopify?.analytics?.publish(AnalyticsEvent.CART_VIEWED, { cart: toAnalyticsCart(cart) })
+  window.Shopify?.analytics?.publish(AnalyticsEvent.CART_VIEWED, { cart: toAnalyticsCart(cart) });
 }
