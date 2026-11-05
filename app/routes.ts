@@ -1,0 +1,16 @@
+import { index, layout, route, type RouteConfig } from '@react-router/dev/routes'
+
+export default [
+  // A layout route so errors and 404s render inside the header and footer.
+  layout('routes/route-boundary.tsx', [
+    index('routes/home.tsx'),
+    route('collections', 'routes/collections.tsx'),
+    route('collections/:handle', 'routes/collection.tsx'),
+    route('products/:handle', 'routes/product.tsx'),
+    route('blogs/:handle', 'routes/blog.tsx'),
+    route('pages/:handle', 'routes/page.tsx'),
+    route('cart', 'routes/cart.tsx'),
+    route('*', 'routes/catchall.tsx'),
+  ]),
+  route('buy-now', 'routes/buy-now.ts'),
+] satisfies RouteConfig

@@ -1,0 +1,76 @@
+{
+  "cart": {
+    "id": "gid://shopify/Cart/c1-107fd1d15aa1454e80d05de0628b8243?key=c196d7192632aa686fcd3197e8c79bf9",
+    "updatedAt": "2026-11-04T02:09:22Z",
+    "checkoutUrl": "https://6kd1ae-88.myshopify.com/checkout",
+    "totalQuantity": 2,
+    "note": "",
+    "attributes": [],
+    "cost": {
+      "subtotalAmount": {
+        "amount": "113.98",
+        "currencyCode": "EUR"
+      },
+      "totalAmount": {
+        "amount": "113.98",
+        "currencyCode": "EUR"
+      },
+      "checkoutChargeAmount": {
+        "amount": "25.0",
+        "currencyCode": "CAD"
+      }
+    },
+    "lines": {
+      "nodes": [
+        {
+          "id": "gid://shopify/CartLine/156617",
+          "quantity": 2,
+          "attributes": [],
+          "cost": {
+            "totalAmount": {
+              "amount": "113.98",
+              "currencyCode": "EUR"
+            },
+            "subtotalAmount": {
+              "amount": "113.98",
+              "currencyCode": "EUR"
+            },
+            "amountPerQuantity": {
+              "amount": "56.99",
+              "currencyCode": "EUR"
+            },
+            "compareAtAmountPerQuantity": null
+          },
+          "merchandise": {
+            "id": "gid://shopify/ProductVariant/43695710371862",
+            "title": "Default Title",
+            "sku": null,
+            "image": {
+              "id": "gid://shopify/ProductImage/39774608687126",
+              "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683",
+              "altText": null,
+              "width": 4096,
+              "height": 4096
+            },
+            "product": {
+              "id": "gid://shopify/Product/7982853619734",
+              "title": "Dеflamax by Dr. Stoykov",
+              "handle": "deflamax-by-dr-stoykov",
+              "vendor": "Dr. Stoykov",
+              "productType": ""
+            },
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          },
+          "sellingPlanAllocation": null,
+          "parentRelationship": null
+        }
+      ]
+    },
+    "discountCodes": []
+  }
+}

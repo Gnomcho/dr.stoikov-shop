@@ -1,0 +1,107 @@
+{
+  "id": "gid://shopify/Product/14896610050379",
+  "handle": "deflamax-by-dr-stoykov",
+  "title": "Dеflamax by Dr. Stoykov",
+  "vendor": "Dr. Stoykov",
+  "description": "",
+  "descriptionHtml": "",
+  "requiresSellingPlan": false,
+  "encodedVariantExistence": "v1_0",
+  "encodedVariantAvailability": "v1_0",
+  "seo": {
+    "title": null,
+    "description": null
+  },
+  "featuredImage": {
+    "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683"
+  },
+  "images": {
+    "nodes": [
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683",
+        "altText": null
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/auditory.jpg?v=1772831394",
+        "altText": null
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/FD344A65-25F5-4C77-9752-B52DFBCD1FC6_1_105_c.jpg?v=1772884673",
+        "altText": null
+      }
+    ]
+  },
+  "priceRange": {
+    "minVariantPrice": {
+      "amount": "56.99",
+      "currencyCode": "EUR"
+    }
+  },
+  "options": [
+    {
+      "name": "Title",
+      "optionValues": [
+        {
+          "name": "Default Title",
+          "firstSelectableVariant": {
+            "id": "gid://shopify/ProductVariant/57671151092043",
+            "title": "Default Title",
+            "availableForSale": true,
+            "sku": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ],
+            "price": {
+              "amount": "56.99",
+              "currencyCode": "EUR"
+            },
+            "compareAtPrice": null,
+            "image": {
+              "id": "gid://shopify/ProductImage/83156454080843",
+              "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683",
+              "altText": null,
+              "width": 853,
+              "height": 1085
+            },
+            "product": {
+              "title": "Dеflamax by Dr. Stoykov",
+              "handle": "deflamax-by-dr-stoykov"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "selectedOrFirstAvailableVariant": {
+    "id": "gid://shopify/ProductVariant/57671151092043",
+    "title": "Default Title",
+    "availableForSale": true,
+    "sku": null,
+    "selectedOptions": [
+      {
+        "name": "Title",
+        "value": "Default Title"
+      }
+    ],
+    "price": {
+      "amount": "56.99",
+      "currencyCode": "EUR"
+    },
+    "compareAtPrice": null,
+    "image": {
+      "id": "gid://shopify/ProductImage/83156454080843",
+      "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683",
+      "altText": null,
+      "width": 853,
+      "height": 1085
+    },
+    "product": {
+      "title": "Dеflamax by Dr. Stoykov",
+      "handle": "deflamax-by-dr-stoykov"
+    }
+  },
+  "adjacentVariants": []
+}
