@@ -74,9 +74,17 @@ React Router is pinned to 7.15.1, the template's version. Version 8 was tried: i
 
 ## Going live
 
-1. Install the Hydrogen sales channel in the Shopify admin, then link this project:
+Every push to `main` builds and deploys automatically to the `Dr. Stoykov Preview` Hydrogen
+storefront in My Store 3 (`4947vh-v0.myshopify.com`). Follow the `Deploy Dr. Stoykov Preview`
+workflow in GitHub Actions. To retry a deployment manually, run that workflow with `main` selected.
+
+Moving the live domain is a separate launch step after these prerequisites:
+
+1. Install the Hydrogen sales channel in the target Shopify admin, then link this project:
    `pnpm exec shopify hydrogen link`, followed by `pnpm exec shopify hydrogen env pull`.
-2. `pnpm deploy`, and check the preview URL Oxygen gives you.
+   For the current preview, select `Dr. Stoykov Preview` in My Store 3.
+2. Check the URL from the successful GitHub Actions deployment. For a manual local deployment,
+   run `pnpm deploy` and check the preview URL Oxygen gives you.
 3. Turn on the cookie banner under Customer Privacy in the admin. The current GDPR and booking apps
    are theme extensions and don't carry over to a headless storefront.
 4. Build the missing pages above, then move the domain to the Hydrogen storefront.
