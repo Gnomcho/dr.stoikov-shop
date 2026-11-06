@@ -1,67 +1,50 @@
-import { ChevronRight } from "lucide-react";
-import { Link } from "react-router";
 import { buttonVariants } from "~/components/ui/button";
 import { storeFile } from "~/lib/images";
-import { paths } from "~/lib/paths";
 
-const BENEFITS = [
-  "Спира хроничните възпаления",
-  "Мощен имунен бустер",
-  "Дълбока тъканна регенерация",
-  "Максимална бионаличност (3х по-бързо)",
-];
+const HERO_IMAGE = "product-hero.png";
+const HERO_WIDTHS = [800, 1200, 2000];
 
 export function HeroSection() {
   return (
     <section className="dark relative overflow-hidden bg-black text-white">
-      <img
-        src={storeFile("product-hero.png", 2000)}
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 size-full origin-top scale-105 object-cover object-[77%_top] lg:object-[53%_top]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-black/35 lg:bg-transparent lg:bg-linear-to-r lg:from-black/60 lg:via-black/30 lg:to-black/5"
-      />
-      <div className="relative mx-auto flex max-w-350 flex-col items-center px-5 py-10 text-center lg:min-h-[85vh] lg:items-start lg:pb-20 lg:text-left">
-        <div className="animate-in duration-700 slide-in-from-bottom-5 fade-in lg:max-w-200">
-          <h1 className="mb-6 text-[clamp(30px,4.5vw,48px)] leading-[1.1] font-normal tracking-[-0.01em]">
-            Клетъчна регенерация и имунен щит
-            <br />
-            <span className="text-gold italic">от ново поколение.</span>
-          </h1>
-          <p className="mb-8 text-[clamp(18px,1.3vw,20px)] leading-relaxed font-light text-[#e0e0e0] lg:max-w-[90%]">
-            Клинично формулиран протокол за възстановяване на кожата, контрол на възпаленията и дълголетие.
+      <div className="relative z-10 mx-auto flex max-w-350 items-center px-5 pt-14 pb-6 lg:min-h-[78vh] lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-160 animate-in text-center duration-700 slide-in-from-bottom-5 fade-in lg:mx-0 lg:text-left">
+          <p className="mb-6 text-[11px] font-semibold tracking-[3px] text-gold uppercase sm:text-xs">
+            STOYKOVMED · Формулирано от д-р Мартин Стойков
           </p>
-          <ul className="mx-auto mb-65 flex w-fit flex-col gap-3 text-left lg:mx-0 lg:mb-10">
-            {BENEFITS.map((benefit) => (
-              <li key={benefit} className="flex items-center gap-3 text-lg font-light">
-                <span className="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gold text-black">
-                  <ChevronRight aria-hidden className="size-4" />
-                </span>
-                {benefit}
-              </li>
-            ))}
-          </ul>
-          <Link
-            to={paths.deflamax}
-            className={buttonVariants({ variant: "cta", size: "cta", className: "lg:mt-[50px]" })}
-          >
-            Поръчай Deflamax сега
-          </Link>
-          <div className="mt-5 flex items-center justify-center gap-3 lg:justify-start">
-            {/* Filled to 84%, i.e. 4.2 of the 5 stars' width, as on the live site. */}
-            <span
-              aria-hidden
-              className="bg-[linear-gradient(90deg,var(--gold)_84%,rgb(255_255_255/0.3)_84%)] bg-clip-text font-sans text-sm tracking-[2px] text-transparent"
-            >
-              ★★★★★
-            </span>
-            <span className="font-sans text-xs text-[#e0e0e0]">4.8/5 (127 доволни пациенти)</span>
+          <h1 className="mb-7 text-[clamp(46px,7vw,92px)] leading-[0.95] font-normal tracking-[-0.02em]">
+            Прецизност <span className="text-gold italic">отвътре.</span>
+          </h1>
+          <p className="mx-auto mb-10 max-w-135 text-[clamp(17px,1.4vw,20px)] leading-relaxed font-light text-[#e0e0e0] lg:mx-0">
+            Хранителни добавки, формулирани от пластичния хирург д-р Мартин Стойков — с ясна цел, подбрани съставки и
+            нищо излишно.
+          </p>
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#protocols" className={buttonVariants({ variant: "cta", size: "cta-sm" })}>
+              Разгледайте протоколите
+            </a>
+            <a href="#founder" className={buttonVariants({ variant: "gold-outline", size: "cta-sm" })}>
+              Историята на д-р Стойков
+            </a>
           </div>
         </div>
       </div>
+
+      {/* Under the text on mobile, so nothing overlaps; behind it on desktop. */}
+      <img
+        src={storeFile(HERO_IMAGE, 1200)}
+        srcSet={HERO_WIDTHS.map((width) => `${storeFile(HERO_IMAGE, width)} ${width}w`).join(", ")}
+        sizes="100vw"
+        width={2000}
+        height={1417}
+        alt=""
+        fetchPriority="high"
+        className="block h-auto w-full lg:absolute lg:inset-0 lg:size-full lg:object-cover lg:object-[65%_center]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden bg-linear-to-r from-black via-black/70 to-transparent lg:block"
+      />
     </section>
   );
 }

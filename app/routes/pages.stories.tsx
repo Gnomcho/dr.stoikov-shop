@@ -2,10 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createRoutesStub, Outlet } from "react-router";
 import { expect, within } from "storybook/test";
 import { CartDrawer } from "~/components/cart/cart-drawer";
+import { toProtocolCards } from "~/components/home/protocols-section";
 import { SiteFooter } from "~/components/layout/site-footer";
 import { SiteHeader } from "~/components/layout/site-header";
 import { StoreProviders } from "~/test/decorators";
 import catalog from "~/test/fixtures/catalog.json";
+import homeProtocols from "~/test/fixtures/home-protocols.json";
 import productBurn from "~/test/fixtures/product-burn.json";
 import productDeflamax from "~/test/fixtures/product-deflamax.json";
 import Blog from "./blog";
@@ -42,7 +44,11 @@ const Routes = createRoutesStub([
         Component: RouteBoundary,
         ErrorBoundary: ErrorBoundary as never,
         children: [
-          { path: "/", Component: Home },
+          {
+            path: "/",
+            Component: Home as never,
+            loader: () => ({ protocols: toProtocolCards(homeProtocols) }),
+          },
           {
             path: "/collections/all",
             Component: Collection as never,
@@ -91,15 +97,14 @@ export const HomePage: Story = {
   args: { initialEntries: ["/"] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("heading", { level: 1 })).toHaveTextContent(
-      "Клетъчна регенерация и имунен щит",
-    );
-    await expect(canvas.getByRole("link", { name: "Поръчай Deflamax сега" })).toHaveAttribute(
+    await expect(await canvas.findByRole("heading", { level: 1 })).toHaveTextContent("Прецизност отвътре.");
+    await expect(canvas.getByRole("link", { name: "Разгледайте протоколите" })).toHaveAttribute("href", "#protocols");
+    await expect(canvas.getByRole("link", { name: "Виж протокола DEFLAMAX" })).toHaveAttribute(
       "href",
       "/products/deflamax-by-dr-stoykov",
     );
-    await expect(canvas.getByRole("heading", { name: "Науката зад Deflamax" })).toBeVisible();
-    await expect(canvas.getByRole("heading", { name: "Резултати, които говорят сами" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Д-р Мартин Стойков" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Често задавани въпроси" })).toBeVisible();
   },
 };
 
