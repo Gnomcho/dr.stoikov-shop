@@ -92,6 +92,11 @@ Every push to `main` builds and deploys automatically to the `Dr. Stoykov Previe
 storefront in My Store 3 (`4947vh-v0.myshopify.com`). Follow the `Deploy Dr. Stoykov Preview`
 workflow in GitHub Actions. To retry a deployment manually, run that workflow with `main` selected.
 
+Every other branch deploys to that storefront's Preview environment, so changes can be reviewed before
+they're merged. The run's summary in GitHub Actions shows the deployment URL, and so does the storefront's
+Deployments list in the Shopify admin (Sales channels > Hydrogen). Deployments are private: open them
+while signed in to the Shopify admin, or share one from the admin.
+
 Moving the live domain is a separate launch step after these prerequisites:
 
 1. Install the Hydrogen sales channel in the target Shopify admin, then link this project:
