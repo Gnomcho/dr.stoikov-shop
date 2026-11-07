@@ -1,0 +1,134 @@
+import BurnJar, { image as burnJar } from "@assets/images/jars/burn.png?widths=120;240;360;480&optimized";
+import DeflamaxJar, { image as deflamaxJar } from "@assets/images/jars/deflamax.png?widths=120;240;360;480&optimized";
+import SkinJar, { image as skinJar } from "@assets/images/jars/skin.png?widths=120;240;360;480&optimized";
+
+export interface Ingredient {
+  name: string;
+  amount: string;
+  /** Extract, standardisation or source. */
+  detail?: string;
+  /** Botanical name, marked as Latin. */
+  latin?: string;
+  /** Share of the reference intake (Reg. 1169/2011, Annex XIII) in one daily dose. */
+  reference?: string;
+  /** Authorised EU health claims (Reg. 1924/2006) for this ingredient, as worded on the product page. */
+  claims?: string[];
+}
+
+/**
+ * DEFLAMAX per capsule, which is the daily dose, in the label's order, as published on the live product page. Both
+ * vitamins are well above the 15% of the reference intake their claims need.
+ */
+export const DEFLAMAX_COMPOSITION: Ingredient[] = [
+  { name: "Куркума", amount: "200 mg", detail: "Екстракт от корен", latin: "Curcuma longa" },
+  { name: "Ехинацея", amount: "150 mg", detail: "Екстракт от надземни части 10:1", latin: "Echinacea purpurea" },
+  {
+    name: "Босвелия",
+    amount: "120 mg",
+    detail: "Екстракт от смола, ~65% босвелиеви киселини",
+    latin: "Boswellia serrata",
+  },
+  { name: "Левзея", amount: "100 mg", detail: "Екстракт от корен 10:1", latin: "Rhaponticum carthamoides" },
+  { name: "Кверцетин", amount: "100 mg", detail: "Кверцетин дихидрат, 95%" },
+  { name: "Ресвератрол", amount: "50 mg", detail: "98%" },
+  {
+    name: "Витамин B2",
+    amount: "3 mg",
+    detail: "Рибофлавин",
+    reference: "214%",
+    claims: ["Допринася за защитата на клетките от оксидативен стрес."],
+  },
+  {
+    name: "Астаксантин, екстракт",
+    amount: "2 mg",
+    detail: "Със 2% астаксантин, от микроводорасли",
+    latin: "Haematococcus pluvialis",
+  },
+  {
+    name: "Витамин А",
+    amount: "800 µg",
+    detail: "Ретинол ацетат",
+    reference: "100%",
+    claims: ["Допринася за нормалната функция на имунната система.", "Допринася за поддържането на нормална кожа."],
+  },
+];
+
+export const DEFLAMAX_OTHER_INGREDIENTS =
+  "Малтодекстрин, антислепващи агенти (магнезиеви соли на мастните киселини E 470b, силициев диоксид), капсула от хипромелоза.";
+
+/**
+ * What the site says about each protocol, from the product labels and pages (intake, capsules per jar, cautions) and
+ * the authorised EU health claims for its ingredients. Only DEFLAMAX publishes its amounts so far; the others point
+ * to the label. The jars are cut-outs of the packshots, so all three sit on the same background at the same scale.
+ */
+export const PROTOCOLS = [
+  {
+    key: "deflamax",
+    handle: "deflamax-by-dr-stoykov",
+    name: "DEFLAMAX",
+    descriptor: "Протокол за ежедневен баланс",
+    forWhom: "За възрастни, които търсят една ежедневна формула с девет активни съставки.",
+    ingredients: "Куркума, ехинацея, босвелия, левзея, кверцетин, ресвератрол, витамин B2, астаксантин, витамин А",
+    dose: "1 капсула дневно",
+    howTo: "Сутрин, със закуска, която съдържа мазнини.",
+    supply: "30 капсули · 30 дни",
+    // Related to the name, as Reg. 1924/2006 art. 1(3) asks for a name that could read as a claim.
+    claim: "Витамин А допринася за нормалната функция на имунната система.",
+    composition: DEFLAMAX_COMPOSITION,
+    cautions: [
+      "Консултирайте се с лекар, ако приемате лекарства за разреждане на кръвта, имате проблеми с жлъчката, сте бременна или кърмите.",
+      "Ако ви предстои планова операция, спрете приема 7 дни преди нея.",
+      "За възрастни. Не се препоръчва за деца под 18 години.",
+    ],
+    accent: "border-t-gold",
+    Jar: DeflamaxJar,
+    jar: deflamaxJar,
+  },
+  {
+    key: "skinProtocol",
+    handle: "skin-protocol-dr-stoykov",
+    name: "SKIN PROTOCOL",
+    descriptor: "Грижа за кожата отвътре",
+    forWhom: "За хора над 30, които искат да допълнят грижата за кожата си отвътре.",
+    ingredients: "Колагенови пептиди, хиалуронова киселина, витамин C, астаксантин, цинк",
+    dose: "2 капсули дневно",
+    howTo: "С вода, по време на хранене.",
+    supply: "60 капсули · 30 дни",
+    // Related to the name (art. 1(3)). Its eligibility rests on the vitamin C amount on the label.
+    claim: "Витамин C допринася за нормалното образуване на колаген за нормалната функция на кожата.",
+    composition: null,
+    cautions: ["Не се препоръчва при бременност и кърмене. Ако приемате лекарства, консултирайте се с лекар."],
+    accent: "border-t-[#c98f80]",
+    Jar: SkinJar,
+    jar: skinJar,
+  },
+  {
+    key: "burn",
+    handle: "burn-by-dr-stoykov",
+    name: "BURN",
+    // Named by its ingredients: with no authorised claim to stand beside it, "metabolism and energy" would be an
+    // implied health claim (Reg. 1924/2006, art. 10(3)).
+    descriptor: "С берберин, зелен чай и гуарана",
+    forWhom: "За активни хора, които вече следват балансиран режим на хранене и движение.",
+    ingredients: "Берберин, зелен чай (50% EGCG), гуарана (20% кофеин), глицин, капсаицин",
+    dose: "2 капсули дневно",
+    howTo: "С вода, по време на хранене. Не на празен стомах.",
+    supply: "60 капсули · 30 дни",
+    // None of BURN's ingredients has an authorised claim, so it makes none.
+    claim: null,
+    composition: null,
+    cautions: [
+      "Съдържа кофеин. Съобразете приема с чувствителността си към кофеин и с другите му източници през деня.",
+      "Не приемайте в същия ден други продукти със зелен чай и не превишавайте 800 mg EGCG дневно.",
+      "Не се препоръчва при бременност и кърмене.",
+    ],
+    accent: "border-t-[#c8692c]",
+    Jar: BurnJar,
+    jar: burnJar,
+  },
+] as const;
+
+export type Protocol = (typeof PROTOCOLS)[number];
+export type ProtocolKey = Protocol["key"];
+
+export const protocolByHandle = (handle: string) => PROTOCOLS.find((protocol) => protocol.handle === handle);

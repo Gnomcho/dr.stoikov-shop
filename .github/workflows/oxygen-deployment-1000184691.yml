@@ -2,20 +2,19 @@
 name: Deploy Dr. Stoykov Preview
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
   deployments: write
 
+# One deployment at a time per branch. A newer push supersedes an unfinished preview, never main.
 concurrency:
-  group: oxygen-1000184691-main
-  cancel-in-progress: false
+  group: oxygen-1000184691-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
     name: Deploy to Oxygen
     timeout-minutes: 30
     runs-on: ubuntu-latest
@@ -34,7 +33,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # main goes to the storefront's main environment; every other branch to its Preview environment.
       - name: Build and deploy to My Store 3
-        run: pnpm run deploy --env-branch main
+        run: pnpm run deploy ${{ github.ref == 'refs/heads/main' && '--env-branch main' || '--preview' }}
         env:
           SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000184691 }}
+
+      - name: Show the deployment URL
+        run: echo "Deployed to $(jq -r .url h2_deploy_log.json)" >> "$GITHUB_STEP_SUMMARY"

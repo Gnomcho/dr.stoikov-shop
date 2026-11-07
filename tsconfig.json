@@ -5,6 +5,7 @@
     "app/**/*.ts",
     "app/**/*.tsx",
     "app/**/*.d.ts",
+    "vite/**/*.ts",
     "*.ts",
     "*.tsx",
     "*.d.ts",
@@ -31,7 +32,8 @@
     "skipLibCheck": true,
     "types": ["@shopify/oxygen-workers-types", "node", "react-router", "vite/client"],
     "paths": {
-      "~/*": ["./app/*"]
+      "~/*": ["./app/*"],
+      "@assets/*": ["./app/assets/*"]
     },
     "noEmit": true,
     "rootDirs": [".", "./.react-router/types"],

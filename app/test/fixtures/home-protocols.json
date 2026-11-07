@@ -1,0 +1,32 @@
+{
+  "deflamax": {
+    "handle": "deflamax-by-dr-stoykov",
+    "availableForSale": true,
+    "featuredImage": {
+      "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/WhatsApp_Image_2026-03-06_at_18.57.07.jpg?v=1772819683",
+      "altText": null
+    },
+    "priceRange": { "minVariantPrice": { "amount": "56.99", "currencyCode": "EUR" } },
+    "variants": { "nodes": [{ "id": "gid://shopify/ProductVariant/57671151092043", "availableForSale": true }] }
+  },
+  "skinProtocol": {
+    "handle": "skin-protocol-dr-stoykov",
+    "availableForSale": true,
+    "featuredImage": {
+      "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/758192536_1617421933137808_4192259368437236385_n.jpg?v=1785524729",
+      "altText": null
+    },
+    "priceRange": { "minVariantPrice": { "amount": "29.99", "currencyCode": "EUR" } },
+    "variants": { "nodes": [{ "id": "gid://shopify/ProductVariant/57995577983307", "availableForSale": true }] }
+  },
+  "burn": {
+    "handle": "burn-by-dr-stoykov",
+    "availableForSale": true,
+    "featuredImage": {
+      "url": "https://cdn.shopify.com/s/files/1/0976/4972/1675/files/burn-metabolic-energy-support-1-pack.png?v=1788106908",
+      "altText": "BURN™ Metabolic & Energy Support Complex, една опаковка"
+    },
+    "priceRange": { "minVariantPrice": { "amount": "29.99", "currencyCode": "EUR" } },
+    "variants": { "nodes": [{ "id": "gid://shopify/ProductVariant/58304312607051", "availableForSale": true }] }
+  }
+}

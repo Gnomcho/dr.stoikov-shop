@@ -161,7 +161,7 @@ export function ProductPurchase({ product }: { product: ProductData }) {
               min={1}
               max={MAX_QUANTITY}
               onChange={(event) => setQuantity(clamp(Number.parseInt(event.currentTarget.value, 10) || 1))}
-              className="w-full min-w-0 flex-1 [appearance:textfield] bg-transparent text-center focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-full min-w-0 flex-1 [appearance:textfield] bg-transparent text-center [&::-webkit-inner-spin-button]:appearance-none"
             />
             <button
               type="button"

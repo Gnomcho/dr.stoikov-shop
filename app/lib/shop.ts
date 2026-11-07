@@ -1,6 +1,6 @@
 import type { ShopAnalytics, ShopifyScriptsShop } from "@shopify/hydrogen";
 
-export const SHOP_NAME = "Dr. Stoykov";
+export const SHOP_NAME = "STOYKOVMED";
 
 export const storefrontConfig = {
   storeDomain: "6kd1ae-88.myshopify.com",

@@ -6,6 +6,7 @@ import { ProductInfoTabs } from "~/components/product/product-info-tabs";
 import { ProductPurchase, variantUrl } from "~/components/product/product-purchase";
 import { pageTitle } from "~/lib/meta";
 import { ProductProvider } from "~/lib/product";
+import { protocolByHandle } from "~/lib/protocols";
 import { storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/product";
 
@@ -116,6 +117,10 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
   });
 
   if (!data?.product) throw new Response("Not Found", { status: 404 });
+  // The protocols' admin descriptions aren't shown (see ProductInfoTabs), so they aren't sent to the browser either.
+  if (protocolByHandle(data.product.handle)) {
+    return { product: { ...data.product, description: "", descriptionHtml: "" } };
+  }
   return { product: data.product };
 }
 
@@ -123,7 +128,11 @@ export function meta({ data }: Route.MetaArgs) {
   if (!data) return [{ title: pageTitle() }];
   const { product } = data;
   const title = pageTitle(product.seo.title ?? product.title);
-  const description = product.seo.description ?? product.description;
+  const protocol = protocolByHandle(product.handle);
+  // For the protocols, built from the site's facts rather than the merchant's description (see ProductInfoTabs).
+  const description = protocol
+    ? `${protocol.name} — хранителна добавка. ${protocol.descriptor}. Активни съставки: ${protocol.ingredients}. ${protocol.dose}.`
+    : (product.seo.description ?? product.description);
   const image = product.featuredImage?.url;
   const { amount, currencyCode } = product.priceRange.minVariantPrice;
 
@@ -215,7 +224,7 @@ export default function Product({ loaderData }: Route.ComponentProps) {
             <ProductPurchase product={product} />
           </div>
         </div>
-        <ProductInfoTabs descriptionHtml={product.descriptionHtml} />
+        <ProductInfoTabs descriptionHtml={product.descriptionHtml} protocol={protocolByHandle(product.handle)} />
       </div>
     </ProductProvider>
   );

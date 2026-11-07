@@ -24,7 +24,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@fontsource/trirong": "^5.3.0",
     "@shopify/hydrogen": "^2026.10.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -64,6 +63,7 @@
     "playwright": "^1.64.1",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
     "storybook": "^10.6.5",
     "tailwindcss": "^4.3.4",
     "typescript": "^5.9.3",

@@ -40,7 +40,7 @@ export const WithItems: Story = {
       "/products/deflamax-by-dr-stoykov",
     );
     await expect(canvas.getByRole("textbox", { name: /^Количество на/ })).toHaveValue("2");
-    await expect(canvas.getAllByText("€113,98")).toHaveLength(2);
+    await expect(canvas.getAllByText("113,98 €")).toHaveLength(2);
     await expect(canvas.queryByText("Default Title")).not.toBeInTheDocument();
     await expect(canvas.getByRole("link", { name: "Поръчай" })).toHaveAttribute(
       "href",

@@ -30,8 +30,8 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("link")).toHaveAttribute("href", "/products/deflamax-by-dr-stoykov");
-    await expect(canvas.getByText("€56,99")).toBeVisible();
-    await expect(canvas.getByText("/ 111.46 лв.")).toBeVisible();
+    await expect(canvas.getByText("56,99 €")).toBeVisible();
+    await expect(canvas.getByText("/ 111,46 лв.")).toBeVisible();
     await expect(canvas.queryByText("Разпродажба")).not.toBeInTheDocument();
   },
 };
@@ -41,8 +41,8 @@ export const OnSale: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Разпродажба")).toBeVisible();
-    await expect(canvas.getByText("€29,99")).toBeVisible();
-    await expect(canvas.getByText("€49,99")).toBeVisible();
+    await expect(canvas.getByText("29,99 €")).toBeVisible();
+    await expect(canvas.getByText("49,99 €")).toBeVisible();
   },
 };
 

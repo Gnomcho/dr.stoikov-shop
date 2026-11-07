@@ -16,8 +16,13 @@ export const Default: Story = {
   decorators: [withStore()],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("link", { name: /Количка, артикули: 0/ })).toHaveAttribute("href", "/cart");
-    await expect(canvas.getByRole("link", { name: "Новини" })).toHaveAttribute("href", "/blogs/новини");
+    await expect(canvas.getByRole("link", { name: "Количка, празна" })).toHaveAttribute("href", "/cart");
+    // Products by name, and the home page's sections: nothing that leads to an empty page.
+    await expect(canvas.getByRole("link", { name: "SKIN PROTOCOL" })).toHaveAttribute(
+      "href",
+      "/products/skin-protocol-dr-stoykov",
+    );
+    await expect(canvas.getByRole("link", { name: "Въпроси" })).toHaveAttribute("href", "/#faq");
   },
 };
 
@@ -32,8 +37,7 @@ export const CartLinkOpensDrawer: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const link = canvas.getByRole("link", { name: /Количка, артикули: 2/ });
-    await expect(link).toHaveTextContent("€113,98");
+    const link = canvas.getByRole("link", { name: "Количка, 2 артикула" });
 
     await userEvent.click(link);
 
@@ -46,7 +50,11 @@ export const MobileMenu: Story = {
   decorators: [withStore()],
   globals: { viewport: { value: "mobile1" } },
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Отвори менюто" }));
-    await expect(await screen.findByRole("link", { name: "Начало" })).toHaveAttribute("href", "/");
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Меню" }));
+    const menu = await screen.findByRole("navigation", { name: "Мобилна навигация" });
+    await expect(within(menu).getByRole("link", { name: /BURN/ })).toHaveAttribute(
+      "href",
+      "/products/burn-by-dr-stoykov",
+    );
   },
 };

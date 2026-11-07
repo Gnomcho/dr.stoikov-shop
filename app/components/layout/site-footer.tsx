@@ -1,49 +1,48 @@
 import { Link } from "react-router";
-import { storeFile } from "~/lib/images";
-import { paths } from "~/lib/paths";
+import { Wordmark } from "~/components/brand/wordmark";
+import { contact, paths } from "~/lib/paths";
+import { PROTOCOLS } from "~/lib/protocols";
 
+// The founder's own channels, where he publishes.
 const SOCIAL_LINKS = [
   { href: "https://www.instagram.com/dr.martin_stoykov", label: "Instagram" },
   { href: "https://www.facebook.com/share/1ZnA5GhEW9/?mibextid=wwXIfr", label: "Facebook" },
   { href: "https://www.tiktok.com/@dr.stoykov", label: "TikTok" },
   { href: "https://youtube.com/@dr.stoykov", label: "YouTube" },
-  { href: "https://superdoc.bg/klinika/dkts-2-medika", label: "SuperDoc" },
-  { href: "https://www.healee.com/bg/274533", label: "Healee" },
 ];
 
-const PHONES = [
-  { href: "tel:082502430", label: "082 502 430" },
-  { href: "tel:082502480", label: "082 502 480" },
-  { href: "tel:0884517551", label: "0884 517 551" },
+const COLUMNS = [
+  {
+    title: "Продукти",
+    links: [
+      ...PROTOCOLS.map(({ handle, name }) => ({ to: paths.product(handle), label: name })),
+      { to: paths.catalog, label: "Всички продукти" },
+    ],
+  },
+  {
+    title: "Помощ",
+    links: [
+      { to: paths.shipping, label: "Доставка и плащане" },
+      { to: paths.returns, label: "Връщане и отказ" },
+      { to: paths.terms, label: "Общи условия" },
+      { to: paths.privacy, label: "Поверителност" },
+      { to: paths.faq, label: "Често задавани въпроси" },
+    ],
+  },
 ];
 
-const QUICK_LINKS = [
-  { to: paths.home, label: "Начало" },
-  { to: paths.catalog, label: "Продукти" },
-  { to: paths.blog, label: "Новини" },
-  { to: paths.mission, label: "Философия зад бранда" },
-  { to: paths.contact, label: "Контакти" },
-  { to: paths.terms, label: "Общи условия" },
-];
-
-const columnTitle = "mb-8 font-serif text-sm font-medium tracking-[2px] text-gold uppercase";
+const columnTitle = "mb-5 font-sans text-[13px] font-semibold tracking-[0.12em] text-gold uppercase";
 
 export function SiteFooter() {
   return (
-    <footer className="dark border-t border-white/10 bg-black px-5 pt-20 pb-5 font-sans text-white">
-      <div className="mx-auto mb-14 grid max-w-350 gap-12 md:grid-cols-3 md:gap-20">
-        <div>
-          <img
-            src={storeFile("logo.jpg", 400)}
-            alt="Dr. Stoykov Plastic Surgery"
-            loading="lazy"
-            className="mb-6 w-full max-w-45 mix-blend-screen brightness-90 contrast-125"
-          />
-          <p className="mb-8 max-w-[90%] text-sm/relaxed text-muted-foreground">
-            Премиум грижа и естетична медицина от ново поколение. Доверете се на опита на д-р Стойков за постигане на
-            хармония и здраве.
+    <footer className="dark border-t border-white/10 bg-black px-5 pt-12 pb-8 text-white min-[1100px]:px-10">
+      <div className="mx-auto grid max-w-300 grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-10">
+        <div className="col-span-2 md:col-span-1">
+          <Wordmark className="mb-5 h-4.5 w-auto text-ivory" />
+          <p className="mb-6 max-w-75 text-[15px]/relaxed text-bone">
+            Хранителни добавки, формулирани от пластичния хирург д-р Мартин Стойков.
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
             {SOCIAL_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <a href={href} target="_blank" rel="noreferrer" className="text-gold hover:underline">
@@ -54,50 +53,51 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h2 className={columnTitle}>Работно време</h2>
-          <dl className="mb-8 text-sm text-muted-foreground">
-            <div className="flex justify-between border-b border-white/10 pb-3">
-              <dt>Понеделник - Петък</dt>
-              <dd>09:00 - 18:00</dd>
-            </div>
-            <div className="flex justify-between pt-3">
-              <dt>Събота - Неделя</dt>
-              <dd>Почивен ден</dd>
-            </div>
-          </dl>
-          <ul className="mb-4 flex flex-col gap-2 text-sm">
-            {PHONES.map(({ href, label }) => (
-              <li key={href}>
-                <a href={href} className="text-gold hover:underline">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <address className="text-sm text-muted-foreground not-italic">
-            Ул. Академик Михаил Андреев 21
-            <br />
-            София, България
-          </address>
-        </div>
+        {COLUMNS.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <h2 className={columnTitle}>{title}</h2>
+            <ul className="flex flex-col gap-2.5 text-[15px]">
+              {links.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className="text-bone transition-colors hover:text-gold">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
-        <div>
-          <h2 className={columnTitle}>Бързи връзки</h2>
-          <ul className="flex flex-col gap-3 text-sm">
-            {QUICK_LINKS.map(({ to, label }) => (
-              <li key={to}>
-                <Link to={to} className="text-muted-foreground transition-colors hover:text-gold">
-                  {label}
-                </Link>
-              </li>
-            ))}
+        <div className="col-span-2 md:col-span-1">
+          <h2 className={columnTitle}>Контакт</h2>
+          <ul className="flex flex-col gap-2.5 text-[15px] md:mb-4">
+            <li>
+              <a href={`mailto:${contact.email}`} className="break-all text-gold hover:underline">
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={contact.phone.href} className="text-gold hover:underline">
+                {contact.phone.label}
+              </a>
+            </li>
           </ul>
+          <p className="text-sm/relaxed text-bone max-md:hidden">
+            Отговаряме в работни дни до 48 часа. Плащане с карта или при доставка.
+          </p>
         </div>
       </div>
-      <p className="border-t border-white/10 pt-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Dr. Stoykov. Всички права запазени.
-      </p>
+
+      {/* The operator details the E-Commerce Act (ЗЕТ, чл. 4) requires, as in the terms. */}
+      <div className="mx-auto mt-10 max-w-300 border-t border-white/10 pt-6 text-sm/relaxed text-[#a39d93]">
+        <p>
+          „Стойковмед“ ЕООД · ЕИК 208615035 · ДДС № BG208615035 · ул. „Хан Крум“ 13, ет. 3, ап. 9, 5800 Плевен ·{" "}
+          <a href="https://kzp.bg" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            Комисия за защита на потребителите
+          </a>
+        </p>
+        <p className="mt-2">© {new Date().getFullYear()} „Стойковмед“ ЕООД. Всички права запазени.</p>
+      </div>
     </footer>
   );
 }

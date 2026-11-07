@@ -37,8 +37,8 @@ describe("getBuyerIp", () => {
 
 describe("pageTitle", () => {
   it("appends the shop name unless the title already has it", () => {
-    expect(pageTitle()).toBe("Dr. Stoykov");
-    expect(pageTitle("Продукти")).toBe("Продукти – Dr. Stoykov");
-    expect(pageTitle("BURN™ by Dr. Stoykov")).toBe("BURN™ by Dr. Stoykov");
+    expect(pageTitle()).toBe("STOYKOVMED");
+    expect(pageTitle("Продукти")).toBe("Продукти – STOYKOVMED");
+    expect(pageTitle("STOYKOVMED · Хранителни добавки")).toBe("STOYKOVMED · Хранителни добавки");
   });
 });
