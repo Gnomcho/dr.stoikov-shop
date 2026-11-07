@@ -1,0 +1,111 @@
+{
+  "slug": "bosvelia-polzi-i-protivopokazania",
+  "title": "Босвелия: какво е, ползи и противопоказания",
+  "metaTitle": "Босвелия: ползи, противопоказания и дози",
+  "description": "Босвелия: ползи според проучванията, какво значат 65% босвелиеви киселини и AKBA, как се приема с храна и кога да я избягвате. Прочетете повече.",
+  "excerpt": "Какво е индийският тамян, какво показват прегледите за босвелията, как да четете 65% и AKBA на етикета и кой трябва да внимава с нея.",
+  "primaryKeyword": "босвелия ползи",
+  "secondaryKeywords": [
+    "босвелия серата",
+    "босвелия противопоказания",
+    "босвелия как се приема",
+    "индийски тамян",
+    "босвелиеви киселини",
+    "босвелия странични ефекти",
+    "босвелия за какво се използва"
+  ],
+  "product": "deflamax",
+  "image": "bosvelia",
+  "imageAlt": "Кехлибарени парчета смола от босвелия (индийски тамян) в месингова купичка върху тъмен камък",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "За какво се използва босвелията?",
+      "answer": "В индийската аюрведична традиция смолата се използва от векове. Днес екстрактът ѝ е съставка на хранителни добавки. Клиничните проучвания с него са малко на брой, с малко участници и различни екстракти, а резултатите им са разнородни. В ЕС няма разрешени здравни претенции за босвелия, а хранителните добавки не са лекарства."
+    },
+    {
+      "question": "Какви са противопоказанията на босвелията?",
+      "answer": "Няма данни за безопасността при бременност и кърмене, затова приемът не се препоръчва без лекарски съвет. Внимание е нужно и при прием на лекарства за разреждане на кръвта, при няколко лекарства едновременно, преди операция, под 18 години и при алергия към смолата. Консултирайте се с лекар или фармацевт, преди да започнете."
+    },
+    {
+      "question": "Как и кога се приема босвелия?",
+      "answer": "По време на хранене, което съдържа мазнини. В проучване от 2004 г. здрави мъже, приели 786 mg сух екстракт с храна с високо съдържание на мазнини, имат няколко пъти повече босвелиеви киселини в кръвта, отколкото след прием на гладно. Часът от деня не е изследван, затова следвайте указанието на етикета."
+    },
+    {
+      "question": "Какво означава AKBA на етикета?",
+      "answer": "AKBA е 3-ацетил-11-кето-β-босвелиева киселина, една от босвелиевите киселини. Обогатените екстракти посочват процента AKBA, например 30%, а стандартните посочват общите босвелиеви киселини, например 65%. Двете мерки не се сравняват пряко. Нивата на AKBA в кръвта след прием са ниски, а точният механизъм на действие не е изяснен."
+    },
+    {
+      "question": "Може ли босвелия да се приема заедно с куркума?",
+      "answer": "Двете често се комбинират, а мрежов мета-анализ от 2026 г. сравнява куркума, босвелия и смесите им в 20 проучвания. Авторите заключават, че ползата от комбинацията тепърва трябва да се проучи. И двете се приемат с храна, която съдържа мазнини. Ако приемате лекарства за разреждане на кръвта, първо се консултирайте с лекар."
+    },
+    {
+      "question": "Безопасна ли е босвелията при продължителен прием?",
+      "answer": "Най-дългото проучване, описано тук, е планирано за 52 седмици с 2,4 g екстракт дневно. То е прекратено предсрочно, но не открива повече нежелани реакции, отколкото при плацебо. Прегледът на Cochrane не съобщава за сериозни нежелани реакции. Данните за прием в продължение на години обаче са малко, а горна граница в ЕС не е определена, затова следвайте етикета."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Oral herbal therapies for treating osteoarthritis",
+      "publisher": "Cochrane Database of Systematic Reviews",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24848732/"
+    },
+    {
+      "title": "Effectiveness of Boswellia and Boswellia extract for osteoarthritis patients: a systematic review and meta-analysis",
+      "publisher": "BMC Complementary Medicine and Therapies",
+      "year": 2020,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32680575/"
+    },
+    {
+      "title": "Efficacy of Extracts of Oleogum Resin of Boswellia in the Treatment of Knee Osteoarthritis: A Systematic Review and Meta-Analysis",
+      "publisher": "Phytotherapy Research",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39314013/"
+    },
+    {
+      "title": "Evaluating the efficacy and safety of Curcuma longa, Boswellia serrata, and their mixed formulation in treating knee osteoarthritis: A systematic review and network meta-analysis",
+      "publisher": "Complementary Therapies in Medicine",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41082950/"
+    },
+    {
+      "title": "Boswellia serrata: an overall assessment of in vitro, preclinical, pharmacokinetic and clinical data",
+      "publisher": "Clinical Pharmacokinetics",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21553931/"
+    },
+    {
+      "title": "Effect of food intake on the bioavailability of boswellic acids from a herbal preparation in healthy volunteers",
+      "publisher": "Planta Medica",
+      "year": 2004,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15643550/"
+    },
+    {
+      "title": "A double blind, randomized, placebo controlled study of the efficacy and safety of 5-Loxin for treatment of osteoarthritis of the knee",
+      "publisher": "Arthritis Research & Therapy",
+      "year": 2008,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18667054/"
+    },
+    {
+      "title": "Efficacy and tolerability of Boswellia serrata extract in treatment of osteoarthritis of knee – a randomized double blind placebo controlled trial",
+      "publisher": "Phytomedicine",
+      "year": 2003,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12622457/"
+    },
+    {
+      "title": "Randomized, placebo-controlled, double-blind trial of Boswellia serrata in maintaining remission of Crohn's disease: good safety profile but lack of efficacy",
+      "publisher": "Inflammatory Bowel Diseases",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20848527/"
+    },
+    {
+      "title": "Boswellia",
+      "publisher": "Memorial Sloan Kettering Cancer Center",
+      "year": 2026,
+      "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/boswellia"
+    }
+  ],
+  "related": ["kurkuma-polzi-i-vredi", "resveratrol-polzi-i-vredi", "kvercetin-za-kakvo-pomaga"]
+}

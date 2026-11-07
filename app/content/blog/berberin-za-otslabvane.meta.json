@@ -1,0 +1,111 @@
+{
+  "slug": "berberin-za-otslabvane",
+  "title": "Берберин за отслабване: наистина ли е „природният Оземпик“?",
+  "metaTitle": "Берберин за отслабване: „природен Оземпик“?",
+  "description": "Берберин за отслабване: какво измерват проучванията, защо не е природен Оземпик и какво казва EFSA за безопасността. Прочетете фактите.",
+  "excerpt": "Какво измерват проучванията с берберин, защо сравнението с Оземпик не издържа и какво казват EFSA и ANSES за безопасността му.",
+  "primaryKeyword": "берберин за отслабване",
+  "secondaryKeywords": [
+    "берберин мнения",
+    "берберин противопоказания",
+    "берберин странични ефекти",
+    "берберин кога се пие",
+    "берберин или оземпик",
+    "природен оземпик",
+    "берберинови лепенки"
+  ],
+  "product": "burn",
+  "image": "berberin",
+  "imageAlt": "Клонка берберис с червени плодове и резени жълт корен, източник на берберин, върху тъмен камък",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Какво е берберин и за какво се използва?",
+      "answer": "Берберинът е жълт горчив алкалоид от растения като индийския берберис и киселия трън. В добавките се среща най-често като берберинов хлорид. Проучванията при хора измерват показатели като тегло, обиколка на талията, кръвна захар и мазнини в кръвта, но за берберина няма разрешени здравни претенции в ЕС. Хранителните добавки не са лекарства."
+    },
+    {
+      "question": "Кога се пие берберин и как се приема?",
+      "answer": "В проучванията берберинът е приеман през устата, в капсули или таблетки, по 300–1500 mg дневно за 12 до 20 седмици. Тези дози описват условията на проучванията и не са препоръка за самостоятелен прием. Следвайте указанията на етикета, обикновено прием по време на хранене, и не надвишавайте посочената доза. ANSES описва фармакологични ефекти от 400 mg дневно, а EFSA не е определил безопасен прием, затова първо се консултирайте с лекар или фармацевт."
+    },
+    {
+      "question": "Какви са противопоказанията и страничните ефекти на берберин?",
+      "answer": "Най-честите странични ефекти са запек, диария, гадене и болки в корема. Възможни са ниска кръвна захар и ниско кръвно налягане. ANSES съветва деца, юноши, бременни и кърмещи жени да избягват добавките с берберин. Той може да взаимодейства с лекарства, включително метформин, циклоспорин и дигоксин, затова при прием на лекарства се консултирайте с лекар или фармацевт."
+    },
+    {
+      "question": "Берберин или Оземпик: каква е разликата?",
+      "answer": "Оземпик и Уиговю съдържат семаглутид, лекарство по лекарско предписание, оценено от EMA. В изпитването STEP 1 разликата в теглото спрямо плацебо е 12,7 kg за 68 седмици. Берберинът е хранителна добавка без разрешени здравни претенции; в мета-анализ от 2025 г. разликата спрямо контролните групи е под 1 kg. Прякорът „природен Оземпик“ е маркетинг, а не научен термин."
+    },
+    {
+      "question": "Действат ли бербериновите лепенки?",
+      "answer": "При проверка в PubMed през ноември 2026 г. не открихме рандомизирани проучвания при хора с берберинови лепенки. Наличните данни за теглото са от проучвания с прием през устата, а и там разликата е малка. Затова твърденията за ефект на лепенките нямат опора в клинични изследвания. За берберина в ЕС няма и разрешени здравни претенции."
+    },
+    {
+      "question": "Какви са мненията за берберин?",
+      "answer": "Отзивите във форумите описват лични впечатления, без контролна група и често при едновременна промяна в храненето и движението. Затова не показват какъв е ефектът на самия берберин. Контролираните проучвания отчитат средна разлика в теглото под 1 kg, а EFSA проверява безопасността му. Преди да се доверите на чужд опит, проверете етикета и се консултирайте с лекар."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EFSA's draft opinion on the safety of plant preparations containing berberine (stakeholder webinar, 22 April 2026)",
+      "publisher": "EFSA",
+      "year": 2026,
+      "url": "https://www.efsa.europa.eu/sites/default/files/2026-05/2026_04_22_FBOs%20meeting_BBR_final.pdf"
+    },
+    {
+      "title": "Utilisation de plantes à base de berbérine dans les compléments alimentaires",
+      "publisher": "ANSES",
+      "year": 2019,
+      "url": "https://www.anses.fr/fr/content/utilisation-de-plantes-base-de-berberine-dans-les-complements-alimentaires"
+    },
+    {
+      "title": "The effect of berberine on obesity indices: a systematic review and meta-analysis",
+      "publisher": "International Journal of Obesity (Elahi Vahed et al.)",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41310257/"
+    },
+    {
+      "title": "Efficacy and safety of berberine on the components of metabolic syndrome: a systematic review and meta-analysis of randomized placebo-controlled trials",
+      "publisher": "Frontiers in Pharmacology (Liu et al.)",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40740996/"
+    },
+    {
+      "title": "Once-Weekly Semaglutide in Adults with Overweight or Obesity (STEP 1)",
+      "publisher": "New England Journal of Medicine (Wilding et al.)",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33567185/"
+    },
+    {
+      "title": "Wegovy (semaglutide): EPAR",
+      "publisher": "EMA",
+      "year": 2022,
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/wegovy"
+    },
+    {
+      "title": "Pharmacokinetic of berberine, the main constituent of Berberis vulgaris L.: A comprehensive review",
+      "publisher": "Phytotherapy Research (Khoshandam et al.)",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36221815/"
+    },
+    {
+      "title": "Регламент (ЕС) 2022/2340 на Комисията относно екстрактите от зелен чай, съдържащи (−)-епигалокатехин-3-галат",
+      "publisher": "EUR-Lex",
+      "year": 2022,
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj/bul"
+    },
+    {
+      "title": "Регламент (ЕО) № 1924/2006 относно хранителните и здравните претенции за храните",
+      "publisher": "EUR-Lex",
+      "year": 2006,
+      "url": "https://eur-lex.europa.eu/eli/reg/2006/1924/oj/bul"
+    },
+    {
+      "title": "Регламент (ЕС) № 432/2012 на Комисията за създаване на списък на разрешените здравни претенции",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj/bul"
+    }
+  ],
+  "related": ["kurkuma-polzi-i-vredi", "kvercetin-za-kakvo-pomaga"]
+}

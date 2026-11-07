@@ -1,0 +1,110 @@
+{
+  "slug": "kvercetin-za-kakvo-pomaga",
+  "title": "Кверцетин: за какво помага, в кои храни го има и кога е нужна добавка",
+  "metaTitle": "Кверцетин за какво помага: храни, доза, рискове",
+  "description": "Кверцетин за какво помага според изследванията, в кои храни го има най-много, каква доза се изследва и с кои лекарства не се съчетава. Вижте данните.",
+  "excerpt": "Какво показват изследванията за кверцетина, в кои храни го има най-много, как да четете етикета и кога първо да говорите с лекар.",
+  "primaryKeyword": "кверцетин за какво помага",
+  "secondaryKeywords": [
+    "кверцетин в кои храни се съдържа",
+    "кверцетин кога се пие",
+    "кверцетин противопоказания",
+    "кверцетин дихидрат",
+    "кверцетин ползи",
+    "кверцетин с бромелаин"
+  ],
+  "product": "deflamax",
+  "image": "kvercetin",
+  "imageAlt": "Разрязан червен лук, каперси в купичка, резени ябълка с кората и боровинки върху тъмна повърхност",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Кверцетин за какво помага?",
+      "answer": "В ЕС кверцетинът няма разрешени здравни претенции, затова не може да се твърди, че има полза за определена функция на организма. При хора е изследван главно във връзка с кръвното налягане и издръжливостта. Мета-анализ от 2016 г. на 7 проучвания отчита понижение с около 3 mm Hg при дози над 500 mg, а преглед от 2011 г. – около 2% по-добра издръжливост. И двата ефекта са малки."
+    },
+    {
+      "question": "В кои храни се съдържа кверцетин?",
+      "answer": "Според базата данни на USDA най-много кверцетин има в каперсите (около 234 mg на 100 g), листата на девесила, копъра, кориандъра и червения лук (39 mg на 100 g). Добри източници са още кромид лукът, кейлът, бъзът, елдата, боровинките и ябълките с кората. Обелената ябълка съдържа около 4 пъти по-малко кверцетин от неолупената."
+    },
+    {
+      "question": "Кога се пие кверцетин?",
+      "answer": "Няма проучвания, които да сравняват сутрешен и вечерен прием, затова следвайте указанията на етикета. Обикновено добавките се приемат с храна. Кверцетинът се усвоява слабо, затова някои продукти използват форми с лецитин. Повечето проучвания при хора траят от няколко дни до 12 седмици, а за по-дълъг прием на високи дози данните са недостатъчни."
+    },
+    {
+      "question": "Какви са противопоказанията на кверцетина?",
+      "answer": "Не приемайте кверцетин без лекар, ако сте бременна или кърмите, ако имате хронично заболяване, например на бъбреците, и ако приемате лекарства, особено за разреждане на кръвта. В лабораторни условия кверцетинът потиска чернодробни ензими, които разграждат много лекарства. Нежеланите ефекти в проучванията са редки и леки, но дългосрочни данни за високи дози липсват."
+    },
+    {
+      "question": "Може ли кверцетин за деца?",
+      "answer": "Повечето добавки с кверцетин са предназначени за възрастни, а данните за безопасността им при деца са оскъдни. DEFLAMAX например не се препоръчва под 18 години. Децата получават кверцетин от лука, ябълките с кората и горските плодове в обичайното меню. Ако обмисляте добавка за дете, първо се консултирайте с педиатър."
+    },
+    {
+      "question": "Може ли кверцетин и ресвератрол да се приемат заедно?",
+      "answer": "Двата полифенола често се съчетават в едни и същи продукти. Хранителната добавка DEFLAMAX например съдържа 100 mg кверцетин дихидрат и 50 mg ресвератрол в една дневна капсула. И двата влияят на чернодробните ензими, които разграждат лекарства. Ако приемате лекарства, обсъдете комбинацията с лекар или фармацевт, преди да започнете."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scientific Opinion on the substantiation of health claims related to quercetin (ID 1647, 1844, 1845, 1846) pursuant to Article 13(1) of Regulation (EC) No 1924/2006",
+      "publisher": "EFSA",
+      "year": 2011,
+      "url": "https://doi.org/10.2903/j.efsa.2011.2067"
+    },
+    {
+      "title": "Commission Regulation (EU) No 432/2012 establishing a list of permitted health claims made on foods",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+    },
+    {
+      "title": "Effects of Quercetin on Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "publisher": "Journal of the American Heart Association (PubMed)",
+      "year": 2016,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27405810/"
+    },
+    {
+      "title": "Quercetin and endurance exercise capacity: a systematic review and meta-analysis",
+      "publisher": "Medicine & Science in Sports & Exercise (PubMed)",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21606866/"
+    },
+    {
+      "title": "Safety Aspects of the Use of Quercetin as a Dietary Supplement",
+      "publisher": "Molecular Nutrition & Food Research (PubMed)",
+      "year": 2018,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29127724/"
+    },
+    {
+      "title": "Improved Oral Absorption of Quercetin from Quercetin Phytosome, a New Delivery System Based on Food Grade Lecithin",
+      "publisher": "European Journal of Drug Metabolism and Pharmacokinetics (PubMed)",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30328058/"
+    },
+    {
+      "title": "USDA Database for the Flavonoid Content of Selected Foods, Release 3.3",
+      "publisher": "USDA Agricultural Research Service",
+      "year": 2018,
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/Flav/Flav3.3.pdf"
+    },
+    {
+      "title": "Quercetin (About Herbs)",
+      "publisher": "Memorial Sloan Kettering Cancer Center",
+      "year": 2023,
+      "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/quercetin"
+    },
+    {
+      "title": "Quercetin (CID 5280343)",
+      "publisher": "PubChem, National Institutes of Health",
+      "year": 2026,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5280343"
+    },
+    {
+      "title": "Quercetin Dihydrate (CID 5284452)",
+      "publisher": "PubChem, National Institutes of Health",
+      "year": 2026,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284452"
+    }
+  ],
+  "related": ["resveratrol-polzi-i-vredi", "kurkuma-polzi-i-vredi", "astaksantin-za-kakvo-pomaga"]
+}

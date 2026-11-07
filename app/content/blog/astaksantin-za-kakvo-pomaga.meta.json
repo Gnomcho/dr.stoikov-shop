@@ -1,0 +1,111 @@
+{
+  "slug": "astaksantin-za-kakvo-pomaga",
+  "title": "Астаксантин: за какво помага и какво казват изследванията за кожата",
+  "metaTitle": "Астаксантин: за какво помага и какво е доказано",
+  "description": "Астаксантин: за какво помага според изследванията за кожата, какви са границите в ЕС и как да четете етикета. Вижте какво е доказано и какво не.",
+  "excerpt": "Какво показват изследванията за астаксантина и кожата, какви граници важат в ЕС, колко има в храните и как да изчислите реалното количество на етикета.",
+  "primaryKeyword": "астаксантин за какво помага",
+  "secondaryKeywords": [
+    "астаксантин ползи",
+    "астаксантин противопоказания",
+    "астаксантин за лице",
+    "астаксантин кога се приема",
+    "астаксантин дневна доза",
+    "астаксантин за очи",
+    "астаксантин какво е"
+  ],
+  "product": "deflamax",
+  "image": "astaksantin",
+  "imageAlt": "Стъклена колба с наситено червена течност и частици от микроводорасли, източник на астаксантин, върху светъл ленен плат",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Кога се приема астаксантин?",
+      "answer": "Приемайте го по време на хранене, което съдържа мазнини, защото астаксантинът е мастноразтворим и се усвоява по-добре с тях. Няма данни, че сутрин или вечер има значение, затова изберете време, което ви е удобно всеки ден. В проучванията за кожата показателите са измервани след 4 до 16 седмици редовен прием."
+    },
+    {
+      "question": "Каква е дневната доза астаксантин?",
+      "answer": "В проучванията при хора най-често се използват 4–12 mg астаксантин дневно, но тези дози описват условията на изследванията и не са препоръка за самостоятелен прием. В ЕС добавките с олеорезин от Haematococcus pluvialis могат да осигуряват до 8 mg дневно за хора над 14 години, 5,7 mg за юноши от 10 до 14 години и 2,3 mg за деца от 3 до 10 години. Не приемайте две добавки с астаксантин в един и същ ден."
+    },
+    {
+      "question": "Какви са противопоказанията на астаксантин?",
+      "answer": "В ЕС добавките с богат на астаксантин олеорезин са разрешени за деца от 3 години нагоре само в по-ниски дози и само ако етикетът е предназначен за тяхната възраст, затова не давайте на дете добавка за възрастни. Не приемайте две добавки с астаксантин в един и същ ден. При бременност и кърмене данните са недостатъчни, затова не започвайте прием без лекар. Ако приемате лекарства, консултирайте се с лекар или фармацевт."
+    },
+    {
+      "question": "Може ли астаксантин да се приема с ресвератрол или витамин C?",
+      "answer": "Такива комбинации са чести: например DEFLAMAX съдържа и астаксантин, и ресвератрол. Не приемайте в един и същ ден две добавки с астаксантин, например DEFLAMAX и SKIN PROTOCOL. Витамин C допринася за защитата на клетките от оксидативен стрес, а за астаксантина и ресвератрола няма разрешени здравни претенции. Ако приемате лекарства, консултирайте се с лекар или фармацевт."
+    },
+    {
+      "question": "Какво показват проучванията за астаксантин и очите?",
+      "answer": "Има малки проучвания, най-вече за зрителна умора, често с комбинации от няколко каротеноида. Систематичен преглед от 2025 г. на 9 рандомизирани проучвания отчита скромни промени, но подчертава, че изследванията са малки, разнородни и кратки. Само едно от тях е с астаксантин самостоятелно, затова не може да се каже, че астаксантинът има доказан ефект върху зрението."
+    },
+    {
+      "question": "Може ли астаксантинът да замени слънцезащитния крем?",
+      "answer": "Не. В едно малко проучване с 23 души прием на 4 mg дневно за 9 седмици е свързан с малко по-голяма поносимост на кожата към UV лъчи. Това не е ефект, който може да се сравни с крем със SPF. Кремът, сянката и облеклото остават основната защита от слънцето."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Systematic Review and Meta-Analysis on the Effects of Astaxanthin on Human Skin Ageing",
+      "publisher": "Nutrients (Zhou et al.)",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34578794/"
+    },
+    {
+      "title": "Effects of Astaxanthin Supplementation on Skin Health: A Systematic Review of Clinical Studies",
+      "publisher": "Journal of Dietary Supplements (Ng et al.)",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32202443/"
+    },
+    {
+      "title": "The Protective Role of Astaxanthin for UV-Induced Skin Deterioration in Healthy People: A Randomized, Double-Blind, Placebo-Controlled Trial",
+      "publisher": "Nutrients (Ito et al.)",
+      "year": 2018,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29941810/"
+    },
+    {
+      "title": "Nutritional Supplementation for Myopia Prevention and Control: A Systematic Review of Randomized Controlled Trials",
+      "publisher": "Nutrients (Martinez-Perez, Oliveira)",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41515122/"
+    },
+    {
+      "title": "Astaxanthin: How much is too much? A safety review",
+      "publisher": "Phytotherapy Research (Brendler, Williamson)",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31788888/"
+    },
+    {
+      "title": "Safety of astaxanthin for its use as a novel food in food supplements",
+      "publisher": "EFSA",
+      "year": 2020,
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5993"
+    },
+    {
+      "title": "Регламент за изпълнение (ЕС) 2023/1581 на Комисията за изменение на Регламент за изпълнение (ЕС) 2017/2470 по отношение на условията за употреба на новата храна „Олеорезин, богат на астаксантин, получен от водорасли Haematococcus pluvialis“",
+      "publisher": "EUR-Lex",
+      "year": 2023,
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2023/1581/oj/bul"
+    },
+    {
+      "title": "Регламент (ЕС) № 432/2012 на Комисията за създаване на списък на разрешените здравни претенции",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj/bul"
+    },
+    {
+      "title": "Astaxanthin: sources, extraction, stability, biological activities and its commercial applications — a review",
+      "publisher": "Marine Drugs (Ambati et al.)",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24402174/"
+    },
+    {
+      "title": "Oral bioavailability of the antioxidant astaxanthin in humans is enhanced by incorporation of lipid based formulations",
+      "publisher": "European Journal of Pharmaceutical Sciences (Odeberg et al.)",
+      "year": 2003,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12885395/"
+    }
+  ],
+  "related": ["resveratrol-polzi-i-vredi", "kolagen-za-kozha"]
+}

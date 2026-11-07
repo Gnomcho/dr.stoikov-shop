@@ -1,13 +1,15 @@
 import { gql } from "@shopify/hydrogen";
 import cormorantItalicHref from "~/assets/fonts/cormorant-garamond-italic.woff2?url";
+import { BlogSection } from "~/components/home/blog-section";
 import { FaqSection } from "~/components/home/faq-section";
 import { FormulaSection } from "~/components/home/formula-section";
 import { FounderSection } from "~/components/home/founder-section";
 import { HeroSection } from "~/components/home/hero-section";
 import { ProtocolsSection, toProtocolCards } from "~/components/home/protocols-section";
 import { RoutineSection } from "~/components/home/routine-section";
+import { articleBySlug, toCard } from "~/lib/blog.server";
 import { storeFile } from "~/lib/images";
-import { contact } from "~/lib/paths";
+import { organizationJsonLd, SHARED_SOCIAL_META } from "~/lib/organization";
 import { storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/home";
 
@@ -48,10 +50,20 @@ const HOME_QUERY = gql(
   [PROTOCOL_PRODUCT_FRAGMENT],
 );
 
+// One article from each shelf of the blog.
+const FEATURED_ARTICLES = ["kolagen-za-kozha", "kurkuma-polzi-i-vredi", "astaksantin-za-kakvo-pomaga"];
+
 export async function loader({ context, request }: Route.LoaderArgs) {
   const { data, errors } = await context.get(storefrontClientContext).graphql(HOME_QUERY);
   if (!data) throw new Error(errors?.map(({ message }) => message).join("\n"));
-  return { protocols: toProtocolCards(data), origin: new URL(request.url).origin };
+  return {
+    protocols: toProtocolCards(data),
+    articles: FEATURED_ARTICLES.flatMap((slug) => {
+      const article = articleBySlug(slug);
+      return article ? [toCard(article)] : [];
+    }),
+    origin: new URL(request.url).origin,
+  };
 }
 
 export const links: Route.LinksFunction = () => [
@@ -74,28 +86,12 @@ export function meta({ data }: Route.MetaArgs) {
     { property: "og:description", content: DESCRIPTION },
     { property: "og:image", content: image },
     { property: "og:locale", content: "bg_BG" },
+    ...SHARED_SOCIAL_META,
     {
       "script:ld+json": {
         "@context": "https://schema.org",
         "@graph": [
-          {
-            "@type": "Organization",
-            "@id": `${origin}/#organization`,
-            name: "STOYKOVMED",
-            legalName: "Стойковмед ЕООД",
-            url: `${origin}/`,
-            email: contact.email,
-            telephone: contact.phone.label,
-            vatID: "BG208615035",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "ул. „Хан Крум“ 13, ет. 3, ап. 9",
-              postalCode: "5800",
-              addressLocality: "Плевен",
-              addressCountry: "BG",
-            },
-            founder: { "@type": "Person", name: "д-р Мартин Стойков", jobTitle: "Пластичен хирург" },
-          },
+          organizationJsonLd(origin),
           {
             "@type": "WebSite",
             "@id": `${origin}/#website`,
@@ -118,6 +114,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <FounderSection />
       <FormulaSection />
       <RoutineSection />
+      <BlogSection articles={loaderData.articles} />
       <FaqSection />
     </>
   );

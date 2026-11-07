@@ -1,9 +1,11 @@
 import { AnalyticsEvent, getSelectedProductOptions, gql } from "@shopify/hydrogen";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { ArticleCard } from "~/components/blog/article-card";
 import { ProductGallery } from "~/components/product/product-gallery";
 import { ProductInfoTabs } from "~/components/product/product-info-tabs";
 import { ProductPurchase, variantUrl } from "~/components/product/product-purchase";
+import { cardsForProduct } from "~/lib/blog.server";
 import { pageTitle } from "~/lib/meta";
 import { ProductProvider } from "~/lib/product";
 import { protocolByHandle } from "~/lib/protocols";
@@ -118,10 +120,14 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
 
   if (!data?.product) throw new Response("Not Found", { status: 404 });
   // The protocols' admin descriptions aren't shown (see ProductInfoTabs), so they aren't sent to the browser either.
-  if (protocolByHandle(data.product.handle)) {
-    return { product: { ...data.product, description: "", descriptionHtml: "" } };
+  const protocol = protocolByHandle(data.product.handle);
+  if (protocol) {
+    return {
+      product: { ...data.product, description: "", descriptionHtml: "" },
+      articles: cardsForProduct(protocol.key),
+    };
   }
-  return { product: data.product };
+  return { product: data.product, articles: [] };
 }
 
 export function meta({ data }: Route.MetaArgs) {
@@ -225,6 +231,20 @@ export default function Product({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
         <ProductInfoTabs descriptionHtml={product.descriptionHtml} protocol={protocolByHandle(product.handle)} />
+        {loaderData.articles.length > 0 && (
+          <section aria-labelledby="product-articles" className="border-t bg-muted">
+            <div className="mx-auto max-w-200 px-5 py-12">
+              <h2 id="product-articles" className="mb-6 text-[clamp(26px,3vw,34px)] leading-tight">
+                За съставките в блога
+              </h2>
+              <div className="flex flex-col gap-6">
+                {loaderData.articles.map((card) => (
+                  <ArticleCard key={card.slug} card={card} layout="row" />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </ProductProvider>
   );

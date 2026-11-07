@@ -1,0 +1,110 @@
+{
+  "slug": "kurkuma-polzi-i-vredi",
+  "title": "Куркума и куркумин: ползи, вреди и защо се приема с мазнини",
+  "metaTitle": "Куркума: ползи и вреди според изследванията",
+  "description": "Куркума – ползи и вреди според изследванията, безопасни количества, рискът за черния дроб и защо се приема с мазнини. Вижте какво да проверите.",
+  "excerpt": "Какво показват мета-анализите за куркумата, колко куркумин е безопасен, кога да внимавате с черния дроб и защо се усвоява по-добре с мазнини.",
+  "primaryKeyword": "куркума ползи и вреди",
+  "secondaryKeywords": [
+    "куркумин",
+    "куркума противопоказания",
+    "куркума с черен пипер",
+    "куркума кога се пие",
+    "куркума странични ефекти",
+    "куркума доза на ден"
+  ],
+  "product": "deflamax",
+  "image": "kurkuma-i-kurkumin",
+  "imageAlt": "Пресни корени на куркума, единият разрязан, смляна куркума, купичка с олио и зърна черен пипер върху тъмен камък",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Кога е най-добре да се пие куркума?",
+      "answer": "Времето от деня не е сравнявано в проучванията, затова между сутрин и вечер няма доказана разлика. По-важно е да я приемате по време на хранене, което съдържа мазнини, защото куркуминът се разтваря в мазнини, а не във вода. Следвайте указанието на етикета и не превишавайте посоченото количество."
+    },
+    {
+      "question": "Колко куркумин на ден е безопасно?",
+      "answer": "Европейският орган за безопасност на храните (EFSA) е определил допустим дневен прием от 3 mg куркумин на килограм телесно тегло, или 180 mg за човек от 60 kg. Френската агенция ANSES препоръчва куркуминът от добавки да остане под 153 mg дневно за възрастен от 60 kg. Според ANSES тази граница важи само за класическите форми. За формулите с пиперин или с повишена усвояемост безопасно количество не е определено."
+    },
+    {
+      "question": "Може ли куркумата да навреди на черния дроб?",
+      "answer": "Рядко, но да. В американската мрежа DILIN са описани 10 случая на чернодробно увреждане, свързано с куркума, които се появяват след 1 до 4 месеца прием. Във Франция и Италия също има съобщения. Ако забележите необичайна умора, тъмна урина или пожълтяване на кожата и очите, спрете продукта и потърсете лекар."
+    },
+    {
+      "question": "Кой не трябва да приема куркума?",
+      "answer": "EMA не препоръчва куркума при запушване на жлъчните пътища, жлъчни камъни, заболявания на черния дроб и жлъчката, при бременност и кърмене и под 18 години. ANSES съветва хората, които приемат антикоагуланти, противотуморни лекарства или имуносупресори, да приемат добавки с куркума само след лекарско мнение. Консултирайте се с лекар или фармацевт."
+    },
+    {
+      "question": "Защо куркумата се комбинира с черен пипер?",
+      "answer": "Черният пипер съдържа пиперин, който забавя преработката на куркумина в червата и черния дроб. В малко проучване от 1998 г. 20 mg пиперин увеличават усвояването на 2 g куркумин с 2000%. Френската агенция ANSES обаче предупреждава, че такива формули могат да носят риск, който не е оценен, и не дава безопасно количество за тях."
+    },
+    {
+      "question": "Каква е разликата между куркума и куркумин?",
+      "answer": "Куркумата е цялото смляно коренище на Curcuma longa. Куркуминът е основното ѝ жълто вещество и съставлява около 3% от праха. Много добавки използват екстракти, стандартизирани до 95% куркуминоиди, затова съдържат многократно повече куркумин от подправката. Проучванията и предупрежденията за безопасност се отнасят главно до тези екстракти."
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Union herbal monograph on Curcuma longa L., rhizoma (EMA/HMPC/329755/2017)",
+      "publisher": "EMA, Committee on Herbal Medicinal Products",
+      "year": 2018,
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-curcuma-longa-l-rhizoma-revision-1_en.pdf"
+    },
+    {
+      "title": "Des effets indésirables liés à la consommation de compléments alimentaires contenant du curcuma",
+      "publisher": "ANSES",
+      "year": 2022,
+      "url": "https://www.anses.fr/fr/content/des-effets-indesirables-lies-la-consommation-de-complements-alimentaires-contenant-du"
+    },
+    {
+      "title": "Turmeric: Usefulness and Safety",
+      "publisher": "NIH, National Center for Complementary and Integrative Health",
+      "year": 2025,
+      "url": "https://www.nccih.nih.gov/health/turmeric"
+    },
+    {
+      "title": "Liver Injury Associated with Turmeric – A Growing Problem: Ten Cases from the Drug-Induced Liver Injury Network [DILIN]",
+      "publisher": "The American Journal of Medicine",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36252717/"
+    },
+    {
+      "title": "Curcumin content of turmeric and curry powders",
+      "publisher": "Nutrition and Cancer",
+      "year": 2006,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17044766/"
+    },
+    {
+      "title": "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers",
+      "publisher": "Planta Medica",
+      "year": 1998,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9619120/"
+    },
+    {
+      "title": "Oil-Based Curcuminoid Phospholipid Formulation Mimicking Natural Digestion Enhances Oral Bioavailability of Curcuminoids in Healthy Subjects",
+      "publisher": "Journal of Medicinal Food",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38686523/"
+    },
+    {
+      "title": "The oral bioavailability of curcumin from micronized powder and liquid micelles is significantly increased in healthy humans and differs between sexes",
+      "publisher": "Molecular Nutrition & Food Research",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24402825/"
+    },
+    {
+      "title": "Efficacy and Safety of Turmeric Extracts for the Treatment of Knee Osteoarthritis: a Systematic Review and Meta-analysis of Randomised Controlled Trials",
+      "publisher": "Current Rheumatology Reports",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33511486/"
+    },
+    {
+      "title": "Antioxidant and anti-inflammatory effects of curcumin/turmeric supplementation in adults: A GRADE-assessed systematic review and dose-response meta-analysis of randomized controlled trials",
+      "publisher": "Cytokine",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36804260/"
+    }
+  ],
+  "related": ["bosvelia-polzi-i-protivopokazania", "kvercetin-za-kakvo-pomaga", "resveratrol-polzi-i-vredi"]
+}

@@ -7,6 +7,9 @@ export default [
     route("collections", "routes/collections.tsx"),
     route("collections/:handle", "routes/collection.tsx"),
     route("products/:handle", "routes/product.tsx"),
+    route("blog", "routes/blog-index.tsx"),
+    route("blog/kak-pishem", "routes/blog-editorial.tsx"),
+    route("blog/:slug", "routes/blog-article.tsx"),
     route("blogs/:handle", "routes/blog.tsx"),
     route("pages/:handle", "routes/page.tsx"),
     route("policies/:handle", "routes/policy.tsx"),
@@ -14,4 +17,6 @@ export default [
     route("*", "routes/catchall.tsx"),
   ]),
   route("buy-now", "routes/buy-now.ts"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("robots.txt", "routes/robots.ts"),
 ] satisfies RouteConfig;

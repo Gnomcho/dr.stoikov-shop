@@ -1,0 +1,117 @@
+{
+  "slug": "hialuronova-kiselina-za-piene",
+  "title": "Хиалуронова киселина за пиене: действа ли отвътре и какво да очаквате",
+  "metaTitle": "Хиалуронова киселина за пиене: действа ли",
+  "description": "Хиалуронова киселина за пиене: какво става с нея в червата, какво показват проучванията, каква доза и за кого не е подходяща. Прочетете повече.",
+  "excerpt": "Какво се случва с хиалуроновата киселина след поглъщане, какво показват проучванията за кожата и какво да проверите на етикета.",
+  "primaryKeyword": "хиалуронова киселина за пиене",
+  "secondaryKeywords": [
+    "хиалуронова киселина капсули",
+    "хиалуронова киселина таблетки",
+    "нискомолекулна хиалуронова киселина",
+    "хиалуронова киселина дневна доза",
+    "хиалуронова киселина противопоказания",
+    "хиалуронова киселина ползи и вреди",
+    "течна хиалуронова киселина за пиене"
+  ],
+  "product": "skinProtocol",
+  "image": "hialuronova-kiselina-za-piene",
+  "imageAlt": "Чаша вода и капки прозрачен гел върху светъл каменен плот",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Кога се пие хиалуронова киселина за пиене?",
+      "answer": "Проучванията с хиалуронова киселина не сравняват сутрешен и вечерен прием, затова няма данни, че часът има значение. По-важно е да я приемате всеки ден в количеството от етикета. В изследванията при хора дозите са 120–200 mg дневно в продължение на 4 до 12 седмици. Те описват условията на изследванията и не са препоръка за самостоятелен прием. Ако продуктът съдържа и други съставки, следвайте указанията на производителя."
+    },
+    {
+      "question": "Колко време се пие хиалуронова киселина?",
+      "answer": "Проучванията при хора продължават от 4 до 12 седмици, а прегледите обхващат прием до около 24 седмици. За по-дълъг прием данните са малко. Отчетените промени са средни стойности за групи, измерени с уреди, затова не означават, че след определен срок всеки ще види разлика. Ако искате да я приемате дълго, обсъдете това с лекар или фармацевт."
+    },
+    {
+      "question": "Какви са противопоказанията на хиалуроновата киселина за пиене?",
+      "answer": "EFSA е оценил екстракта от петльови гребени като безопасен при предложените количества, но изключва от целевата група бременните, децата и хората с реакции към натриев хиалуронат или белтъци от птици. Затова при бременност и кърмене не я приемайте без съвет от лекар. Ако приемате лекарства или имате хронично заболяване, консултирайте се с лекар или фармацевт."
+    },
+    {
+      "question": "Нискомолекулна или високомолекулна хиалуронова киселина е по-добра?",
+      "answer": "Пряко сравнение има в проучване от 2017 г. с 60 души и 120 mg дневно. И двете форми, 2 kDa и 300 kDa, се справят по-добре от плацебо, но значима разлика се отчита при 300 kDa. Освен това в опити с плъхове чревните бактерии разграждат и големите молекули до фрагменти. Затова няма основание да плащате повече само заради надписа „нискомолекулна“."
+    },
+    {
+      "question": "Може ли хиалуронова киселина да се пие заедно с колаген?",
+      "answer": "Двете често са в една формула, обикновено заедно с витамин C. Проучванията обаче изследват съставките поотделно, затова ефектът на комбинацията не е отделно доказан. Разрешена здравна претенция има само витаминът: „Витамин С допринася за нормалното образуване на колаген за нормалната функция на кожата“. За колагена и хиалуроновата киселина в ЕС няма разрешени здравни претенции."
+    },
+    {
+      "question": "Какво казва EFSA за хиалуроновата киселина и ставите?",
+      "answer": "През 2009 г. EFSA заключава, че не е установена причинно-следствена връзка между приема на хиалуронова киселина и поддържането на нормални стави. Представените проучвания при хора са били с хора с диагностицирано ставно заболяване, а според EFSA резултатите от тях не могат да се пренесат към здравите хора. Затова продуктите не могат законно да обещават ефект върху ставите."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scientific Opinion on the substantiation of health claims related to hyaluronic acid and maintenance of joints (ID 1572, 1731, 1932, 3132) pursuant to Article 13(1) of Regulation (EC) No 1924/2006",
+      "publisher": "EFSA Journal",
+      "year": 2009,
+      "url": "https://doi.org/10.2903/j.efsa.2009.1266"
+    },
+    {
+      "title": "Scientific Opinion on the substantiation of a health claim related to hyaluronic acid and protection of the skin against dehydration pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
+      "publisher": "EFSA Journal",
+      "year": 2012,
+      "url": "https://doi.org/10.2903/j.efsa.2012.2806"
+    },
+    {
+      "title": "Scientific Opinion on Rooster Combs Extract",
+      "publisher": "EFSA Journal",
+      "year": 2013,
+      "url": "https://doi.org/10.2903/j.efsa.2013.3260"
+    },
+    {
+      "title": "Hyaluronan in skin: aspects of aging and its pharmacologic modulation",
+      "publisher": "Clinics in Dermatology",
+      "year": 2008,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18472055/"
+    },
+    {
+      "title": "Hyaluronic acid: A key molecule in skin aging",
+      "publisher": "Dermato-Endocrinology",
+      "year": 2012,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23467280/"
+    },
+    {
+      "title": "Absorption, uptake and tissue affinity of high-molecular-weight hyaluronan after oral administration in rats and dogs",
+      "publisher": "Journal of Agricultural and Food Chemistry",
+      "year": 2008,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18959406/"
+    },
+    {
+      "title": "Absorption of Orally Administered Hyaluronan",
+      "publisher": "Journal of Medicinal Food",
+      "year": 2016,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27982756/"
+    },
+    {
+      "title": "Oral hyaluronan relieves wrinkles: a double-blinded, placebo-controlled study over a 12-week period",
+      "publisher": "Clinical, Cosmetic and Investigational Dermatology",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28761365/"
+    },
+    {
+      "title": "Oral intake of a new full-spectrum hyaluronan improves skin profilometry and ageing: a randomized, double-blind, placebo-controlled clinical trial",
+      "publisher": "European Journal of Dermatology",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34933842/"
+    },
+    {
+      "title": "Oral Hyaluronic Acid Supplement: Efficacy in Skin Hydration, Elasticity, and Wrinkle Depth Reduction",
+      "publisher": "Journal of Drugs in Dermatology",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40911749/"
+    },
+    {
+      "title": "Effectiveness of dietary supplements for skin photoaging in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+      "publisher": "Frontiers in Medicine",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40761858/"
+    }
+  ],
+  "related": ["kolagen-ili-hialuronova-kiselina", "kolagen-za-kozha", "dobavki-za-kosa-kozha-i-nokti"]
+}

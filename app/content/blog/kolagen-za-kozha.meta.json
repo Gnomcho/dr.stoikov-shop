@@ -1,0 +1,112 @@
+{
+  "slug": "kolagen-za-kozha",
+  "title": "Колаген за кожа: кой вид, каква доза и кога се пие",
+  "metaTitle": "Колаген за кожа: вид, доза и кога се пие",
+  "description": "Колаген за кожа: кой вид е изследван, какви дози от 2,5 до 10 g използват проучванията и има ли значение часът. Прочетете какво показват данните.",
+  "excerpt": "Хидролизиран, рибен или телешки, на прах или в капсули: кой колаген се изследва за кожа, в какви дози и какво показват независимите проучвания.",
+  "primaryKeyword": "колаген за кожа",
+  "secondaryKeywords": [
+    "хидролизиран колаген",
+    "колагенови пептиди",
+    "колаген кога се пие",
+    "колко колаген на ден",
+    "колаген тип 1 и 3",
+    "рибен или телешки колаген",
+    "колаген на прах или капсули",
+    "колаген противопоказания"
+  ],
+  "product": "skinProtocol",
+  "image": "kolagen-za-kozha",
+  "imageAlt": "Бял колагенов прах в стъклена купа, мерителна лъжичка с прах и три бели капсули върху светъл ленен плат",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Кога се пие колаген – сутрин или вечер?",
+      "answer": "Проучванията за кожа не сравняват сутрешен и вечерен прием, а мета-анализите не разглеждат часа като фактор. Важното е колагенът да се приема всеки ден в дозата от етикета. Изберете момент, в който няма да го пропускате, например със закуската. Капсулите се пият с вода, а прахът може да се разтвори във вода, кафе или кисело мляко."
+    },
+    {
+      "question": "Колко време се пие колаген за кожа?",
+      "answer": "Клиничните проучвания продължават от 2 до 12 седмици. В мета-анализ на 26 проучвания от 2023 г. приемът над 8 седмици е свързан с по-изразена разлика в хидратацията на кожата от по-краткия. Данни за прием над няколко месеца почти липсват. Това са средни стойности от проучвания, а не срок, в който да очаквате конкретен резултат."
+    },
+    {
+      "question": "Колко колаген на ден е нужен за кожата?",
+      "answer": "Официална дневна доза няма, защото колагенът не е витамин или минерал с референтна стойност. В проучванията за кожа участниците най-често приемат между 2,5 и 10 g хидролизиран колаген дневно. Тези дози описват условията на проучванията и не са препоръка за самостоятелен прием. На етикета проверете колко грама дава цялата дневна доза, а не една капсула или 100 g прах."
+    },
+    {
+      "question": "Рибен или телешки колаген е по-добър за кожата?",
+      "answer": "Повечето проучвания за кожа използват рибен колаген: 14 от 26 в мета-анализ от 2023 г. Подобрение на хидратацията е отчетено и при говежди, и при свински колаген, но тези проучвания са малко и не позволяват ясно сравнение. При алергия към риба изберете друг източник, а при хранителни ограничения проверете произхода на етикета."
+    },
+    {
+      "question": "Колаген на прах или на капсули – кое да изберете?",
+      "answer": "Количества от 2,5–10 g колаген, като в повечето проучвания, се срещат основно в прах и течни форми. Една капсула побира по-малко от грам прах, затова капсулите обикновено съдържат по-малко колаген, често заедно с други съставки. Дозите от проучванията не са препоръка за прием. Сравнете грамовете колаген на дневна доза, за да знаете какво получавате."
+    },
+    {
+      "question": "Какви са противопоказанията за прием на колаген?",
+      "answer": "Хидролизираният колаген се понася добре в проучванията. Внимавайте при алергия към риба, ако продуктът е от рибен колаген, и при режим с ограничен белтък, назначен от лекар. Данните за бременност и кърмене са недостатъчни. Ако приемате лекарства или няколко добавки едновременно, консултирайте се с лекар или фармацевт."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "publisher": "The American Journal of Medicine",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40324552/"
+    },
+    {
+      "title": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+      "publisher": "Nutrients",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+    },
+    {
+      "title": "Effects of hydrolyzed collagen supplementation on skin aging: a systematic review and meta-analysis",
+      "publisher": "International Journal of Dermatology",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33742704/"
+    },
+    {
+      "title": "Oral supplementation of specific collagen peptides has beneficial effects on human skin physiology: a double-blind, placebo-controlled study",
+      "publisher": "Skin Pharmacology and Physiology",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23949208/"
+    },
+    {
+      "title": "Scientific Opinion on the substantiation of a health claim related to VeriSol®P and a change in skin elasticity leading to an improvement in skin function",
+      "publisher": "EFSA",
+      "year": 2013,
+      "url": "https://doi.org/10.2903/j.efsa.2013.3257"
+    },
+    {
+      "title": "Регламент (ЕС) № 432/2012 за създаване на списък на разрешените здравни претенции за храни",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/legal-content/BG/TXT/?uri=CELEX:32012R0432"
+    },
+    {
+      "title": "Регламент (ЕС) № 1169/2011 за предоставянето на информация за храните на потребителите",
+      "publisher": "EUR-Lex",
+      "year": 2011,
+      "url": "https://eur-lex.europa.eu/legal-content/BG/TXT/?uri=CELEX:32011R1169"
+    },
+    {
+      "title": "Identification of food-derived collagen peptides in human blood after oral ingestion of gelatin hydrolysates",
+      "publisher": "Journal of Agricultural and Food Chemistry",
+      "year": 2005,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16076145/"
+    },
+    {
+      "title": "Bone Broth Unlikely to Provide Reliable Concentrations of Collagen Precursors Compared With Supplemental Sources of Collagen Used in Collagen Research",
+      "publisher": "International Journal of Sport Nutrition and Exercise Metabolism",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29893587/"
+    },
+    {
+      "title": "Zinc Toxicity: Understanding the Limits",
+      "publisher": "Molecules",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38999082/"
+    }
+  ],
+  "related": ["kolagen-ili-hialuronova-kiselina", "hialuronova-kiselina-za-piene", "dobavki-za-kosa-kozha-i-nokti"]
+}

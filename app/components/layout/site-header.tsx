@@ -12,6 +12,7 @@ const NAV = [
   { to: paths.catalog, label: "Всички продукти" },
   ...PROTOCOLS.map(({ handle, name }) => ({ to: paths.product(handle), label: name })),
   { to: paths.founder, label: "Д-р Стойков" },
+  { to: paths.blog, label: "Блог" },
   { to: paths.faq, label: "Въпроси" },
 ];
 
@@ -85,6 +86,7 @@ function MobileMenu() {
             {[
               { to: paths.catalog, label: "Всички продукти" },
               { to: paths.founder, label: "Д-р Стойков" },
+              { to: paths.blog, label: "Блог" },
               { to: paths.faq, label: "Въпроси" },
               { to: paths.shipping, label: "Доставка и плащане" },
             ].map(({ to, label }) => (
@@ -131,13 +133,14 @@ export function SiteHeader() {
             <ul className="flex gap-6">
               {NAV.map(({ to, label }) => (
                 <li key={to}>
-                  {/* A NavLink would mark the home page's section links as the current page. */}
+                  {/* A NavLink would mark the home page's section links as the current page. The blog link stays
+                      current on its articles. */}
                   {to.includes("#") ? (
                     <Link to={to} className={navLinkClass}>
                       {label}
                     </Link>
                   ) : (
-                    <NavLink to={to} end className={navLinkClass}>
+                    <NavLink to={to} end={to !== paths.blog} className={navLinkClass}>
                       {label}
                     </NavLink>
                   )}

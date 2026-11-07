@@ -1,0 +1,111 @@
+{
+  "slug": "kolagen-ili-hialuronova-kiselina",
+  "title": "Колаген или хиалуронова киселина: кое да изберете и защо често вървят заедно",
+  "metaTitle": "Колаген или хиалуронова киселина: разликите",
+  "description": "Колаген или хиалуронова киселина за кожата: как действа всяка, какви дози са изследвани и защо често се комбинират. Прочетете как да изберете.",
+  "excerpt": "Колагенът дава здравина, хиалуроновата киселина задържа вода. Сравняваме дозите, проучванията и защо двете често са в една капсула.",
+  "primaryKeyword": "колаген или хиалуронова киселина",
+  "secondaryKeywords": [
+    "колаген и хиалуронова киселина",
+    "колаген и хиалуронова киселина за кожа",
+    "хиалуронова киселина или колаген",
+    "колаген и хиалуронова киселина капсули",
+    "колаген с хиалуронова киселина и витамин C",
+    "хиалуронова киселина за пиене",
+    "разлика между колаген и хиалуронова киселина"
+  ],
+  "product": "skinProtocol",
+  "image": "kolagen-ili-hialuronova-kiselina",
+  "imageAlt": "Две стъклени купички върху каменна плоча: в едната бял колагенов прах, в другата прозрачен гел от хиалуронова киселина, до клонка с бели цветове",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Може ли колаген и хиалуронова киселина да се пият заедно?",
+      "answer": "Да. В проучванията и двете се понасят добре и не сме открили данни за взаимодействие между тях. Много добавки ги съчетават в една капсула. Проверете количеството на всяка съставка на дневна доза и съберете витамините и минералите, ако приемате и други продукти. При бременност, кърмене или прием на лекарства първо се консултирайте с лекар или фармацевт."
+    },
+    {
+      "question": "Кое е по-подходящо за кожата на лицето – колаген или хиалуронова киселина?",
+      "answer": "Колагенът е изследван в повече проучвания: над 20 рандомизирани проучвания в мета-анализите срещу 4 до 7 за хиалуроновата киселина. И при двете резултатите са спорни, а в ЕС няма разрешени здравни претенции за нито една от тях. Ако ви интересува влагата на повърхността на кожата, кремовете и серумите с хиалуронова киселина са отделна, козметична категория."
+    },
+    {
+      "question": "Каква доза хиалуронова киселина за пиене се използва в проучванията?",
+      "answer": "В проучванията за кожа участниците приемат между 120 и 200 mg хиалуронова киселина дневно. Мета-анализ на 7 проучвания от 2025 г. отчита подобрение в част от измерванията, а друг преглед от същата година не открива значима разлика в обединения анализ на две проучвания. Тези дози описват условията на изследванията и не са препоръка за самостоятелен прием."
+    },
+    {
+      "question": "Нужен ли е витамин C заедно с колагена?",
+      "answer": "Тялото има нужда от витамин C за образуването на колаген. Разрешената претенция гласи: „Витамин С допринася за нормалното образуване на колаген за нормалната функция на кожата“. Получавате го и от храната, например от чушки, цитрусови плодове и киви. Ако добавка използва тази претенция, тя трябва да съдържа значително количество витамин C на дневна доза."
+    },
+    {
+      "question": "Как да разбера колко колаген и хиалуронова киселина има в една добавка?",
+      "answer": "Потърсете таблицата със състава на етикета. Количествата трябва да са посочени за дневната доза: колагенът в грамове, а хиалуроновата киселина в милиграми. За ориентир: в проучванията се изследват най-често 2,5–10 g колаген и 120–200 mg хиалуронова киселина. Ако е посочена само обща грамовка на смес, не можете да прецените колко получавате от всяка съставка."
+    },
+    {
+      "question": "Какви са противопоказанията за колаген и хиалуронова киселина?",
+      "answer": "В преглед от 2025 г. и двете се понасят добре за периода на проучванията, обикновено до 24 седмици, а три от четирите проучвания с хиалуронова киселина изрично не отчитат нежелани реакции. Рибеният колаген не е подходящ при алергия към риба. За бременност и кърмене данните са недостатъчни. При прием на лекарства първо попитайте лекар или фармацевт и съберете витамин C и цинк от всички добавки."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hyaluronic acid: A key molecule in skin aging",
+      "publisher": "Dermato-Endocrinology",
+      "year": 2012,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23467280/"
+    },
+    {
+      "title": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+      "publisher": "Nutrients",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+    },
+    {
+      "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "publisher": "The American Journal of Medicine",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40324552/"
+    },
+    {
+      "title": "Oral Hyaluronic Acid Supplement: Efficacy in Skin Hydration, Elasticity, and Wrinkle Depth Reduction",
+      "publisher": "Journal of Drugs in Dermatology",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40911749/"
+    },
+    {
+      "title": "Effectiveness of dietary supplements for skin photoaging in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+      "publisher": "Frontiers in Medicine",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40761858/"
+    },
+    {
+      "title": "Scientific Opinion on the substantiation of a health claim related to hyaluronic acid and protection of the skin against dehydration",
+      "publisher": "EFSA",
+      "year": 2012,
+      "url": "https://doi.org/10.2903/j.efsa.2012.2806"
+    },
+    {
+      "title": "Scientific Opinion on the substantiation of a health claim related to VeriSol®P and a change in skin elasticity leading to an improvement in skin function",
+      "publisher": "EFSA",
+      "year": 2013,
+      "url": "https://doi.org/10.2903/j.efsa.2013.3257"
+    },
+    {
+      "title": "Absorption of Orally Administered Hyaluronan",
+      "publisher": "Journal of Medicinal Food",
+      "year": 2016,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27982756/"
+    },
+    {
+      "title": "A Collagen Supplement Improves Skin Hydration, Elasticity, Roughness, and Density: Results of a Randomized, Placebo-Controlled, Blind Study",
+      "publisher": "Nutrients",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31627309/"
+    },
+    {
+      "title": "Регламент (ЕС) № 432/2012 за създаване на списък на разрешените здравни претенции за храни",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/legal-content/BG/TXT/?uri=CELEX:32012R0432"
+    }
+  ],
+  "related": ["kolagen-za-kozha", "hialuronova-kiselina-za-piene", "dobavki-za-kosa-kozha-i-nokti"]
+}

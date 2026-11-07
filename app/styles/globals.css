@@ -257,4 +257,59 @@
   .rte img {
     @apply h-auto max-w-full;
   }
+
+  /* Blog article bodies, rendered from Markdown (app/content/blog). */
+  .article-body {
+    @apply text-[17px]/[1.75] text-foreground;
+  }
+  .article-body > :first-child {
+    @apply mt-0;
+  }
+  .article-body h2 {
+    @apply mt-14 mb-4 scroll-mt-24 font-serif text-[clamp(28px,3vw,38px)] leading-[1.1];
+  }
+  .article-body h3 {
+    @apply mt-9 mb-3 scroll-mt-24 font-sans text-[19px] leading-snug font-semibold;
+  }
+  .article-body p,
+  .article-body ul,
+  .article-body ol {
+    @apply mb-5;
+  }
+  .article-body ul {
+    @apply list-disc pl-6;
+  }
+  .article-body ol {
+    @apply list-decimal pl-6;
+  }
+  .article-body li {
+    @apply mb-2 pl-1;
+  }
+  .article-body strong {
+    @apply font-semibold;
+  }
+  .article-body a {
+    @apply text-brand underline decoration-1 underline-offset-3 hover:decoration-2;
+  }
+  .article-body blockquote {
+    @apply my-8 border-l-2 border-gold pl-6 text-muted-foreground;
+  }
+  .article-body .table-scroll {
+    @apply my-8 overflow-x-auto;
+    /* Shadows at the edges that can still scroll: the backgrounds that cover them move with the content. */
+    background:
+      linear-gradient(to right, var(--background) 30%, transparent) left / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--background) 30%, transparent) right / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.14), transparent) left / 0.75rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.14), transparent) right / 0.75rem 100% no-repeat scroll;
+  }
+  .article-body table {
+    @apply w-full border-collapse text-[15px]/relaxed;
+  }
+  .article-body th {
+    @apply border-b-2 bg-muted px-3 py-2.5 text-left font-semibold;
+  }
+  .article-body td {
+    @apply border-b px-3 py-2.5 align-top;
+  }
 }

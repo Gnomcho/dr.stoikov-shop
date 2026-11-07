@@ -1,0 +1,104 @@
+{
+  "slug": "resveratrol-polzi-i-vredi",
+  "title": "Ресвератрол: ползи и вреди на „молекулата от червеното вино“",
+  "metaTitle": "Ресвератрол: ползи и вреди според науката",
+  "description": "Ресвератрол: ползи и вреди според изследванията, колко има в чаша вино, каква доза е безопасна и кои лекарства изискват внимание. Вижте данните.",
+  "excerpt": "Колко ресвератрол има в червеното вино, какво показват изследванията при хора и кои са рисковете от добавките: дози, лекарства, тренировки.",
+  "primaryKeyword": "ресвератрол ползи и вреди",
+  "secondaryKeywords": [
+    "транс-ресвератрол",
+    "ресвератрол кога се пие",
+    "ресвератрол дневна доза",
+    "ресвератрол противопоказания",
+    "ресвератрол червено вино",
+    "ресвератрол какво е"
+  ],
+  "product": "deflamax",
+  "image": "resveratrol",
+  "imageAlt": "Чепка червено грозде с капки вода и две разрязани зърна върху тъмен камък",
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-08",
+  "faq": [
+    {
+      "question": "Какво е ресвератрол и в кои храни се съдържа?",
+      "answer": "Ресвератролът е растителен полифенол от групата на стилбените. Съдържа се главно в гроздето, гроздовия сок и червеното вино, а в малки количества и във фъстъците, шамфъстъка и боровинките. Количествата са малки: чаша червено вино дава средно около 0,3 mg, а обичайният прием с храната в Европа е средно под 0,5 mg дневно."
+    },
+    {
+      "question": "Каква е дневната доза ресвератрол?",
+      "answer": "Ресвератролът не е хранително вещество и няма препоръчителна дневна доза. Ориентирът с официална тежест е 150 mg дневно за възрастни: толкова EFSA е оценил като безопасни за конкретен синтетичен транс-ресвератрол с чистота поне 99% и толкова допуска ЕС в добавки със синтетичен транс-ресвератрол. При дози от 1 g дневно и повече в проучванията са описани стомашно-чревни оплаквания."
+    },
+    {
+      "question": "Кога се пие ресвератрол?",
+      "answer": "Няма проучвания, които да сравняват сутрешен и вечерен прием, затова следвайте указанията на етикета. Повечето добавки се приемат с храна. Има значение и съчетанието с тренировки: в рандомизирано проучване от 2013 г. 250 mg дневно отслабват ефекта от 8-седмични високоинтензивни тренировки при мъже на около 65 години."
+    },
+    {
+      "question": "Какви са противопоказанията на ресвератрола?",
+      "answer": "Ресвератролът не се препоръчва без лекар при бременност и кърмене, както и за деца. Внимание е нужно, ако приемате лекарства, особено за разреждане на кръвта или статини, защото той влияе на чернодробните ензими CYP2C9, CYP3A4 и други. Затова в ЕС етикетът на добавките с транс-ресвератрол от синтез или от дрожди трябва да предупреждава, че хората на лекарства ги приемат само под лекарско наблюдение."
+    },
+    {
+      "question": "Ресвератрол или транс-ресвератрол: каква е разликата?",
+      "answer": "Ресвератролът съществува в две форми, транс и цис. Транс-ресвератролът е формата, която се изследва и която ЕС разрешава в добавки под това наименование. Ако на етикета пише само „ресвератрол“, проверете дали е посочена формата. Обърнете внимание и дали мярката е за чист ресвератрол, или за екстракт, например от японска фалопия с 50% ресвератрол."
+    },
+    {
+      "question": "Колко червено вино съдържа ресвератрола от една капсула?",
+      "answer": "Много повече, отколкото е разумно да се изпие. При средно съдържание от 1,9 mg на литър за 50 mg ресвератрол са нужни над 26 литра червено вино, а за 150 mg – около 79 литра. Дори при най-богатите вина, с 10,9 mg на литър, 50 mg изискват над 4,5 литра. Затова виното не е разумен източник на ресвератрол."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Safety of synthetic trans-resveratrol as a novel food pursuant to Regulation (EC) No 258/97",
+      "publisher": "EFSA",
+      "year": 2016,
+      "url": "https://doi.org/10.2903/j.efsa.2016.4368"
+    },
+    {
+      "title": "Commission Implementing Regulation (EU) 2017/2470 establishing the Union list of novel foods (trans-resveratrol entries)",
+      "publisher": "EUR-Lex",
+      "year": 2017,
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj"
+    },
+    {
+      "title": "Commission Regulation (EU) No 432/2012 establishing a list of permitted health claims made on foods",
+      "publisher": "EUR-Lex",
+      "year": 2012,
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+    },
+    {
+      "title": "Resveratrol (Micronutrient Information Center)",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "year": 2015,
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors/phytochemicals/resveratrol"
+    },
+    {
+      "title": "High absorption but very low bioavailability of oral resveratrol in humans",
+      "publisher": "Drug Metabolism and Disposition (PubMed)",
+      "year": 2004,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15333514/"
+    },
+    {
+      "title": "Effect of resveratrol on blood pressure: A systematic review and meta-analysis of randomized, controlled, clinical trials",
+      "publisher": "Critical Reviews in Food Science and Nutrition (PubMed)",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29359958/"
+    },
+    {
+      "title": "Effects of resveratrol supplementation on multiple health outcomes: an umbrella review of systematic reviews and meta-analyses of randomized controlled trials",
+      "publisher": "Nutrition Journal (PubMed)",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41987155/"
+    },
+    {
+      "title": "Resveratrol: How Much Wine Do You Have to Drink to Stay Healthy?",
+      "publisher": "Advances in Nutrition (PubMed)",
+      "year": 2016,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27422505/"
+    },
+    {
+      "title": "Resveratrol blunts the positive effects of exercise training on cardiovascular health in aged men",
+      "publisher": "The Journal of Physiology (PubMed)",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23878368/"
+    }
+  ],
+  "related": ["kvercetin-za-kakvo-pomaga", "astaksantin-za-kakvo-pomaga", "kurkuma-polzi-i-vredi"]
+}

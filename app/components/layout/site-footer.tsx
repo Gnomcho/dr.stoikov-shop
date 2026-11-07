@@ -27,6 +27,7 @@ const COLUMNS = [
       { to: paths.terms, label: "Общи условия" },
       { to: paths.privacy, label: "Поверителност" },
       { to: paths.faq, label: "Често задавани въпроси" },
+      { to: paths.blog, label: "Блог" },
     ],
   },
 ];

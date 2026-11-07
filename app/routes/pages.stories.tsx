@@ -10,7 +10,9 @@ import catalog from "~/test/fixtures/catalog.json";
 import homeProtocols from "~/test/fixtures/home-protocols.json";
 import productBurn from "~/test/fixtures/product-burn.json";
 import productDeflamax from "~/test/fixtures/product-deflamax.json";
-import Blog from "./blog";
+import BlogArticle, { loader as blogArticleLoader } from "./blog-article";
+import BlogEditorial, { loader as blogEditorialLoader } from "./blog-editorial";
+import BlogIndex, { loader as blogIndexLoader } from "./blog-index";
 import CartPage from "./cart";
 import Collection from "./collection";
 import Home from "./home";
@@ -47,7 +49,11 @@ const Routes = createRoutesStub([
           {
             path: "/",
             Component: Home as never,
-            loader: () => ({ protocols: toProtocolCards(homeProtocols), origin: "https://drstoykov.net" }),
+            loader: () => ({
+              protocols: toProtocolCards(homeProtocols),
+              articles: [],
+              origin: "https://drstoykov.net",
+            }),
           },
           {
             path: "/collections/all",
@@ -57,14 +63,17 @@ const Routes = createRoutesStub([
           {
             path: "/products/burn-by-dr-stoykov",
             Component: Product as never,
-            loader: () => ({ product: productBurn }),
+            loader: () => ({ product: productBurn, articles: [] }),
           },
           {
             path: "/products/deflamax-by-dr-stoykov",
             Component: Product as never,
-            loader: () => ({ product: productDeflamax }),
+            loader: () => ({ product: productDeflamax, articles: [] }),
           },
-          { path: "/blogs/news", Component: Blog as never, loader: () => ({ title: "Новини" }) },
+          // The blog is written in the repo, so its stories render the real articles through the real loaders.
+          { path: "/blog", Component: BlogIndex as never, loader: blogIndexLoader as never },
+          { path: "/blog/kak-pishem", Component: BlogEditorial as never, loader: blogEditorialLoader as never },
+          { path: "/blog/:slug", Component: BlogArticle as never, loader: blogArticleLoader as never },
           {
             path: "/pages/formula",
             Component: Page as never,
@@ -149,11 +158,48 @@ export const ProductWithoutDescription: Story = {
 };
 
 export const BlogPage: Story = {
-  args: { initialEntries: ["/blogs/news"] },
+  args: { initialEntries: ["/blog"] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("heading", { level: 1, name: "Новини" })).toBeVisible();
-    await expect(canvas.getByText("Все още няма публикации.")).toBeVisible();
+    await expect(
+      await canvas.findByRole("heading", { level: 1, name: "Блог за хранителни добавки и съставки" }),
+    ).toBeVisible();
+    await expect(canvas.getByRole("heading", { level: 2, name: "Кожа отвътре" })).toBeVisible();
+    await expect(canvas.getAllByRole("article").length).toBeGreaterThan(0);
+  },
+};
+
+export const BlogArticlePage: Story = {
+  args: { initialEntries: ["/blog/kolagen-za-kozha"] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /^Колаген за кожа/ })).toBeVisible();
+    await expect(canvas.getByRole("navigation", { name: "Съдържание" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { level: 2, name: "Източници" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Вижте SKIN PROTOCOL" })).toHaveAttribute(
+      "href",
+      "/products/skin-protocol-dr-stoykov",
+    );
+  },
+};
+
+/** BURN has no authorised claim, so the berberine article never sends readers to it. */
+export const BlogArticleWithoutProduct: Story = {
+  args: { initialEntries: ["/blog/berberin-za-otslabvane"] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /^Берберин/ })).toBeVisible();
+    await expect(canvas.queryByRole("link", { name: "Вижте BURN" })).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("complementary", { name: /BURN/ })).not.toBeInTheDocument();
+  },
+};
+
+export const BlogEditorialPage: Story = {
+  args: { initialEntries: ["/blog/kak-pishem"] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Как пишем статиите" })).toBeVisible();
+    await expect(canvas.getByText(/с помощта на инструменти с изкуствен интелект/)).toBeVisible();
   },
 };
 

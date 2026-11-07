@@ -10,7 +10,9 @@ export const paths = {
   privacy: "/policies/privacy-policy",
   shipping: "/policies/shipping-policy",
   returns: "/policies/refund-policy",
-  blog: "/blogs/новини",
+  blog: "/blog",
+  article: (slug: string) => `/blog/${slug}`,
+  editorial: "/blog/kak-pishem",
   // Sections of the home page, which work as links from any page.
   founder: "/#founder",
   faq: "/#faq",
