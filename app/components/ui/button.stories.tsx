@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { Button, buttonVariants } from "./button";
 
 const meta = {
@@ -42,8 +42,20 @@ export const VariantsOnLinks: Story = {
       borderColor: "rgb(197, 160, 89)",
     });
     await expect(canvas.getByRole("link", { name: "Поръчай Deflamax сега" })).toHaveStyle({
-      fontWeight: "700",
-      fontSize: "12px",
+      fontWeight: "600",
+      fontSize: "14px",
     });
+  },
+};
+
+/** Keyboard focus draws a solid outline. Tailwind's `outline-none` once hid it on every button. */
+export const KeyboardFocus: Story = {
+  args: { variant: "cta", size: "cta-sm", children: "Разгледайте протоколите" },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Разгледайте протоколите" });
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await expect(getComputedStyle(button).outlineStyle).toBe("solid");
+    await expect(Number.parseFloat(getComputedStyle(button).outlineWidth)).toBeGreaterThanOrEqual(2);
   },
 };

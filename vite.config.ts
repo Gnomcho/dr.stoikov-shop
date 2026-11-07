@@ -1,7 +1,9 @@
+import path from "node:path";
 import { reactRouter } from "@react-router/dev/vite";
 import { oxygen } from "@shopify/mini-oxygen/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
+import { optimizedImages } from "./vite/optimized-images";
 
 const oxygenPlugins = oxygen();
 const oxygenPlugin = oxygenPlugins.find((plugin) => plugin.name === "oxygen:main");
@@ -15,7 +17,12 @@ if (!oxygenPlugin?.api) {
 oxygenPlugin.api.registerPluginOptions({ compatibilityDate: "2026-04-01" });
 
 export default defineConfig({
-  plugins: [tailwindcss(), ...oxygenPlugins, reactRouter()],
+  plugins: [
+    optimizedImages({ component: path.resolve("app/components/ui/picture.tsx") }),
+    tailwindcss(),
+    ...oxygenPlugins,
+    reactRouter(),
+  ],
   resolve: {
     tsconfigPaths: true,
   },

@@ -26,11 +26,19 @@ import { routeTemplates } from "~/lib/route-templates";
 import { analyticsConsent, resolveShopIdentity, storefrontConfig } from "~/lib/shop";
 import { createRequestStorefrontClient, storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/root";
+import faviconHref from "./assets/favicon.svg?url";
+import cormorantHref from "./assets/fonts/cormorant-garamond.woff2?url";
+import sofiaSansHref from "./assets/fonts/sofia-sans.woff2?url";
 import appStylesHref from "./styles/globals.css?url";
 
+// Every page sets text in both on first paint. The home page also preloads the italic its H1 uses.
+const FONTS = [cormorantHref, sofiaSansHref];
+
 export const links: Route.LinksFunction = () => [
+  ...FONTS.map((href) => ({ rel: "preload", href, as: "font", type: "font/woff2", crossOrigin: "anonymous" as const })),
   { rel: "stylesheet", href: appStylesHref },
-  { rel: "icon", href: storeFile("unnamed.jpg", 32) },
+  { rel: "icon", href: faviconHref, type: "image/svg+xml" },
+  { rel: "icon", href: storeFile("unnamed.jpg", 32), sizes: "32x32" },
 ];
 
 export const middleware: Route.MiddlewareFunction[] = [

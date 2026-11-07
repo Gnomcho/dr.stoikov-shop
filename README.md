@@ -65,7 +65,30 @@ Prettier formats everything (120 columns) and sorts Tailwind classes. ESLint cov
 ## Styling
 
 Colours live in `app/styles/globals.css` as shadcn tokens. Pages are light by default; adding
-`class="dark"` to a section switches the tokens inside it to the black and gold palette.
+`class="dark"` to a section switches the tokens inside it to the black and gold palette, and
+`class="ivory"` to the ivory one the home page alternates with. Use `text-brand` for gold text: it
+picks the shade that passes contrast on the current background.
+
+Fonts are self-hosted subsets in `app/assets/fonts/` (Cormorant Garamond for headings, Sofia Sans for
+everything else, both with Bulgarian letterforms), preloaded from `app/root.tsx`.
+
+## Images
+
+Product facts shown across the site (ingredients, doses, intake, claims, cautions) live in
+`app/lib/protocols.ts`.
+
+Local images go through `vite/optimized-images.ts`. Importing one with `?optimized` encodes it with sharp
+as AVIF, WebP and a PNG or JPEG fallback at several widths, and returns a `<picture>` component:
+
+```tsx
+import Jar, { image } from "@assets/images/jars/burn.png?optimized";
+
+<Jar alt="BURN" sizes="150px" className="h-60 w-auto" />;
+```
+
+Pick the widths with `?widths=240;480&optimized` (keep `optimized` last). `image` holds the same data, for
+example for `preloadImage()` in a route's `links`. Encoded files are cached in
+`node_modules/.cache/optimized-images`, so only new or changed images are encoded.
 
 ## Versions
 
@@ -84,7 +107,7 @@ React Router is pinned to 7.15.1, the template's version. Version 8 was tried: i
 - Blog posts: the blog page is an empty state.
 - Language switching (BG, EN, NL, DE). Copy is hard-coded Bulgarian in the components.
 - Pack selectors and the long landing content on the Deflamax product page.
-- `/policies/*` pages, `sitemap.xml` and `robots.txt`.
+- `sitemap.xml` and `robots.txt`.
 
 ## Going live
 

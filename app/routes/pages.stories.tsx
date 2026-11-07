@@ -47,7 +47,7 @@ const Routes = createRoutesStub([
           {
             path: "/",
             Component: Home as never,
-            loader: () => ({ protocols: toProtocolCards(homeProtocols) }),
+            loader: () => ({ protocols: toProtocolCards(homeProtocols), origin: "https://drstoykov.net" }),
           },
           {
             path: "/collections/all",
@@ -99,10 +99,10 @@ export const HomePage: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1 })).toHaveTextContent("Прецизност отвътре.");
     await expect(canvas.getByRole("link", { name: "Разгледайте протоколите" })).toHaveAttribute("href", "#protocols");
-    await expect(canvas.getByRole("link", { name: "Виж протокола DEFLAMAX" })).toHaveAttribute(
-      "href",
-      "/products/deflamax-by-dr-stoykov",
-    );
+    // The protocol card and the composition section both link to it.
+    for (const link of canvas.getAllByRole("link", { name: "Вижте DEFLAMAX" })) {
+      await expect(link).toHaveAttribute("href", "/products/deflamax-by-dr-stoykov");
+    }
     await expect(canvas.getByRole("heading", { name: "Д-р Мартин Стойков" })).toBeVisible();
     await expect(canvas.getByRole("heading", { name: "Често задавани въпроси" })).toBeVisible();
   },
@@ -123,8 +123,11 @@ export const ProductPage: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /^BURN/ })).toBeVisible();
-    await expect(canvas.getByRole("tab", { name: "Подробности" })).toBeVisible();
-    await expect(canvas.getByText("€29,99")).toBeVisible();
+    // The merchant's description makes weight claims, so the site's own composition tab shows instead.
+    await expect(canvas.getByRole("tab", { name: "Състав и прием", selected: true })).toBeVisible();
+    await expect(canvas.queryByRole("tab", { name: "Подробности" })).not.toBeInTheDocument();
+    await expect(canvas.getByText(/Съдържа кофеин/)).toBeVisible();
+    await expect(canvas.getByText("29,99 €")).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Добави в количката" })).toBeEnabled();
 
     // A POST to our own route, never a Shop Pay permalink.
@@ -134,13 +137,14 @@ export const ProductPage: Story = {
   },
 };
 
-/** Deflamax has an empty description in Shopify: its tab must not render. */
+/** Deflamax has an empty description in Shopify: its tab doesn't render, and the site's composition tab opens first. */
 export const ProductWithoutDescription: Story = {
   args: { initialEntries: ["/products/deflamax-by-dr-stoykov"] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("tab", { name: "Доставка" })).toBeVisible();
+    await expect(await canvas.findByRole("tab", { name: "Състав и прием", selected: true })).toBeVisible();
     await expect(canvas.queryByRole("tab", { name: "Подробности" })).not.toBeInTheDocument();
+    await expect(canvas.getByText(/^1 капсула дневно\./)).toBeVisible();
   },
 };
 

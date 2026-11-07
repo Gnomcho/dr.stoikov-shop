@@ -36,8 +36,8 @@ export default defineConfig([
       },
     },
     rules: {
-      // `dark` only switches the colour tokens (see `@custom-variant dark` in globals.css).
-      "better-tailwindcss/no-unknown-classes": ["error", { ignore: ["^dark$"] }],
+      // `dark` and `ivory` only switch the colour tokens (see globals.css).
+      "better-tailwindcss/no-unknown-classes": ["error", { ignore: ["^dark$", "^ivory$"] }],
       "better-tailwindcss/enforce-canonical-classes": [
         "warn",
         {

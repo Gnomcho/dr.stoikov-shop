@@ -1,39 +1,28 @@
-import { Menu, ShoppingCart } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { type MouseEvent, useState } from "react";
 import { Link, NavLink } from "react-router";
+import { Wordmark } from "~/components/brand/wordmark";
 import { useCartDrawer } from "~/components/cart/cart-drawer-context";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/sheet";
 import { useCart } from "~/lib/cart";
-import { formatMoney } from "~/lib/format";
-import { storeFile } from "~/lib/images";
-import { paths } from "~/lib/paths";
+import { contact, FREE_SHIPPING_FROM, paths } from "~/lib/paths";
+import { PROTOCOLS } from "~/lib/protocols";
 
-const LEFT_NAV = [
-  { to: paths.catalog, label: "Продукти" },
-  { to: paths.formula, label: "Наука зад формулата" },
+const NAV = [
+  { to: paths.catalog, label: "Всички продукти" },
+  ...PROTOCOLS.map(({ handle, name }) => ({ to: paths.product(handle), label: name })),
+  { to: paths.founder, label: "Д-р Стойков" },
+  { to: paths.faq, label: "Въпроси" },
 ];
 
-const RIGHT_NAV = [
-  { to: paths.mission, label: "Философия зад бранда" },
-  { to: paths.blog, label: "Новини" },
-  { to: paths.contact, label: "Контакти" },
-];
+const navLinkClass =
+  "block py-2 text-[13px] font-medium tracking-[0.08em] whitespace-nowrap text-white/85 uppercase transition-colors hover:text-gold aria-[current=page]:text-gold";
 
-function DesktopNavLink({ to, label }: { to: string; label: string }) {
-  return (
-    <NavLink
-      to={to}
-      className="relative text-sm tracking-[1.5px] whitespace-nowrap text-white/80 uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-linear-to-r after:from-gold after:to-gold-dark after:transition-transform after:duration-300 hover:text-gold hover:after:origin-left hover:after:scale-x-100"
-    >
-      {label}
-    </NavLink>
-  );
-}
+const articles = (count: number) => (count === 1 ? "1 артикул" : `${count} артикула`);
 
 /** A real link to /cart, so it works before hydration; once interactive it opens the drawer. */
 function CartLink() {
   const itemCount = useCart((state) => state.data.totalQuantity);
-  const total = useCart((state) => state.data.cost.totalAmount);
   const { setOpen } = useCartDrawer();
 
   const openDrawer = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -46,43 +35,75 @@ function CartLink() {
     <Link
       to="/cart"
       onClick={openDrawer}
-      className="flex items-center gap-3 font-semibold transition-opacity hover:opacity-70"
+      aria-label={itemCount > 0 ? `Количка, ${articles(itemCount)}` : "Количка, празна"}
+      className="relative -mr-2.5 flex size-11 items-center justify-center text-white transition-colors hover:text-gold"
     >
-      <span className="sr-only">Количка, артикули:</span>
-      <span className="relative">
-        <ShoppingCart aria-hidden className="size-5" />
-        <span className="absolute -top-1 -right-2 flex size-3.75 items-center justify-center rounded-full bg-black text-[10px] font-bold text-gold">
+      <ShoppingBag aria-hidden className="size-5.5" strokeWidth={1.5} />
+      {itemCount > 0 && (
+        <span
+          aria-hidden
+          className="absolute top-1.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-black"
+        >
           {itemCount}
         </span>
-      </span>
-      <span className="font-sans text-xs">{formatMoney(total)}</span>
+      )}
     </Link>
   );
 }
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger aria-label="Отвори менюто" className="text-white min-[1100px]:hidden">
-        <Menu aria-hidden className="size-6" />
+      <SheetTrigger
+        aria-label="Меню"
+        className="-ml-2.5 flex size-11 items-center justify-center text-white min-[1100px]:hidden"
+      >
+        <Menu aria-hidden className="size-6" strokeWidth={1.5} />
       </SheetTrigger>
-      <SheetContent side="left" className="dark bg-black pt-16">
+      <SheetContent side="left" className="dark w-85 max-w-[88%] overflow-y-auto bg-black pt-14">
         <SheetTitle className="sr-only">Меню</SheetTitle>
-        <nav aria-label="Мобилна навигация" className="px-6">
-          <ul>
-            {[{ to: paths.home, label: "Начало" }, ...LEFT_NAV, ...RIGHT_NAV].map(({ to, label }) => (
+        <nav aria-label="Мобилна навигация" className="px-5 pb-8">
+          <ul className="mb-6 flex flex-col gap-2">
+            {PROTOCOLS.map(({ handle, name, descriptor, Jar }) => (
+              <li key={handle}>
+                <Link to={paths.product(handle)} onClick={close} className="flex items-center gap-4 py-1.5">
+                  <span className="flex size-14 shrink-0 items-end justify-center bg-ivory pt-1.5">
+                    <Jar alt="" sizes="28px" className="h-12 w-auto" />
+                  </span>
+                  <span>
+                    <span className="block text-base/tight font-semibold tracking-[0.06em] text-white">{name}</span>
+                    <span className="block text-sm text-bone">{descriptor}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="border-t border-white/15">
+            {[
+              { to: paths.catalog, label: "Всички продукти" },
+              { to: paths.founder, label: "Д-р Стойков" },
+              { to: paths.faq, label: "Въпроси" },
+              { to: paths.shipping, label: "Доставка и плащане" },
+            ].map(({ to, label }) => (
               <li key={to} className="border-b border-white/15">
-                <Link
-                  to={to}
-                  onClick={() => setOpen(false)}
-                  className="block py-5 text-sm tracking-[1px] text-white uppercase"
-                >
+                <Link to={to} onClick={close} className="block py-4 text-base text-white">
                   {label}
                 </Link>
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex flex-col gap-2 text-base">
+            <a href={contact.phone.href} className="text-gold">
+              {contact.phone.label}
+            </a>
+            <a href={`mailto:${contact.email}`} className="break-all text-gold">
+              {contact.email}
+            </a>
+            <p className="mt-2 text-sm text-bone">Плащане при доставка или с карта.</p>
+          </div>
         </nav>
       </SheetContent>
     </Sheet>
@@ -91,39 +112,44 @@ function MobileMenu() {
 
 export function SiteHeader() {
   return (
-    <header className="dark sticky top-0 z-40">
-      <div className="bg-gold text-black">
-        <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between gap-4 px-5 min-[1100px]:px-10">
-          <p className="truncate text-[9px] font-medium tracking-[0.5px] uppercase sm:text-[10px] sm:tracking-[1px]">
-            Безплатна доставка за поръчки над 100.00€
-          </p>
-          <CartLink />
-        </div>
-      </div>
-      <div className="border-b border-gold/20 bg-black shadow-[0_4px_12px_rgb(0_0_0/0.5)]">
-        <div className="mx-auto grid h-22.5 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 min-[1100px]:px-10">
-          <div className="flex items-center">
-            <MobileMenu />
-            <nav aria-label="Основна навигация" className="hidden gap-7.5 min-[1100px]:flex">
-              {LEFT_NAV.map((item) => (
-                <DesktopNavLink key={item.to} {...item} />
-              ))}
-            </nav>
-          </div>
-          <Link to={paths.home} className="block">
-            <img
-              src={storeFile("logo.jpg", 400)}
-              alt="Dr. Stoykov Plastic Surgery"
-              className="h-17.5 w-auto mix-blend-screen contrast-110"
-            />
+    <>
+      {/* Scrolls away; only the bar below stays. */}
+      <aside
+        aria-label="Безплатна доставка"
+        className="bg-gold px-5 py-2 text-center text-[13px]/tight font-medium text-black"
+      >
+        Безплатна доставка над {FREE_SHIPPING_FROM}
+        <span className="max-sm:hidden"> · Плащане при доставка</span>
+      </aside>
+      <header className="dark sticky top-0 z-40 border-b border-gold/15 bg-black text-white">
+        <div className="mx-auto grid h-14 max-w-360 grid-cols-[1fr_auto_1fr] items-center px-5 min-[1100px]:flex min-[1100px]:h-16 min-[1100px]:justify-between min-[1100px]:gap-8 min-[1100px]:px-10">
+          <MobileMenu />
+          <Link to={paths.home} aria-label="STOYKOVMED, начало" className="block py-2 text-ivory">
+            <Wordmark aria-hidden className="h-4 w-auto min-[1100px]:h-4.5" />
           </Link>
-          <nav aria-label="Допълнителна навигация" className="hidden justify-end gap-7.5 min-[1100px]:flex">
-            {RIGHT_NAV.map((item) => (
-              <DesktopNavLink key={item.to} {...item} />
-            ))}
+          <nav aria-label="Основна навигация" className="hidden min-[1100px]:block">
+            <ul className="flex gap-6">
+              {NAV.map(({ to, label }) => (
+                <li key={to}>
+                  {/* A NavLink would mark the home page's section links as the current page. */}
+                  {to.includes("#") ? (
+                    <Link to={to} className={navLinkClass}>
+                      {label}
+                    </Link>
+                  ) : (
+                    <NavLink to={to} end className={navLinkClass}>
+                      {label}
+                    </NavLink>
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
+          <div className="flex justify-end">
+            <CartLink />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

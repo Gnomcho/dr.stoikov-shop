@@ -9,6 +9,7 @@ export default [
     route("products/:handle", "routes/product.tsx"),
     route("blogs/:handle", "routes/blog.tsx"),
     route("pages/:handle", "routes/page.tsx"),
+    route("policies/:handle", "routes/policy.tsx"),
     route("cart", "routes/cart.tsx"),
     route("*", "routes/catchall.tsx"),
   ]),

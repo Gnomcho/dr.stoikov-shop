@@ -1,22 +1,62 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* Self-hosted so no visitor data goes to Google Fonts. Trirong has no Cyrillic
-   glyphs, so Bulgarian copy renders in the `serif` fallback, same as the live site. */
-@import "@fontsource/trirong/latin-300.css";
-@import "@fontsource/trirong/latin-400.css";
-@import "@fontsource/trirong/latin-400-italic.css";
-@import "@fontsource/trirong/latin-600.css";
-@import "@fontsource/trirong/latin-700.css";
+
+/* Self-hosted so no visitor data goes to Google Fonts. Each file is one subset of the
+   Google Fonts variable font (OFL, see the licences next to them): Latin, Bulgarian
+   Cyrillic, typographic punctuation and €, with only the weights the site uses.
+   Both families draw Bulgarian letterforms under lang="bg". */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../assets/fonts/sofia-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* System fonts scaled to the web fonts' metrics, so text doesn't reflow when they arrive. */
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 86%;
+  ascent-override: 107%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sofia Sans Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 91%;
+  ascent-override: 99%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-serif: "Trirong", serif;
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --font-sans: "Sofia Sans", "Sofia Sans Fallback", Arial, sans-serif;
   --font-heading: var(--font-serif);
   --color-gold: var(--gold);
   --color-gold-dark: var(--gold-dark);
+  --color-gold-ink: var(--gold-ink);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-ink: var(--ink);
+  --color-bone: var(--bone);
+  --color-brand: var(--brand);
   --color-sale: var(--sale);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -62,6 +102,15 @@
 :root {
   --gold: #c5a059;
   --gold-dark: #8f6b29;
+  /* Gold for text and focus rings on light backgrounds: 5.7:1 on ivory, where #c5a059 is 2.2:1. */
+  --gold-ink: #7a5a1f;
+  --ivory: #f7f3ec;
+  --ivory-deep: #efe8dc;
+  --ink: #1d1a16;
+  /* Body copy on black: 13.8:1. */
+  --bone: #d6d1c7;
+  /* Gold text that passes contrast on the current background. */
+  --brand: #7a5a1f;
   --sale: #d94e4e;
   --background: #ffffff;
   --foreground: #111111;
@@ -80,7 +129,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: #e5e5e5;
   --input: #dddddd;
-  --ring: #c5a059;
+  --ring: #7a5a1f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -97,6 +146,21 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Ivory scope: the light bands of the home page. */
+.ivory {
+  --background: #f7f3ec;
+  --foreground: #1d1a16;
+  --card: #fffdf9;
+  --card-foreground: #1d1a16;
+  --primary: #0b0b0b;
+  --primary-foreground: #f7f3ec;
+  --muted: #efe8dc;
+  --muted-foreground: #5a544a;
+  --border: #e3dacb;
+  --ring: #7a5a1f;
+  --brand: #7a5a1f;
+}
+
 /* Dark scope: add class="dark" to a section (header, footer, home page sections). */
 .dark {
   --background: #000000;
@@ -110,7 +174,8 @@
   --secondary: #1a1a1a;
   --secondary-foreground: #ffffff;
   --muted: #1a1a1a;
-  --muted-foreground: #a0a0a0;
+  --muted-foreground: #b4aea4;
+  --brand: #c5a059;
   --accent: #1a1a1a;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.704 0.191 22.216);
@@ -134,13 +199,35 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2;
   }
   body {
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-serif;
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium;
+  }
+  /* Cormorant's default figures are old-style; prices and day counts read better lining. */
+  html {
+    font-variant-numeric: lining-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

@@ -6,10 +6,8 @@ import { FaqSection } from "./faq-section";
 import { FormulaSection } from "./formula-section";
 import { FounderSection } from "./founder-section";
 import { HeroSection } from "./hero-section";
-import { MethodSection } from "./method-section";
 import { ProtocolsSection, toProtocolCards } from "./protocols-section";
 import { RoutineSection } from "./routine-section";
-import { TrustBar } from "./trust-bar";
 
 const meta = {
   title: "Home/Sections",
@@ -22,7 +20,6 @@ type Story = StoryObj<typeof meta>;
 const protocols = toProtocolCards(homeProtocols);
 
 export const Hero: Story = { render: () => <HeroSection /> };
-export const Trust: Story = { render: () => <TrustBar /> };
 
 export const Protocols: Story = {
   render: () => (
@@ -37,11 +34,15 @@ export const Protocols: Story = {
       "SKIN PROTOCOL",
       "BURN",
     ]);
-    await expect(canvas.getByRole("button", { name: "Добави DEFLAMAX в количката" })).toBeEnabled();
-    await expect(canvas.getByRole("link", { name: "Виж протокола BURN" })).toHaveAttribute(
+    await expect(canvas.getByRole("button", { name: "Добавете DEFLAMAX в количката" })).toBeEnabled();
+    await expect(canvas.getByRole("link", { name: "Вижте BURN" })).toHaveAttribute(
       "href",
       "/products/burn-by-dr-stoykov",
     );
+    // Prices in the Bulgarian format, and the authorised claim beside DEFLAMAX.
+    // Rendered twice: beside the jar on phones and above the buttons on wider screens.
+    await expect(canvas.getAllByText("56,99 €").some((price) => price.checkVisibility())).toBe(true);
+    await expect(canvas.getByText("Витамин А допринася за нормалната функция на имунната система.*")).toBeVisible();
   },
 };
 
@@ -71,7 +72,6 @@ export const ProtocolSoldOut: Story = {
 };
 
 export const Founder: Story = { render: () => <FounderSection /> };
-export const Method: Story = { render: () => <MethodSection /> };
 export const Formula: Story = { render: () => <FormulaSection /> };
 export const Routine: Story = { render: () => <RoutineSection /> };
 export const Faq: Story = { render: () => <FaqSection /> };

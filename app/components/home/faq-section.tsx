@@ -1,65 +1,88 @@
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { paths } from "~/lib/paths";
+import { contact, paths } from "~/lib/paths";
 import { SectionHeading } from "./section-heading";
 
+const linkClass = "font-semibold text-brand underline underline-offset-4";
+
+// Delivery and returns follow the shop's policies in the Shopify admin; the warnings follow the product pages.
 const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
-    question: "Как се приемат протоколите?",
-    answer:
-      "Следвайте препоръчителния прием, посочен на опаковката и в страницата на всеки продукт. Не превишавайте препоръчителната дневна доза.",
+    question: "Колко струва доставката и кога ще пристигне?",
+    answer: (
+      <>
+        Изпращаме със Speedy до 24 часа в работни дни, а пратката пристига за 1–3 работни дни. Доставката до офис струва
+        3 €, до адрес — 5 €, а при поръчка над 100 € е безплатна. Доставяме и до 25 държави от ЕС.{" "}
+        <Link to={paths.shipping} className={linkClass}>
+          Условия за доставка
+        </Link>
+      </>
+    ),
   },
   {
-    question: "Кога да очаквам резултат?",
-    answer:
-      "Хранителните добавки действат като част от режима, а не за една нощ. Препоръчваме пълен курс от 3 месеца. Резултатите са индивидуални.",
+    question: "Как мога да платя?",
+    answer: "С карта онлайн (Visa, Mastercard, Apple Pay) или в брой при доставка.",
   },
   {
     question: "Кой не бива да ги приема?",
     answer:
-      "Не са предназначени за деца и не се препоръчват при бременност и кърмене. Ако приемате лекарства, например антикоагуланти, или имате хронично или автоимунно заболяване, консултирайте се с лекар преди прием. Вижте и указанията на опаковката.",
+      "Не се препоръчват за деца и при бременност и кърмене. Ако приемате лекарства, например за разреждане на кръвта, или имате хронично заболяване или проблеми с жлъчката, консултирайте се с лекар преди прием. Ако ви предстои планова операция, спрете DEFLAMAX 7 дни преди нея. BURN съдържа кофеин. Пълните предупреждения са на опаковката и в страницата на всеки продукт.",
   },
   {
-    question: "Как и кога ще получа поръчката си?",
+    question: "Защо на опаковката пише DR. STOYKOV?",
     answer:
-      "Поръчките се обработват до 24 часа и пристигат за 1–3 работни дни с Еконт или Спиди — до офис или до адрес. Плащате с карта онлайн или в брой при доставка. Доставката е безплатна за поръчки над 100 €.",
+      "STOYKOVMED е марката, под която д-р Мартин Стойков създава своите формули. Опаковките от първите партиди носят името DR. STOYKOV — съставът е същият.",
   },
   {
     question: "Мога ли да върна поръчка?",
     answer: (
       <>
-        Да, имате право да се откажете от поръчката в 14-дневен срок. Условията и изключенията са описани в{" "}
-        <Link to={paths.terms} className="text-gold underline underline-offset-4">
-          Общите условия
+        Да, имате право да се откажете от покупката в 14-дневен срок от получаването ѝ.{" "}
+        <Link to={paths.returns} className={linkClass}>
+          Правила за връщане
         </Link>
-        .
       </>
     ),
   },
   {
-    question: "Кой стои зад STOYKOVMED?",
-    answer: "STOYKOVMED е марка на „Стойковмед“ ЕООД. Формулите са създадени от пластичния хирург д-р Мартин Стойков.",
+    question: "Как да се свържа с вас?",
+    answer: (
+      <>
+        Пишете ни на{" "}
+        <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>
+          {contact.email}
+        </a>{" "}
+        или се обадете на{" "}
+        <a href={contact.phone.href} className={linkClass}>
+          {contact.phone.label}
+        </a>
+        . Отговаряме в работни дни до 48 часа.
+      </>
+    ),
   },
 ];
 
 export function FaqSection() {
   return (
-    <section className="dark border-t border-white/5 bg-[#0b0b0b] py-20 text-white min-[900px]:py-28">
+    <section
+      id="faq"
+      className="ivory scroll-mt-14 bg-background py-12 text-foreground min-[900px]:scroll-mt-16 min-[900px]:py-20"
+    >
       <div className="mx-auto max-w-200 px-5">
         <SectionHeading eyebrow="Въпроси" title="Често задавани въпроси" />
-        <div className="border-t border-white/10">
+        <div className="border-t">
           {QUESTIONS.map(({ question, answer }) => (
             // Native disclosure: opens and closes without JavaScript.
-            <details key={question} className="group border-b border-white/10">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg [&::-webkit-details-marker]:hidden">
+            <details key={question} className="group border-b">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {question}
                 <ChevronDown
                   aria-hidden
-                  className="size-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-180"
+                  className="size-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180"
                 />
               </summary>
-              <p className="pb-6 text-base/relaxed font-light text-[#bbb]">{answer}</p>
+              <p className="pb-6 text-base/relaxed text-muted-foreground">{answer}</p>
             </details>
           ))}
         </div>

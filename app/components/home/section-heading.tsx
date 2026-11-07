@@ -12,12 +12,10 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, intro, align = "center", className }: SectionHeadingProps) {
   return (
-    <header className={cn("mb-14", align === "center" && "mx-auto max-w-170 text-center", className)}>
-      <Eyebrow className="tracking-[3px]">{eyebrow}</Eyebrow>
-      <h2 className="text-[clamp(30px,4vw,48px)] leading-[1.1] font-normal tracking-[-0.01em]">{title}</h2>
-      {intro && (
-        <p className="mt-5 text-[clamp(16px,1.2vw,18px)] leading-relaxed font-light text-muted-foreground">{intro}</p>
-      )}
+    <header className={cn("mb-10 min-[900px]:mb-14", align === "center" && "mx-auto max-w-170 text-center", className)}>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="text-[clamp(34px,4.2vw,56px)] leading-[1.05] tracking-[-0.01em] text-balance">{title}</h2>
+      {intro && <p className="mt-5 text-[17px]/relaxed text-muted-foreground min-[900px]:text-lg/relaxed">{intro}</p>}
     </header>
   );
 }

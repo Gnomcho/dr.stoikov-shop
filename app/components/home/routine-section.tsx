@@ -1,59 +1,42 @@
-import { buttonVariants } from "~/components/ui/button";
-import { SectionHeading } from "./section-heading";
+import { ArrowRight } from "lucide-react";
+import { PROTOCOLS } from "~/lib/protocols";
+import { Eyebrow } from "./eyebrow";
 
-const STAGES = [
-  {
-    days: "Ден 1–30",
-    title: "Ритуал",
-    text: "Приемайте препоръчителната дневна доза всеки ден, по едно и също време.",
-  },
-  {
-    days: "Ден 31–60",
-    title: "Постоянство",
-    text: "Редовността е по-важна от количеството. Не превишавайте препоръчителната дневна доза.",
-  },
-  {
-    days: "Ден 61–90",
-    title: "Пълен курс",
-    text: "Препоръчваме курс от 3 месеца, след който да оцените как се чувствате.",
-  },
-];
-
+/** How each protocol is taken, as on its label and product page. */
 export function RoutineSection() {
   return (
-    <section className="dark bg-[radial-gradient(circle_at_top,#1a160e_0%,#000_65%)] py-20 text-white min-[900px]:py-28">
-      <div className="mx-auto max-w-300 px-5">
-        <SectionHeading
-          eyebrow="Протокол, не хапче"
-          title="Резултатът идва с постоянството."
-          intro="Хранителните добавки не действат за една нощ. Затова всяка формула е създадена като курс с ясен ритъм."
-        />
-        <div className="relative mb-14">
-          {/* The timeline joining the three dots on desktop. */}
-          <div
-            aria-hidden
-            className="absolute inset-x-[16%] top-2 hidden h-px bg-linear-to-r from-gold/0 via-gold/60 to-gold/0 min-[900px]:block"
-          />
-          <ol className="grid gap-10 min-[900px]:grid-cols-3 min-[900px]:gap-8">
-            {STAGES.map(({ days, title, text }) => (
-              <li key={days} className="relative text-center">
-                <span aria-hidden className="mx-auto mb-6 block size-4 rounded-full border-2 border-gold bg-black" />
-                <p className="mb-2 font-sans text-xs tracking-[2px] text-gold uppercase">{days}</p>
-                <h3 className="mb-3 text-2xl">{title}</h3>
-                <p className="mx-auto max-w-75 text-sm/relaxed font-light text-[#bbb]">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="text-center">
-          <a href="#protocols" className={buttonVariants({ variant: "cta", size: "cta-sm" })}>
-            Изберете своя протокол
-          </a>
-          <p className="mx-auto mt-8 max-w-160 text-xs/relaxed text-muted-foreground">
-            Резултатите са индивидуални. Хранителните добавки не заместват разнообразното и балансирано хранене и
-            здравословния начин на живот. Да се съхраняват на място, недостъпно за деца.
+    <section
+      id="routine"
+      className="dark scroll-mt-14 bg-[radial-gradient(circle_at_top_left,#1a160e_0%,#000_60%)] py-12 text-white min-[900px]:scroll-mt-16 min-[900px]:py-20"
+    >
+      <div className="mx-auto grid max-w-300 gap-10 px-5 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <Eyebrow>Протокол, не хапче</Eyebrow>
+          <h2 className="text-[clamp(34px,4.2vw,56px)] leading-[1.05]">Как се приемат</h2>
+          <p className="mt-5 text-[17px]/relaxed text-muted-foreground">
+            Всяка опаковка съдържа 30 дневни дози. Приемайте ги всеки ден, по едно и също време. Не превишавайте
+            препоръчителната дневна доза.
           </p>
+          <a
+            href="#protocols"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-gold hover:underline"
+          >
+            Изберете своя протокол
+            <ArrowRight aria-hidden className="size-4" />
+          </a>
         </div>
+        <ul className="border-t border-gold/25">
+          {PROTOCOLS.map(({ key, name, dose, howTo }) => (
+            <li
+              key={key}
+              className="grid gap-x-8 gap-y-1 border-b border-gold/25 py-5 sm:grid-cols-[8.5rem_12.5rem_1fr] sm:items-baseline"
+            >
+              <p className="font-sans text-[13px] font-semibold tracking-[0.14em] text-gold uppercase">{name}</p>
+              <p className="font-serif text-[26px]/tight whitespace-nowrap">{dose}</p>
+              <p className="text-[15px]/relaxed text-bone">{howTo}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
