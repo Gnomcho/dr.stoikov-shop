@@ -13,3 +13,5 @@ coverage
 storefront-graphql-env.d.ts
 customer-account-graphql-env.d.ts
 tsconfig.tsbuildinfo
+# SEO skills for Claude (github.com/AgricIDaniel/claude-seo), cloned locally
+.claude-seo

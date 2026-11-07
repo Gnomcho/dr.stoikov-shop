@@ -9,7 +9,16 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist", "build", "storybook-static", "coverage", ".react-router", ".shopify", "*-graphql-env.d.ts"]),
+  globalIgnores([
+    "dist",
+    "build",
+    "storybook-static",
+    "coverage",
+    ".react-router",
+    ".shopify",
+    ".claude-seo",
+    "*-graphql-env.d.ts",
+  ]),
 
   {
     files: ["**/*.{js,ts,tsx}"],
