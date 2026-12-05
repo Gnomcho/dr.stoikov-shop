@@ -1,23 +1,33 @@
 import { ARTICLES } from "~/lib/blog.server";
+import { SCIENCE_PUBLISHED } from "~/lib/launch";
 import { paths } from "~/lib/paths";
 import { PROTOCOLS } from "~/lib/protocols";
+import { latestShopifyArticles } from "~/lib/shopify-blog.server";
+import { storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/sitemap";
 
 // The policies the footer links to; Shopify serves their content.
 const POLICIES = [paths.shipping, paths.returns, paths.privacy, paths.terms];
 
-export function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
   const origin = new URL(request.url).origin;
+  const published = await latestShopifyArticles(context.get(storefrontClientContext));
   const entries: { path: string; lastmod?: string }[] = [
     { path: paths.home },
     { path: paths.catalog },
     ...PROTOCOLS.map(({ handle }) => ({ path: paths.product(handle) })),
+    { path: paths.pregled },
+    ...(SCIENCE_PUBLISHED ? [{ path: paths.nauka }] : []),
     { path: paths.blog, lastmod: ARTICLES[0]?.dateModified ?? ARTICLES[0]?.datePublished },
     { path: paths.editorial, lastmod: "2026-11-08" },
     ...ARTICLES.map(({ slug, datePublished, dateModified }) => ({
       path: paths.article(slug),
       lastmod: dateModified ?? datePublished,
     })),
+    // From the Shopify admin; a repo article with the same slug is already listed.
+    ...published
+      .filter(({ handle }) => !ARTICLES.some(({ slug }) => slug === handle))
+      .map(({ handle, publishedAt }) => ({ path: paths.article(handle), lastmod: publishedAt.slice(0, 10) })),
     ...POLICIES.map((path) => ({ path })),
   ];
 

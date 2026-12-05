@@ -26,6 +26,14 @@
         "amount": "0.0",
         "currencyCode": "EUR"
       }
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/57671151092043",
+          "availableForSale": true
+        }
+      ]
     }
   },
   {
@@ -55,6 +63,14 @@
         "amount": "34.99",
         "currencyCode": "EUR"
       }
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/57995577983307",
+          "availableForSale": true
+        }
+      ]
     }
   },
   {
@@ -80,6 +96,14 @@
         "amount": "49.99",
         "currencyCode": "EUR"
       }
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/58304312607051",
+          "availableForSale": true
+        }
+      ]
     }
   }
 ]

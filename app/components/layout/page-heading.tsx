@@ -1,8 +1,8 @@
+/** A page's H1, on the same measure as the text below it. */
 export function PageHeading({ title }: { title: string }) {
   return (
-    <div className="mx-auto mb-14 max-w-200 text-center">
-      <h1 className="mb-5 text-3xl font-normal tracking-[2px] uppercase">{title}</h1>
-      <div aria-hidden className="mx-auto h-0.5 w-15 bg-gold" />
+    <div className="mx-auto mb-10 max-w-200">
+      <h1 className="text-[clamp(34px,4vw,52px)] leading-[1.05] tracking-[-0.01em]">{title}</h1>
     </div>
   );
 }

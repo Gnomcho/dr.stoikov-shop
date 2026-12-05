@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX } from "react";
-import type { LinkDescriptor } from "react-router";
+import { preload } from "react-dom";
 
 /** What an `?optimized` image import holds (see `vite/optimized-images.ts`). */
 export interface OptimizedImageData {
@@ -30,6 +30,19 @@ export function Picture({
   decoding = "async",
   ...imgProps
 }: OptimizedImageProps & { image: OptimizedImageData }) {
+  // React preloads a high-priority <img> by itself, but not one inside a <picture>. This does the same for the best
+  // format, so the image is requested from the head along with the fonts rather than queued behind the scripts.
+  if (imgProps.fetchPriority === "high") {
+    const [best = image.fallback] = image.sources;
+    preload(image.fallback.src, {
+      as: "image",
+      type: best.type,
+      imageSrcSet: best.srcSet,
+      imageSizes: sizes,
+      fetchPriority: "high",
+    });
+  }
+
   return (
     <picture className={pictureClassName}>
       {image.sources.map(({ type, srcSet }) => (
@@ -47,17 +60,4 @@ export function Picture({
       />
     </picture>
   );
-}
-
-/** A preload link for the image's best format, for a route's `links`. Give it the same `sizes` as the component. */
-export function preloadImage(image: OptimizedImageData, { sizes, media }: { sizes: string; media?: string }) {
-  const [best] = image.sources;
-  return {
-    rel: "preload",
-    as: "image",
-    type: best?.type ?? image.fallback.type,
-    imageSrcSet: best?.srcSet ?? image.fallback.srcSet,
-    imageSizes: sizes,
-    ...(media ? { media } : {}),
-  } satisfies LinkDescriptor;
 }

@@ -57,7 +57,6 @@
   --color-ink: var(--ink);
   --color-bone: var(--bone);
   --color-brand: var(--brand);
-  --color-sale: var(--sale);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -98,7 +97,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light scope: catalog, product, cart and blog pages. */
+/* Light scope, every page: ivory paper, the brand's ground for reading and buying. */
 :root {
   --gold: #c5a059;
   --gold-dark: #8f6b29;
@@ -111,24 +110,23 @@
   --bone: #d6d1c7;
   /* Gold text that passes contrast on the current background. */
   --brand: #7a5a1f;
-  --sale: #d94e4e;
-  --background: #ffffff;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
+  --background: #f7f3ec;
+  --foreground: #1d1a16;
+  --card: #fffdf9;
+  --card-foreground: #1d1a16;
+  --popover: #fffdf9;
+  --popover-foreground: #1d1a16;
   --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #111111;
-  --muted: #f5f5f5;
-  --muted-foreground: #555555;
-  --accent: #f5f5f5;
-  --accent-foreground: #111111;
+  --secondary: #efe8dc;
+  --secondary-foreground: #1d1a16;
+  --muted: #efe8dc;
+  --muted-foreground: #5a544a;
+  --accent: #efe8dc;
+  --accent-foreground: #1d1a16;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e5e5e5;
-  --input: #dddddd;
+  --border: #e3dacb;
+  --input: #d9cfbf;
   --ring: #7a5a1f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -220,18 +218,33 @@
   html {
     font-variant-numeric: lining-nums;
   }
+  /* Reduced motion drops movement (keyframe slides, smooth scrolling); colour and opacity changes stay. Components
+     that move by transition, like the sheets, switch to a fade with motion-reduce. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
 }
 
 @layer components {
+  /* The navigation bar: shows only after 150ms, so fast loads don't flash, then creeps towards the end. */
+  .page-loading {
+    transform-origin: left;
+    animation: page-loading 8s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
+  }
+  @keyframes page-loading {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(0.9);
+    }
+  }
+
   /* Merchant-authored HTML from the Shopify admin (product descriptions). */
   .rte {
     @apply text-base leading-relaxed;
@@ -260,7 +273,7 @@
 
   /* Blog article bodies, rendered from Markdown (app/content/blog). */
   .article-body {
-    @apply text-[17px]/[1.75] text-foreground;
+    @apply text-lg/[1.65] text-foreground;
   }
   .article-body > :first-child {
     @apply mt-0;

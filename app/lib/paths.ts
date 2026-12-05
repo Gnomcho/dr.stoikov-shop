@@ -10,6 +10,10 @@ export const paths = {
   privacy: "/policies/privacy-policy",
   shipping: "/policies/shipping-policy",
   returns: "/policies/refund-policy",
+  pregled: "/pregled",
+  nauka: "/nauka",
+  /** A pillar's card in the catalog, such as „Кожа“; `/kozha` and the like redirect here for clips. */
+  pillar: (anchor: string) => `/collections/all#${anchor}`,
   blog: "/blog",
   article: (slug: string) => `/blog/${slug}`,
   editorial: "/blog/kak-pishem",

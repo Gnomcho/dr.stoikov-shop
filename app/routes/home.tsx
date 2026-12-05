@@ -1,12 +1,14 @@
 import { gql } from "@shopify/hydrogen";
-import cormorantItalicHref from "~/assets/fonts/cormorant-garamond-italic.woff2?url";
 import { BlogSection } from "~/components/home/blog-section";
+import { BrandStatement } from "~/components/home/brand-statement";
+import { CtaBand } from "~/components/home/cta-band";
 import { FaqSection } from "~/components/home/faq-section";
 import { FormulaSection } from "~/components/home/formula-section";
 import { FounderSection } from "~/components/home/founder-section";
-import { HeroSection } from "~/components/home/hero-section";
+import { HeroCarousel } from "~/components/home/hero-carousel";
+import { PrinciplesSection } from "~/components/home/principles-section";
+import { ProductRows } from "~/components/home/product-rows";
 import { ProtocolsSection, toProtocolCards } from "~/components/home/protocols-section";
-import { RoutineSection } from "~/components/home/routine-section";
 import { articleBySlug, toCard } from "~/lib/blog.server";
 import { storeFile } from "~/lib/images";
 import { organizationJsonLd, SHARED_SOCIAL_META } from "~/lib/organization";
@@ -50,8 +52,8 @@ const HOME_QUERY = gql(
   [PROTOCOL_PRODUCT_FRAGMENT],
 );
 
-// One article from each shelf of the blog.
-const FEATURED_ARTICLES = ["kolagen-za-kozha", "kurkuma-polzi-i-vredi", "astaksantin-za-kakvo-pomaga"];
+// Three of DEFLAMAX's ingredients, whose photographs share one dark grade.
+const FEATURED_ARTICLES = ["kurkuma-polzi-i-vredi", "bosvelia-polzi-i-protivopokazania", "resveratrol-polzi-i-vredi"];
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const { data, errors } = await context.get(storefrontClientContext).graphql(HOME_QUERY);
@@ -66,13 +68,10 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   };
 }
 
-export const links: Route.LinksFunction = () => [
-  { rel: "preload", href: cormorantItalicHref, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-];
-
-const TITLE = "STOYKOVMED · Хранителни добавки, формулирани от д-р Мартин Стойков";
+// Facts only: the slogan is a general promise that needs an authorised claim beside it, which a search result can't show.
+const TITLE = "STOYKOVMED · Хранителни добавки и преглед при д-р Мартин Стойков";
 const DESCRIPTION =
-  "Прецизност отвътре. DEFLAMAX, SKIN PROTOCOL и BURN — хранителни добавки с ясна цел, подбрани съставки и нищо излишно, създадени от пластичния хирург д-р Мартин Стойков.";
+  "Хранителните добавки BURN, SKIN PROTOCOL и DEFLAMAX на д-р Мартин Стойков: публикуван състав, прием и предупреждения. Преглед и онлайн консултация.";
 
 export function meta({ data }: Route.MetaArgs) {
   const origin = data?.origin ?? "";
@@ -106,16 +105,23 @@ export function meta({ data }: Route.MetaArgs) {
   ];
 }
 
+const lowestPrice = (protocols: { price: { amount: string } }[]) =>
+  protocols.map(({ price }) => price).sort((a, b) => Number(a.amount) - Number(b.amount))[0];
+
 export default function Home({ loaderData }: Route.ComponentProps) {
   return (
-    <>
-      <HeroSection />
+    // The whole page in the dark scope: black ground, gold accents, ivory text.
+    <div className="dark bg-black text-foreground">
+      <HeroCarousel fromPrice={lowestPrice(loaderData.protocols)} />
+      <BrandStatement />
       <ProtocolsSection protocols={loaderData.protocols} />
+      <PrinciplesSection />
+      <ProductRows />
       <FounderSection />
       <FormulaSection />
-      <RoutineSection />
+      <CtaBand />
       <BlogSection articles={loaderData.articles} />
       <FaqSection />
-    </>
+    </div>
   );
 }

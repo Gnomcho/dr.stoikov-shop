@@ -125,6 +125,11 @@ BURN's description already shows the voice: _"Не обещаваме магич
 
 English: _Precision from within._
 
+**Update, 10 Nov 2026:** д-р Стойков chose **„Външен вид, който не изчезва с времето.“** as the home page's line and
+the brand's differentiator. It's a general promise, so on the site it always has an authorised claim beside it (Reg.
+1924/2006, art. 10(3)), and it stays out of `<title>`, meta descriptions, OG tags, product pages and structured data.
+„Прецизност отвътре.“ remains as the footer sign-off. See §12.
+
 ---
 
 ## 4. The founder's role
@@ -347,3 +352,35 @@ near-identical "Купи/Поръчай Deflamax" CTAs, the "Медицинск�
 5. **Reviews:** which app, and can the existing reviews be verified?
 6. **Founder:** availability for a video shoot, a monthly newsletter and 2–3 short videos a week.
 7. **Budget:** starting monthly budget for creators and paid tests.
+
+## 12. Direction from д-р Стойков (10 Nov 2026)
+
+His brief: the three products sold together around appearance, as three pillars a visitor can choose from, plus a
+complete package; a science page with „правилата на външния вид“; articles every week for his clips („научете
+повече“) and SEO; video on the site; sections Преглед, Коучинг, Продукти and, later, Интервенции; a luxurious
+aesthetic. The council (Opus 5.5, GPT-6.1 Sol) settled how to build it:
+
+| Piece                      | On the site                                                                                                                                                                                                                                                                   | Held back until                                                                                                                                                                      |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Pillars                    | Тяло (BURN), Кожа (SKIN PROTOCOL), Дълголетие (DEFLAMAX), in his order. A pillar is a label, never an effect: „Дълголетие“ always has DEFLAMAX's vitamin B2 claim beside it; BURN has no claim and gets composition copy only. Short links `/tyalo`, `/kozha`, `/dalgoletie`. | —                                                                                                                                                                                    |
+| „Цялостен пакет“           | Built (`PackageBand`): the sum of the three prices, no saving, each product's intake, the astaxanthin rule.                                                                                                                                                                   | He decides how DEFLAMAX and SKIN PROTOCOL, which both contain astaxanthin, are taken: their labels forbid the same day (Reg. 2023/1581). `PACKAGE_PUBLISHED` in `app/lib/launch.ts`. |
+| „Правилата на външния вид“ | `/nauka`, a draft: four habits (sun protection, smoke, sleep, strength training and protein), each with population, limits and a checked source. No products.                                                                                                                 | His review. `SCIENCE_PUBLISHED`; until then unlinked, out of the sitemap, `noindex`. His studies join as further rules; they can't back product effects.                             |
+| Weekly articles            | Published in the Shopify admin, shown on `/blog` (`docs/PUBLISHING.md`).                                                                                                                                                                                                      | —                                                                                                                                                                                    |
+| Video                      | A click-to-play YouTube player in Shopify articles.                                                                                                                                                                                                                           | A founder clip for the home page.                                                                                                                                                    |
+| Преглед                    | `/pregled`: his Superdoc profile and Healee, nothing else.                                                                                                                                                                                                                    | Confirmed clinic address, phones and hours.                                                                                                                                          |
+| Коучинг, Интервенции       | Not on the site.                                                                                                                                                                                                                                                              | A defined service: who, format, length, price.                                                                                                                                       |
+
+**To raise with д-р Стойков and the owner:**
+
+1. **His title.** His Superdoc profile says he „към момента специализира Пластично-възстановителна и естетична
+   хирургия“. The site and this document call him „пластичен хирург“; confirm what he may be called before launch.
+2. **The slogan's „не изчезва“** is absolute (Reg. 1924/2006 art. 3; unfair-practice rules) and fillers or Botox do
+   fade. A lawyer should sign it off.
+3. **The package and the astaxanthin rule** (above), and **DEFLAMAX's dose**: one capsule a day here, two on the live
+   „Наука зад формулата“ page.
+4. **Clinic facts.** The live contact page gives a Sofia address with Ruse (082) phones; Superdoc places him at ДКЦ 2
+   „Медика“, Русе. Which booking links are current?
+5. **Brand architecture.** Clinic and supplements under one name: no copy may tie an examination to a product. The
+   interventions he lists, „Уголемяване на член“ in particular, need a decision on where they live: ad platforms
+   restrict that topic, which could affect the supplements' advertising.
+6. **„Венозни коктейли“** on the live site claims „детокс“ and removal of heavy metals; it isn't carried over.

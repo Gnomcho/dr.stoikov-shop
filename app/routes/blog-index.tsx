@@ -2,11 +2,13 @@ import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { ArticleCard } from "~/components/blog/article-card";
-import { Eyebrow } from "~/components/home/eyebrow";
 import { ARTICLES, toCard } from "~/lib/blog.server";
+import { CONTAINER } from "~/lib/layout";
 import { pageTitle } from "~/lib/meta";
 import { organizationJsonLd, SHARED_SOCIAL_META } from "~/lib/organization";
 import { paths } from "~/lib/paths";
+import { latestShopifyArticles, toShopifyCard } from "~/lib/shopify-blog.server";
+import { storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/blog-index";
 
 const TITLE = "Блог за хранителни добавки и съставки";
@@ -23,14 +25,20 @@ const SHELVES = [
   },
 ] as const;
 
-export function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
   const cards = ARTICLES.map(toCard);
+  // Articles published in the Shopify admin come first, newest first.
+  const latest = (await latestShopifyArticles(context.get(storefrontClientContext))).map(toShopifyCard);
   return {
     origin: new URL(request.url).origin,
-    shelves: SHELVES.map((shelf) => ({
-      ...shelf,
-      cards: cards.filter((card) => (shelf.products as readonly string[]).includes(card.product)),
-    })),
+    shelves: [
+      ...(latest.length > 0 ? [{ title: "Най-новото", intro: undefined, cards: latest }] : []),
+      ...SHELVES.map(({ title, intro, products }) => ({
+        title,
+        intro,
+        cards: cards.filter((card) => card.product && (products as readonly string[]).includes(card.product)),
+      })),
+    ],
   };
 }
 
@@ -73,9 +81,8 @@ export function meta({ data }: Route.MetaArgs) {
 
 export default function BlogIndex({ loaderData }: Route.ComponentProps) {
   return (
-    <div className="ivory bg-background text-foreground">
-      <header className="mx-auto max-w-300 px-5 pt-12 pb-10 min-[900px]:pt-20 min-[900px]:pb-14">
-        <Eyebrow>Блог</Eyebrow>
+    <div className="bg-background text-foreground">
+      <header className={cn(CONTAINER, "pt-12 pb-10 min-[900px]:pt-20 min-[900px]:pb-14")}>
         <h1 className="max-w-200 text-[clamp(38px,5vw,64px)] leading-[1.02] tracking-[-0.01em] text-balance">
           {TITLE}
         </h1>
@@ -84,7 +91,7 @@ export default function BlogIndex({ loaderData }: Route.ComponentProps) {
         </p>
         <Link
           to={paths.editorial}
-          className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-foreground hover:text-brand"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium underline-offset-4 hover:underline"
         >
           Как пишем и проверяваме статиите
           <ArrowRight aria-hidden className="size-4" />
@@ -92,19 +99,22 @@ export default function BlogIndex({ loaderData }: Route.ComponentProps) {
       </header>
 
       {loaderData.shelves.map(({ title, intro, cards }) => (
-        <section key={title} className="mx-auto max-w-300 border-t px-5 py-12 min-[900px]:py-16">
-          <h2 className="text-[clamp(30px,3.4vw,44px)] leading-[1.05]">{title}</h2>
-          <p className="mt-3 mb-10 max-w-170 text-[17px]/relaxed text-muted-foreground">{intro}</p>
-          {/* Three across, except a shelf that would leave one card alone on its last row. */}
-          <div
-            className={cn(
-              "grid gap-x-7 gap-y-12 sm:grid-cols-2",
-              cards.length % 3 === 1 ? "lg:grid-cols-2" : "lg:grid-cols-3",
-            )}
-          >
-            {cards.map((card) => (
-              <ArticleCard key={card.slug} card={card} />
-            ))}
+        <section key={title} className={CONTAINER}>
+          {/* The rule sits inside the padding, so it starts on the text's left line. */}
+          <div className="border-t py-12 min-[900px]:py-16">
+            <h2 className="text-[clamp(30px,3.4vw,44px)] leading-[1.05]">{title}</h2>
+            {intro && <p className="mt-3 max-w-170 text-[17px]/relaxed text-muted-foreground">{intro}</p>}
+            {/* Three across, except a shelf that would leave one card alone on its last row. */}
+            <div
+              className={cn(
+                "mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2",
+                cards.length % 3 === 1 ? "lg:grid-cols-2" : "lg:grid-cols-3",
+              )}
+            >
+              {cards.map((card) => (
+                <ArticleCard key={card.slug} card={card} />
+              ))}
+            </div>
           </div>
         </section>
       ))}

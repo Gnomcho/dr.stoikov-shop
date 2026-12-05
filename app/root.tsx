@@ -31,7 +31,7 @@ import cormorantHref from "./assets/fonts/cormorant-garamond.woff2?url";
 import sofiaSansHref from "./assets/fonts/sofia-sans.woff2?url";
 import appStylesHref from "./styles/globals.css?url";
 
-// Every page sets text in both on first paint. The home page also preloads the italic its H1 uses.
+// Every page sets text in both on first paint. The italic, used lower on the page, loads when needed.
 const FONTS = [cormorantHref, sofiaSansHref];
 
 export const links: Route.LinksFunction = () => [
@@ -136,9 +136,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
           >
             Преминаване към съдържанието
           </a>
-          {state === "loading" && (
-            <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-0.5 animate-pulse bg-black" />
-          )}
+          {state === "loading" && <div aria-hidden className="page-loading fixed inset-x-0 top-0 z-50 h-0.5 bg-gold" />}
           <SiteHeader />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             <Outlet />
@@ -157,7 +155,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <main className="px-5 py-15 text-center">
       <title>{pageTitle("Възникна грешка")}</title>
-      <h1 className="mb-4 text-3xl uppercase">Възникна грешка</h1>
+      <h1 className="mb-4 text-3xl">Възникна грешка</h1>
       <p className="text-muted-foreground">Моля, опитайте отново след малко.</p>
     </main>
   );

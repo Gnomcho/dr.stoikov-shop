@@ -1,109 +1,90 @@
 import { cn } from "cn";
-import { ArrowRight, Banknote, Package, RotateCcw, Truck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 import { buttonVariants } from "~/components/ui/button";
-import { PROTOCOLS } from "~/lib/protocols";
+import { formatMoney } from "~/lib/format";
+import { CONTAINER } from "~/lib/layout";
+import { paths } from "~/lib/paths";
+import { type ProtocolKey, PROTOCOLS } from "~/lib/protocols";
 
-// The first two repeat the line under the call to action, which phones show instead.
-const PROOF = [
-  { icon: Truck, text: "Доставка за 1–3 работни дни", desktopOnly: true },
-  { icon: Banknote, text: "Плащане при доставка или с карта", desktopOnly: true },
-  { icon: Package, text: "Speedy — до офис или адрес" },
-  { icon: RotateCcw, text: "14 дни право на отказ" },
-];
+const jarOf = (key: ProtocolKey) => PROTOCOLS.find((protocol) => protocol.key === key)!.Jar;
+const [SkinJar, DeflamaxJar, BurnJar] = (["skinProtocol", "deflamax", "burn"] as const).map(jarOf);
 
-const [deflamax, skinProtocol, burn] = PROTOCOLS;
-
-/** The three jars as one still life: DEFLAMAX in front, the other two a step behind, on a gold-lit floor. */
+/**
+ * The three jars as one still life, DEFLAMAX in front, on a thin gold line. Kept under about 200px wide each:
+ * the current labels carry wording the site doesn't claim.
+ */
 function JarStill() {
-  const reflection = "[-webkit-box-reflect:below_0_linear-gradient(transparent_82%,rgb(255_255_255/0.14))]";
   return (
     <div className="relative mx-auto flex h-56 w-full max-w-100 items-end justify-center lg:h-100 lg:max-w-130">
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-gold/45 to-transparent"
-      />
-      <div
-        aria-hidden
-        className="absolute bottom-0 left-1/2 h-24 w-[90%] -translate-x-1/2 bg-[radial-gradient(50%_100%_at_50%_100%,rgb(197_160_89/0.22),transparent_70%)]"
-      />
-      <skinProtocol.Jar
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gold/50" />
+      <SkinJar
         alt=""
         loading="eager"
         sizes="(min-width: 1024px) 150px, 95px"
-        className={`relative z-0 -mr-2 h-[70%] w-auto ${reflection} lg:-mr-3`}
+        className="relative z-0 -mr-2 h-[70%] w-auto lg:-mr-3"
       />
-      <deflamax.Jar
+      <DeflamaxJar
         alt="DEFLAMAX, SKIN PROTOCOL и BURN"
         loading="eager"
         fetchPriority="high"
         sizes="(min-width: 1024px) 190px, 120px"
-        className={`relative z-10 h-[84%] w-auto ${reflection}`}
+        className="relative z-10 h-[84%] w-auto"
       />
-      <burn.Jar
+      <BurnJar
         alt=""
         loading="eager"
         sizes="(min-width: 1024px) 150px, 95px"
-        className={`relative z-0 -ml-2 h-[70%] w-auto ${reflection} lg:-ml-3`}
+        className="relative z-0 -ml-2 h-[70%] w-auto lg:-ml-3"
       />
     </div>
   );
 }
 
-export function HeroSection() {
+/**
+ * The first screen: д-р Стойков's line, his approach, the two ways in, and the products. The line is a general promise,
+ * so an authorised claim stands right under it (Reg. 1924/2006, art. 10(3)); it stays out of the page's metadata, where
+ * nothing could stand beside it.
+ */
+export function HeroSection({ fromPrice }: { fromPrice?: { amount: string } }) {
   return (
-    <section className="dark relative overflow-hidden bg-black text-white">
+    <section className="dark flex flex-col bg-black text-white lg:min-h-[calc(100svh-4rem)]">
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_78%_62%,rgb(197_160_89/0.13),transparent_70%)]"
-      />
-      <div className="relative mx-auto grid max-w-360 items-center gap-8 px-5 py-8 lg:min-h-145 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:px-10 lg:py-14">
-        <div className="text-center lg:text-left">
-          <h1>
-            <span className="mb-5 block font-sans text-[13px] font-semibold tracking-[0.14em] text-gold uppercase">
-              Хранителни добавки · STOYKOVMED
-            </span>
-            <span className="block text-[clamp(50px,7vw,96px)] leading-[0.98] tracking-[-0.015em]">
-              Прецизност <em className="text-gold">отвътре.</em>
-            </span>
+        className={cn(
+          CONTAINER,
+          "grid flex-1 items-center gap-10 pt-14 pb-12 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-24",
+        )}
+      >
+        <div>
+          <h1 className="text-[clamp(40px,7.4vw,80px)] leading-[1.04] tracking-[-0.02em] text-balance sm:max-w-[15ch] lg:max-w-none lg:text-[clamp(56px,5.6vw,80px)]">
+            Външен вид, който не изчезва с времето.
           </h1>
-          <p className="mx-auto mt-6 max-w-135 text-[17px]/relaxed text-bone lg:mx-0 lg:text-xl/relaxed">
-            Три формули, създадени от пластичния хирург д-р Мартин Стойков — с ясна цел, подбрани съставки и нищо
-            излишно.
+          <p className="mt-7 max-w-135 text-[17px]/relaxed text-bone lg:text-xl/relaxed">
+            Подходът на д-р Мартин Стойков: преглед, ежедневни навици и три хранителни добавки — Тяло, Кожа и
+            Дълголетие.
+            {fromPrice && <> От {formatMoney(fromPrice)} за 30 дни.</>}
           </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-7 lg:justify-start">
-            <a href="#protocols" className={buttonVariants({ variant: "cta", size: "cta-sm" })}>
-              Разгледайте протоколите
-            </a>
+          <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7">
             <a
-              href="#founder"
-              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-white transition-colors hover:text-gold"
+              href="#protocols"
+              className={buttonVariants({ variant: "cta", size: "cta-sm", className: "w-full sm:w-auto" })}
             >
-              Историята на д-р Стойков
-              <ArrowRight aria-hidden className="size-4" />
+              Разгледайте продуктите
             </a>
+            <Link
+              to={paths.pregled}
+              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-white transition-colors duration-150 hover:text-gold"
+            >
+              Запазете час за преглед
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </div>
-          <p className="mt-5 text-sm text-bone lg:hidden">Доставка 1–3 работни дни · Плащане при доставка</p>
+          <p className="mt-6 max-w-120 text-sm/relaxed text-bone">
+            Витамин А в DEFLAMAX допринася за поддържането на нормалното състояние на кожата.
+          </p>
         </div>
         <JarStill />
       </div>
-
-      <ul
-        aria-label="Доставка и плащане"
-        className="relative mx-auto grid max-w-360 grid-cols-2 gap-x-5 gap-y-4 border-t border-white/10 px-5 py-6 lg:grid-cols-4 lg:px-10"
-      >
-        {PROOF.map(({ icon: Icon, text, desktopOnly }) => (
-          <li
-            key={text}
-            className={cn(
-              "flex items-center gap-3 text-sm/snug text-bone lg:text-[15px]",
-              desktopOnly && "max-lg:hidden",
-            )}
-          >
-            <Icon aria-hidden className="size-5 shrink-0 text-gold" strokeWidth={1.5} />
-            {text}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

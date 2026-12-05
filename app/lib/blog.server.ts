@@ -1,5 +1,5 @@
 import { Marked, Renderer, type Tokens } from "marked";
-import type { ArticleCard, ArticleMeta } from "~/lib/blog";
+import { type ArticleCard, type ArticleMeta, TOPICS } from "~/lib/blog";
 import type { ProtocolKey } from "~/lib/protocols";
 
 const metaModules = import.meta.glob<ArticleMeta>("../content/blog/*.meta.json", { eager: true, import: "default" });
@@ -43,6 +43,7 @@ export const toCard = ({
   slug,
   title,
   excerpt,
+  topic: TOPICS[product],
   product,
   image,
   imageAlt,

@@ -1,10 +1,12 @@
+import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { CONTAINER } from "~/lib/layout";
 import { contact, paths } from "~/lib/paths";
 import { SectionHeading } from "./section-heading";
 
-const linkClass = "font-semibold text-brand underline underline-offset-4";
+const linkClass = "font-medium text-foreground underline underline-offset-4";
 
 // Delivery and returns follow the shop's policies in the Shopify admin; the warnings follow the product pages.
 const QUESTIONS: { question: string; answer: ReactNode }[] = [
@@ -65,24 +67,26 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
 
 export function FaqSection() {
   return (
-    <section
-      id="faq"
-      className="ivory scroll-mt-14 bg-background py-12 text-foreground min-[900px]:scroll-mt-16 min-[900px]:py-20"
-    >
-      <div className="mx-auto max-w-200 px-5">
-        <SectionHeading eyebrow="Въпроси" title="Често задавани въпроси" />
-        <div className="border-t">
+    <section id="faq" className="scroll-mt-16 bg-background py-14 text-foreground min-[900px]:py-20">
+      <div
+        className={cn(
+          CONTAINER,
+          "min-[900px]:grid min-[900px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] min-[900px]:items-start min-[900px]:gap-16",
+        )}
+      >
+        <SectionHeading title="Често задавани въпроси" className="min-[900px]:sticky min-[900px]:top-24" />
+        <div className="max-w-200 border-t">
           {QUESTIONS.map(({ question, answer }) => (
             // Native disclosure: opens and closes without JavaScript.
             <details key={question} className="group border-b">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
                 {question}
                 <ChevronDown
                   aria-hidden
-                  className="size-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180"
+                  className="size-5 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-open:rotate-180"
                 />
               </summary>
-              <p className="pb-6 text-base/relaxed text-muted-foreground">{answer}</p>
+              <p className="pb-6 text-[17px]/relaxed text-muted-foreground">{answer}</p>
             </details>
           ))}
         </div>

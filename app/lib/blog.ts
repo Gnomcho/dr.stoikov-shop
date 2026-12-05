@@ -30,13 +30,27 @@ export interface ArticleMeta {
   related: string[];
 }
 
-/** What an article card needs, as loaders send it to the browser. */
+/** The byline on every article; its link explains how the articles are written and checked. */
+export const AUTHOR = "Екипът на STOYKOVMED";
+
+/** An image hosted by Shopify, such as an article's from the admin. */
+export interface RemoteImage {
+  url: string;
+  width?: number | null;
+  height?: number | null;
+}
+
+/** What an article card needs, as loaders send it to the browser: a repo article, or one published in Shopify. */
 export interface ArticleCard {
   slug: string;
   title: string;
   excerpt: string;
-  product: ProtocolKey;
-  image: string;
+  /** The label above the title: the repo article's shelf, or the Shopify article's first tag. */
+  topic: string;
+  /** The repo article's product, which picks its shelf. */
+  product?: ProtocolKey;
+  /** A repo image's basename in `app/assets/images/blog/`, or a Shopify image. */
+  image: string | RemoteImage | null;
   imageAlt: string;
   datePublished: string;
   minutes: number;

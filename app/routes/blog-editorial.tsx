@@ -1,5 +1,6 @@
+import { cn } from "cn";
 import { Link } from "react-router";
-import { Eyebrow } from "~/components/home/eyebrow";
+import { CONTAINER } from "~/lib/layout";
 import { pageTitle } from "~/lib/meta";
 import { organizationJsonLd, SHARED_SOCIAL_META } from "~/lib/organization";
 import { contact, paths } from "~/lib/paths";
@@ -48,7 +49,7 @@ const SECTIONS = [
   {
     title: "Кой ги пише",
     body: [
-      "Статиите се пишат от редакционния екип на STOYKOVMED, марката за хранителни добавки на „Стойковмед“ ЕООД, основана от пластичния хирург д-р Мартин Стойков.",
+      "Статиите се пишат от редакционния екип на STOYKOVMED, марката за хранителни добавки на „Стойковмед“ ЕООД, основана от д-р Мартин Стойков.",
       "Когато статия е прегледана от лекар, името му и датата на прегледа се показват под заглавието ѝ.",
     ],
   },
@@ -82,8 +83,8 @@ const SECTIONS = [
 
 export default function BlogEditorial() {
   return (
-    <div className="ivory bg-background text-foreground">
-      <div className="mx-auto max-w-200 px-5 py-12 min-[900px]:py-20">
+    <div className="bg-background text-foreground">
+      <div className={cn(CONTAINER, "py-12 min-[900px]:py-20")}>
         <nav aria-label="Навигационна пътека" className="mb-8 text-sm text-muted-foreground">
           <ol className="flex flex-wrap gap-x-2">
             <li>
@@ -103,11 +104,12 @@ export default function BlogEditorial() {
             </li>
           </ol>
         </nav>
-        <Eyebrow>Блог</Eyebrow>
-        <h1 className="text-[clamp(38px,5vw,60px)] leading-[1.04] tracking-[-0.01em]">{TITLE}</h1>
-        <p className="mt-5 text-[17px]/relaxed text-muted-foreground min-[900px]:text-lg/relaxed">{DESCRIPTION}</p>
+        <h1 className="max-w-200 text-[clamp(38px,5vw,60px)] leading-[1.04] tracking-[-0.01em]">{TITLE}</h1>
+        <p className="mt-5 max-w-170 text-[17px]/relaxed text-muted-foreground min-[900px]:text-lg/relaxed">
+          {DESCRIPTION}
+        </p>
 
-        <div className="article-body mt-10">
+        <div className="article-body mt-10 max-w-170">
           {SECTIONS.map(({ title, body }) => (
             <section key={title}>
               <h2>{title}</h2>

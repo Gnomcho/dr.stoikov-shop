@@ -6,8 +6,8 @@ import { FaqSection } from "./faq-section";
 import { FormulaSection } from "./formula-section";
 import { FounderSection } from "./founder-section";
 import { HeroSection } from "./hero-section";
+import { PackageBand } from "./package-band";
 import { ProtocolsSection, toProtocolCards } from "./protocols-section";
-import { RoutineSection } from "./routine-section";
 
 const meta = {
   title: "Home/Sections",
@@ -18,6 +18,21 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const protocols = toProtocolCards(homeProtocols);
+
+/** The rendered distance in px from the end of the first text node `before` to the first `after` in the last one. */
+function renderedGap(element: HTMLElement, before: string, after: string) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  const [first, last] = [nodes[0], nodes.at(-1)!];
+  const range = document.createRange();
+  range.setStart(first, first.data.indexOf(before) + before.length - 1);
+  range.setEnd(first, first.data.indexOf(before) + before.length);
+  const end = range.getBoundingClientRect().right;
+  range.setStart(last, last.data.indexOf(after));
+  range.setEnd(last, last.data.indexOf(after) + after.length);
+  return range.getBoundingClientRect().left - end;
+}
 
 export const Hero: Story = { render: () => <HeroSection /> };
 
@@ -30,15 +45,21 @@ export const Protocols: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      "DEFLAMAX",
-      "SKIN PROTOCOL",
-      "BURN",
+      "Тяло",
+      "Кожа",
+      "Дълголетие",
     ]);
-    await expect(canvas.getByRole("button", { name: "Добавете DEFLAMAX в количката" })).toBeEnabled();
-    await expect(canvas.getByRole("link", { name: "Вижте BURN" })).toHaveAttribute(
+    const add = canvas.getByRole("button", { name: "Добавете DEFLAMAX в количката" });
+    await expect(add).toBeEnabled();
+    // A visible space between „Добавете“ and „в количката“: as loose text in the flex button, the second part lost it.
+    await expect(renderedGap(add, "Добавете", "в")).toBeGreaterThan(2);
+    await expect(canvas.getByRole("link", { name: "Тяло: BURN" })).toHaveAttribute(
       "href",
       "/products/burn-by-dr-stoykov",
     );
+    // „Дълголетие“ is only a label: the B2 claim travels with it. The package stays off until its intake is decided.
+    await expect(canvas.getByText("Витамин B2 допринася за защитата на клетките от оксидативен стрес.*")).toBeVisible();
+    await expect(canvas.queryByRole("heading", { name: "Цялостен пакет" })).not.toBeInTheDocument();
     // Prices in the Bulgarian format, and the authorised claim beside DEFLAMAX.
     // Rendered twice: beside the jar on phones and above the buttons on wider screens.
     await expect(canvas.getAllByText("56,99 €").some((price) => price.checkVisibility())).toBe(true);
@@ -73,5 +94,25 @@ export const ProtocolSoldOut: Story = {
 
 export const Founder: Story = { render: () => <FounderSection /> };
 export const Formula: Story = { render: () => <FormulaSection /> };
-export const Routine: Story = { render: () => <RoutineSection /> };
 export const Faq: Story = { render: () => <FaqSection /> };
+
+/**
+ * „Цялостен пакет“, off the live site until д-р Стойков decides how the two astaxanthin products are taken
+ * (`PACKAGE_PUBLISHED`). Here it can be reviewed: the sum of the three prices, no saving, the same-day rule.
+ */
+export const Package: Story = {
+  render: () => (
+    <StoreProviders>
+      <div className="mx-auto max-w-300 p-5">
+        <PackageBand cards={protocols} />
+      </div>
+    </StoreProviders>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { level: 3, name: "Цялостен пакет" })).toBeVisible();
+    await expect(canvas.getByText("116,97 €")).toBeVisible();
+    await expect(canvas.getByText(/DEFLAMAX и SKIN PROTOCOL съдържат астаксантин/)).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Добавете трите в количката" })).toBeEnabled();
+  },
+};

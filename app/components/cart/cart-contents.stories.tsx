@@ -35,14 +35,14 @@ export const WithItems: Story = {
   decorators: [withStore(filledCart)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("link", { name: /flamax/ })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: "DEFLAMAX" })).toHaveAttribute(
       "href",
       "/products/deflamax-by-dr-stoykov",
     );
     await expect(canvas.getByRole("textbox", { name: /^Количество на/ })).toHaveValue("2");
     await expect(canvas.getAllByText("113,98 €")).toHaveLength(2);
     await expect(canvas.queryByText("Default Title")).not.toBeInTheDocument();
-    await expect(canvas.getByRole("link", { name: "Поръчай" })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: "Завършете поръчката" })).toHaveAttribute(
       "href",
       expect.stringContaining("/checkout"),
     );

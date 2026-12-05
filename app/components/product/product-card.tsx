@@ -1,6 +1,6 @@
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
+import { cn } from "cn";
 import { Link } from "react-router";
-import { Badge } from "~/components/ui/badge";
 import { isOnSale } from "~/lib/format";
 import { resizedImage } from "~/lib/images";
 import { Price } from "./price";
@@ -28,6 +28,12 @@ export const PRODUCT_CARD_FRAGMENT = gql(`
         currencyCode
       }
     }
+    variants(first: 2) {
+      nodes {
+        id
+        availableForSale
+      }
+    }
   }
 `);
 
@@ -39,23 +45,27 @@ const PRODUCT_CARD_SHAPE_QUERY = gql(`query ProductCardShape { products(first: 1
 
 export type ProductCardData = StorefrontApi.ResultOf<typeof PRODUCT_CARD_SHAPE_QUERY>["products"]["nodes"][number];
 
+/**
+ * A product other than the three protocols, in the same system as their cards: the image on an ivory tile, its
+ * status, the name as the card's one link, and the price.
+ */
 export function ProductCard({ product }: { product: ProductCardData }) {
   const [image, hoverImage] = product.images.nodes;
   const price = product.priceRange.minVariantPrice;
   const compareAtPrice = product.compareAtPriceRange.minVariantPrice;
+  const status = !product.availableForSale ? "Изчерпано" : isOnSale(price, compareAtPrice) ? "Разпродажба" : null;
+  const zoom =
+    "transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.02]";
 
   return (
-    <Link
-      to={`/products/${product.handle}`}
-      className="group flex h-full flex-col rounded-[4px] border border-transparent bg-[#111] p-3.75 text-white transition duration-300 hover:-translate-y-1.25 hover:border-[#333] hover:shadow-[0_10px_30px_rgb(0_0_0/0.05)]"
-    >
-      <div className="relative mb-5 aspect-5/6 overflow-hidden bg-[#f9f9f9]">
+    <article className="group relative flex h-full flex-col">
+      <div className="relative aspect-4/5 overflow-hidden bg-ivory-deep">
         {image && (
           <img
             src={resizedImage(image.url, 600)}
-            alt={image.altText ?? product.title}
+            alt=""
             loading="lazy"
-            className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className={cn("absolute inset-0 size-full object-cover", zoom)}
           />
         )}
         {hoverImage && (
@@ -63,28 +73,23 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             src={resizedImage(hoverImage.url, 600)}
             alt=""
             loading="lazy"
-            className="absolute inset-0 size-full object-cover opacity-0 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+            className={cn("absolute inset-0 size-full object-cover opacity-0 group-hover:opacity-100", zoom)}
           />
         )}
-        {!product.availableForSale ? (
-          <Badge className="absolute top-2.5 left-2.5 bg-[#333] tracking-[1px] text-white uppercase">Изчерпано</Badge>
-        ) : (
-          isOnSale(price, compareAtPrice) && (
-            <Badge className="absolute top-2.5 left-2.5 bg-gold tracking-[1px] text-black uppercase">Разпродажба</Badge>
-          )
-        )}
       </div>
-      <div className="flex flex-1 flex-col text-center">
-        <h2 className="mb-2.5 text-sm/snug font-medium tracking-[0.5px] uppercase">{product.title}</h2>
-        <Price
-          price={price}
-          compareAtPrice={compareAtPrice}
-          className="mb-4 justify-center font-sans text-sm text-[#ccc]"
-        />
-        <span className="mt-auto block border border-[#444] px-5 py-2.5 font-sans text-xs tracking-[1px] uppercase transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-black">
-          Виж продукта
-        </span>
+      <div className="pt-5">
+        {status && <p className="text-sm text-muted-foreground">{status}</p>}
+        <h2 className="mt-1 font-serif text-2xl/tight ">
+          {/* The name is the card's one link; it stretches over the whole card. */}
+          <Link
+            to={`/products/${product.handle}`}
+            className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+          >
+            {product.title}
+          </Link>
+        </h2>
+        <Price price={price} compareAtPrice={compareAtPrice} className="mt-2 text-xl font-medium" />
       </div>
-    </Link>
+    </article>
   );
 }

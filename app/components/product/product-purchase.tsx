@@ -12,8 +12,6 @@ type ProductData = Parameters<typeof canAddToCart>[0] & Parameters<typeof varian
 
 const MAX_QUANTITY = 99;
 
-const actionClass = "h-[50px] flex-1 font-serif text-sm font-semibold tracking-[2px] uppercase";
-
 export function variantUrl(
   product: { handle: string; options: { name: string }[] },
   selectedOptions: SelectedOption[],
@@ -53,7 +51,7 @@ function VariantOptions({ product }: { product: ProductData }) {
     <div className="mb-6 flex flex-col gap-4">
       {choices.map((option) => (
         <fieldset key={option.name}>
-          <legend className="mb-3 font-serif text-sm font-semibold tracking-[1.5px] uppercase">{option.name}</legend>
+          <legend className="mb-3 text-[15px] font-medium">{option.name}</legend>
           <div className="flex flex-wrap gap-2">
             {option.values.map((value) => {
               const registered = register("optionValue", {
@@ -136,7 +134,7 @@ export function ProductPurchase({ product }: { product: ProductData }) {
         <Price
           price={price}
           compareAtPrice={selectedVariant.compareAtPrice}
-          className="mb-8 font-serif text-2xl font-medium"
+          className="mb-6 text-2xl font-medium tabular-nums"
         />
       )}
 
@@ -144,13 +142,14 @@ export function ProductPurchase({ product }: { product: ProductData }) {
 
       <form {...formProps({ afterSubmit: () => setOpen(true) })}>
         <input type="hidden" {...register("merchandiseId", {})} />
-        <div className="mb-5 flex gap-5">
-          <div className="flex h-12.5 w-30 items-center border border-foreground">
+        {/* On the narrowest phones the button drops below the stepper rather than push the page sideways. */}
+        <div className="mb-3 flex flex-wrap gap-3">
+          <div className="flex h-12 w-34 items-center border border-ink">
             <button
               type="button"
-              aria-label="Намали количеството"
+              aria-label="Намалете количеството"
               onClick={() => setQuantity(clamp(quantity - 1))}
-              className="flex h-full w-9 shrink-0 items-center justify-center"
+              className="flex h-full w-11 shrink-0 items-center justify-center"
             >
               <Minus aria-hidden className="size-4" />
             </button>
@@ -165,9 +164,9 @@ export function ProductPurchase({ product }: { product: ProductData }) {
             />
             <button
               type="button"
-              aria-label="Увеличи количеството"
+              aria-label="Увеличете количеството"
               onClick={() => setQuantity(clamp(quantity + 1))}
-              className="flex h-full w-9 shrink-0 items-center justify-center"
+              className="flex h-full w-11 shrink-0 items-center justify-center"
             >
               <Plus aria-hidden className="size-4" />
             </button>
@@ -175,9 +174,9 @@ export function ProductPurchase({ product }: { product: ProductData }) {
           <button
             {...register("addToCart", {})}
             disabled={!canAdd || pending}
-            className={cn(buttonVariants(), actionClass, "border-foreground hover:bg-background hover:text-foreground")}
+            className={buttonVariants({ variant: "ink", size: "cta-sm", className: "min-w-48 flex-1 px-4" })}
           >
-            {canAdd ? "Добави в количката" : "Изчерпано"}
+            {canAdd ? "Добавете в количката" : "Изчерпано"}
           </button>
         </div>
       </form>
@@ -190,13 +189,9 @@ export function ProductPurchase({ product }: { product: ProductData }) {
           <input type="hidden" name="quantity" value={quantity} />
           <button
             type="submit"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              actionClass,
-              "flex w-full border-foreground hover:bg-foreground hover:text-background",
-            )}
+            className={buttonVariants({ variant: "ink-outline", size: "cta-sm", className: "w-full" })}
           >
-            Купи сега
+            Купете сега
           </button>
         </form>
       )}

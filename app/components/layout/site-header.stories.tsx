@@ -17,12 +17,11 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("link", { name: "Количка, празна" })).toHaveAttribute("href", "/cart");
-    // Products by name, and the home page's sections: nothing that leads to an empty page.
-    await expect(canvas.getByRole("link", { name: "SKIN PROTOCOL" })).toHaveAttribute(
-      "href",
-      "/products/skin-protocol-dr-stoykov",
-    );
-    await expect(canvas.getByRole("link", { name: "Въпроси" })).toHaveAttribute("href", "/#faq");
+    // The sections, and nothing that leads to an empty page: no coaching, and no science page until it's reviewed.
+    await expect(canvas.getByRole("link", { name: "Продукти" })).toHaveAttribute("href", "/collections/all");
+    await expect(canvas.getByRole("link", { name: "Преглед" })).toHaveAttribute("href", "/pregled");
+    await expect(canvas.getByRole("link", { name: "Д-р Стойков" })).toHaveAttribute("href", "/#founder");
+    await expect(canvas.queryByRole("link", { name: "Наука" })).not.toBeInTheDocument();
   },
 };
 
@@ -42,7 +41,7 @@ export const CartLinkOpensDrawer: Story = {
     await userEvent.click(link);
 
     const drawer = await screen.findByRole("dialog", { name: "Количка" });
-    await expect(within(drawer).getByRole("link", { name: /flamax/ })).toBeInTheDocument();
+    await expect(within(drawer).getByRole("link", { name: "DEFLAMAX" })).toBeInTheDocument();
   },
 };
 
@@ -52,7 +51,8 @@ export const MobileMenu: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Меню" }));
     const menu = await screen.findByRole("navigation", { name: "Мобилна навигация" });
-    await expect(within(menu).getByRole("link", { name: /BURN/ })).toHaveAttribute(
+    // The pillar, then its product, as one readable name.
+    await expect(within(menu).getByRole("link", { name: "Тяло BURN" })).toHaveAttribute(
       "href",
       "/products/burn-by-dr-stoykov",
     );

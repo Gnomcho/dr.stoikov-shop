@@ -1,21 +1,21 @@
 import { cn } from "cn";
 import type { ReactNode } from "react";
-import { Eyebrow } from "./eyebrow";
 
 interface SectionHeadingProps {
-  eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
-  align?: "center" | "left";
+  id?: string;
   className?: string;
 }
 
-export function SectionHeading({ eyebrow, title, intro, align = "center", className }: SectionHeadingProps) {
+/** A section's H2, on the page's left line. No label above it: the heading says what the section is. */
+export function SectionHeading({ title, intro, id, className }: SectionHeadingProps) {
   return (
-    <header className={cn("mb-10 min-[900px]:mb-14", align === "center" && "mx-auto max-w-170 text-center", className)}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="text-[clamp(34px,4.2vw,56px)] leading-[1.05] tracking-[-0.01em] text-balance">{title}</h2>
-      {intro && <p className="mt-5 text-[17px]/relaxed text-muted-foreground min-[900px]:text-lg/relaxed">{intro}</p>}
+    <header className={cn("mb-10 max-w-200 min-[900px]:mb-12", className)}>
+      <h2 id={id} className="text-[clamp(34px,4.2vw,56px)] leading-[1.05] tracking-[-0.01em] text-balance">
+        {title}
+      </h2>
+      {intro && <p className="mt-4 max-w-170 text-[17px]/relaxed text-muted-foreground">{intro}</p>}
     </header>
   );
 }

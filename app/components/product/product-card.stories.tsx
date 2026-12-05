@@ -31,7 +31,6 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("link")).toHaveAttribute("href", "/products/deflamax-by-dr-stoykov");
     await expect(canvas.getByText("56,99 €")).toBeVisible();
-    await expect(canvas.getByText("/ 111,46 лв.")).toBeVisible();
     await expect(canvas.queryByText("Разпродажба")).not.toBeInTheDocument();
   },
 };

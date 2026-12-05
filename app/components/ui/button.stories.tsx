@@ -42,8 +42,8 @@ export const VariantsOnLinks: Story = {
       borderColor: "rgb(197, 160, 89)",
     });
     await expect(canvas.getByRole("link", { name: "Поръчай Deflamax сега" })).toHaveStyle({
-      fontWeight: "600",
-      fontSize: "14px",
+      fontWeight: "500",
+      fontSize: "15px",
     });
   },
 };

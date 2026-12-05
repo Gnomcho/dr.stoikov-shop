@@ -22,9 +22,7 @@ export function CartDrawer() {
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent className="gap-0 data-[side=right]:w-[90%] *:data-[slot=sheet-close]:top-4 *:data-[slot=sheet-close]:text-white *:data-[slot=sheet-close]:focus-visible:outline-gold data-[side=right]:sm:max-w-100">
         <SheetHeader className="bg-black p-5">
-          <SheetTitle className="font-sans text-base font-semibold tracking-[0.12em] text-gold uppercase">
-            Количка
-          </SheetTitle>
+          <SheetTitle className="font-sans text-lg font-medium text-white">Количка</SheetTitle>
         </SheetHeader>
         <CartContents onNavigate={() => setOpen(false)} />
       </SheetContent>

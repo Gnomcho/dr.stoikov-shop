@@ -17,7 +17,7 @@ export const organizationJsonLd = (origin: string) => ({
     addressLocality: "Плевен",
     addressCountry: "BG",
   },
-  founder: { "@type": "Person", name: "д-р Мартин Стойков", jobTitle: "Пластичен хирург" },
+  founder: { "@type": "Person", name: "д-р Мартин Стойков", jobTitle: "Лекар" },
 });
 
 /** Open Graph and Twitter tags every page shares. */

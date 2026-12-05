@@ -5,6 +5,7 @@ import { type CartData, useCart, useCartForm } from "~/lib/cart";
 import { formatMoney } from "~/lib/format";
 import { resizedImage } from "~/lib/images";
 import { FREE_SHIPPING_THRESHOLD, paths } from "~/lib/paths";
+import { protocolByHandle } from "~/lib/protocols";
 
 type CartLine = CartData["lines"]["nodes"][number];
 
@@ -26,7 +27,9 @@ function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?: () =>
   const lineError = useCart((state) => state.errors.lines.get(line.id))?.userErrors[0];
   const { merchandise } = line;
   const product = merchandise?.product;
-  const title = product?.title ?? merchandise?.title ?? "Продукт";
+  // The protocols go by their own names, not the Shopify titles („Dеflamax by Dr. Stoykov“).
+  const protocol = product?.handle ? protocolByHandle(product.handle) : undefined;
+  const title = protocol?.name ?? product?.title ?? merchandise?.title ?? "Продукт";
   const options = merchandise?.selectedOptions
     ?.filter(({ value }) => value !== "Default Title")
     .map(({ value }) => value)
@@ -34,16 +37,31 @@ function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?: () =>
 
   return (
     <li className="mb-5 flex gap-4 border-b pb-5" aria-busy={isPending || undefined}>
-      {merchandise?.image && (
-        <img src={resizedImage(merchandise.image.url, 180)} alt="" className="size-22.5 rounded-[4px] object-cover" />
+      {protocol ? (
+        <span className="flex size-22 shrink-0 items-end justify-center bg-ivory-deep pt-2">
+          <protocol.Jar alt="" sizes="44px" className="h-18 w-auto" />
+        </span>
+      ) : (
+        merchandise?.image && (
+          <img src={resizedImage(merchandise.image.url, 180)} alt="" className="size-22 object-cover" />
+        )
       )}
       <div className="min-w-0 flex-1">
         {product?.handle ? (
-          <Link to={`/products/${product.handle}`} onClick={onNavigate} className="mb-1 block text-sm font-bold">
+          <Link
+            to={`/products/${product.handle}`}
+            onClick={onNavigate}
+            className="mb-1 block text-base font-medium tracking-[0.03em] underline-offset-4 hover:underline"
+          >
             {title}
           </Link>
         ) : (
-          <p className="mb-1 text-sm font-bold">{title}</p>
+          <p className="mb-1 text-base font-medium">{title}</p>
+        )}
+        {protocol && (
+          <p className="mb-2 text-[13px] text-muted-foreground">
+            {protocol.pillar}, {protocol.supply}
+          </p>
         )}
         {options && <p className="mb-2 text-[13px] text-muted-foreground">{options}</p>}
         <form {...formProps()} className="mt-2">
@@ -55,7 +73,7 @@ function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?: () =>
               <button
                 type="submit"
                 {...register("decrease")}
-                aria-label={`Намали количеството на ${title}`}
+                aria-label={`Намалете количеството на ${title}`}
                 className="flex size-11 items-center justify-center bg-muted disabled:opacity-50"
               >
                 <Minus aria-hidden className="size-3.5" />
@@ -68,20 +86,20 @@ function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?: () =>
               <button
                 type="submit"
                 {...register("increase")}
-                aria-label={`Увеличи количеството на ${title}`}
+                aria-label={`Увеличете количеството на ${title}`}
                 className="flex size-11 items-center justify-center bg-muted disabled:opacity-50"
               >
                 <Plus aria-hidden className="size-3.5" />
               </button>
             </div>
-            <span className="text-sm font-bold">{formatMoney(line.cost.totalAmount)}</span>
+            <span className="text-base font-medium tabular-nums">{formatMoney(line.cost.totalAmount)}</span>
           </div>
           <button
             type="submit"
             {...register("remove")}
             className="mt-2 text-[13px] text-muted-foreground underline disabled:opacity-50"
           >
-            Премахни
+            Премахнете
           </button>
         </form>
         {lineError && (
@@ -123,7 +141,7 @@ export function CartContents({ onNavigate }: { onNavigate?: () => void }) {
         ) : (
           <p>Количката е празна.</p>
         )}
-        <Link to={paths.catalog} onClick={onNavigate} className={buttonVariants({ variant: "cta", size: "cta-sm" })}>
+        <Link to={paths.catalog} onClick={onNavigate} className={buttonVariants({ variant: "ink", size: "cta-sm" })}>
           Към продуктите
         </Link>
       </div>
@@ -143,7 +161,7 @@ export function CartContents({ onNavigate }: { onNavigate?: () => void }) {
             Количката не беше обновена. Опитайте отново.
           </p>
         )}
-        <p className="mb-3 flex justify-between text-base font-bold">
+        <p className="mb-3 flex justify-between text-lg font-medium tabular-nums">
           <span>Общо:</span>
           <span>{formatMoney(cart.cost.totalAmount)}</span>
         </p>
@@ -151,9 +169,9 @@ export function CartContents({ onNavigate }: { onNavigate?: () => void }) {
         {cart.checkoutUrl && (
           <a
             href={cart.checkoutUrl}
-            className={buttonVariants({ variant: "cta", size: "cta-sm", className: "w-full" })}
+            className={buttonVariants({ variant: "ink", size: "cta-sm", className: "w-full" })}
           >
-            Поръчай
+            Завършете поръчката
           </a>
         )}
       </div>

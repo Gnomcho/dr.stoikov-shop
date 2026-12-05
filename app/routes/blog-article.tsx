@@ -1,36 +1,115 @@
+import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router";
 import { ArticleCard } from "~/components/blog/article-card";
+import { ShopifyArticle } from "~/components/blog/shopify-article";
 import { buttonVariants } from "~/components/ui/button";
-import { articleImage, formatDate, TOPICS } from "~/lib/blog";
-import { articleBySlug, promotesProduct, renderArticle, toCard } from "~/lib/blog.server";
+import { articleImage, AUTHOR, formatDate, TOPICS } from "~/lib/blog";
+import { articleBySlug, ARTICLES, promotesProduct, renderArticle, toCard } from "~/lib/blog.server";
+import { resizedImage } from "~/lib/images";
+import { CONTAINER } from "~/lib/layout";
 import { pageTitle } from "~/lib/meta";
 import { organizationJsonLd, SHARED_SOCIAL_META } from "~/lib/organization";
 import { paths } from "~/lib/paths";
 import { type ProtocolKey, PROTOCOLS } from "~/lib/protocols";
+import { articleSegments, latestShopifyArticles, shopifyArticle, toShopifyCard } from "~/lib/shopify-blog.server";
+import { storefrontClientContext } from "~/lib/storefront";
 import type { Route } from "./+types/blog-article";
 
-const AUTHOR = "Екипът на STOYKOVMED";
-
-export function loader({ params, request }: Route.LoaderArgs) {
+export async function loader({ params, request, context }: Route.LoaderArgs) {
+  const origin = new URL(request.url).origin;
   const article = articleBySlug(params.slug);
-  if (!article) throw new Response("Not Found", { status: 404 });
+
+  if (!article) {
+    // Not in the repo, so maybe published in the Shopify admin. A repo article wins if both use the same slug.
+    const storefront = context.get(storefrontClientContext);
+    const [published, latest] = await Promise.all([
+      shopifyArticle(storefront, params.slug),
+      latestShopifyArticles(storefront),
+    ]);
+    if (!published) throw new Response("Not Found", { status: 404 });
+    return {
+      kind: "shopify" as const,
+      article: toShopifyCard(published),
+      seo: { title: published.seo?.title, description: published.seo?.description },
+      segments: articleSegments(published.contentHtml),
+      // The newest other articles, then the repo's.
+      related: [
+        ...latest.filter(({ handle }) => handle !== published.handle).map(toShopifyCard),
+        ...ARTICLES.map(toCard),
+      ].slice(0, 3),
+      origin,
+    };
+  }
 
   const related = article.related.flatMap((slug) => {
     const relatedArticle = articleBySlug(slug);
     return relatedArticle ? [toCard(relatedArticle)] : [];
   });
   return {
+    kind: "repo" as const,
     article,
     ...renderArticle(article.slug),
     related,
     promotesProduct: promotesProduct(article.product),
-    origin: new URL(request.url).origin,
+    origin,
   };
+}
+
+const breadcrumbJsonLd = (origin: string, title: string, url: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Начало", item: `${origin}/` },
+    { "@type": "ListItem", position: 2, name: "Блог", item: `${origin}${paths.blog}` },
+    { "@type": "ListItem", position: 3, name: title, item: url },
+  ],
+});
+
+/** An article from the Shopify admin: its SEO fields if the author filled them in, else its title and excerpt. */
+function shopifyArticleMeta(data: Extract<Route.ComponentProps["loaderData"], { kind: "shopify" }>) {
+  const { article, seo, origin } = data;
+  const url = `${origin}${paths.article(article.slug)}`;
+  const description = seo.description || article.excerpt;
+  const image = article.image && typeof article.image === "object" ? resizedImage(article.image.url, 1200) : undefined;
+
+  return [
+    { title: pageTitle(seo.title || article.title) },
+    { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: url },
+    { property: "og:type", content: "article" },
+    { property: "og:title", content: article.title },
+    { property: "og:description", content: description },
+    { property: "og:locale", content: "bg_BG" },
+    ...SHARED_SOCIAL_META,
+    ...(image ? [{ property: "og:image", content: image }] : []),
+    { property: "article:published_time", content: article.datePublished },
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationJsonLd(origin),
+          {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            headline: article.title,
+            description,
+            ...(image ? { image } : {}),
+            datePublished: article.datePublished,
+            inLanguage: "bg",
+            mainEntityOfPage: url,
+            author: { "@id": `${origin}/#organization` },
+            publisher: { "@id": `${origin}/#organization` },
+          },
+          breadcrumbJsonLd(origin, article.title, url),
+        ],
+      },
+    },
+  ];
 }
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data) return [{ title: pageTitle() }];
+  if (data.kind === "shopify") return shopifyArticleMeta(data);
   const { article, origin } = data;
   const url = `${origin}${paths.article(article.slug)}`;
   const imageSrc = articleImage(article.image)?.image.fallback.src;
@@ -68,14 +147,7 @@ export function meta({ data }: Route.MetaArgs) {
             publisher: { "@id": `${origin}/#organization` },
             citation: article.sources.map(({ url: sourceUrl }) => sourceUrl),
           },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Начало", item: `${origin}/` },
-              { "@type": "ListItem", position: 2, name: "Блог", item: `${origin}${paths.blog}` },
-              { "@type": "ListItem", position: 3, name: article.title, item: url },
-            ],
-          },
+          breadcrumbJsonLd(origin, article.title, url),
         ],
       },
     },
@@ -89,21 +161,22 @@ function ProductNote({ productKey }: { productKey: ProtocolKey }) {
   const { handle, name, descriptor, ingredients, dose, supply, claim, cautions, Jar } = protocol;
 
   return (
+    // On phones the jar sits beside the name only and the rest runs the full width below, as on the product cards.
     <aside
       aria-label={`Продукт: ${name}`}
-      className="my-12 grid grid-cols-[5.5rem_1fr] gap-5 border bg-card p-5 sm:grid-cols-[7rem_1fr] sm:p-6"
+      className="my-12 grid grid-cols-[5rem_minmax(0,1fr)] gap-x-5 border bg-card p-5 sm:grid-cols-[7rem_minmax(0,1fr)] sm:p-6"
     >
-      <div className="flex items-end justify-center bg-ivory-deep pt-3">
+      <div className="flex items-end justify-center bg-ivory-deep pt-3 sm:row-span-2">
         <Jar alt="" sizes="70px" className="h-24 w-auto sm:h-28" />
       </div>
-      <div>
-        <p className="text-[13px] font-semibold tracking-[0.12em] text-brand uppercase">
-          Хранителна добавка · {supply}
-        </p>
-        <p className="mt-1 font-serif text-2xl/tight font-semibold">{name}</p>
+      <div className="self-center sm:self-start">
+        <p className="text-sm text-muted-foreground">Хранителна добавка, {supply}</p>
+        <p className="mt-1 font-serif text-2xl/tight font-medium tracking-[0.03em] sm:text-[28px]/tight">{name}</p>
         <p className="mt-1 text-[15px] text-muted-foreground">{descriptor}</p>
-        <p className="mt-3 text-[15px]/relaxed">
-          <span className="font-semibold">Съставки:</span> {ingredients}. <span className="font-semibold">Прием:</span>{" "}
+      </div>
+      <div className="col-span-2 mt-4 sm:col-span-1 sm:col-start-2 sm:mt-0">
+        <p className="text-[15px]/relaxed sm:mt-3">
+          <span className="font-medium">Съставки:</span> {ingredients}. <span className="font-medium">Прием:</span>{" "}
           {dose}.
         </p>
         {claim && <p className="mt-2 text-sm/relaxed text-muted-foreground">{claim}*</p>}
@@ -139,13 +212,16 @@ function TableOfContents({ toc }: { toc: { id: string; text: string }[] }) {
 }
 
 export default function BlogArticle({ loaderData }: Route.ComponentProps) {
+  if (loaderData.kind === "shopify") {
+    return <ShopifyArticle article={loaderData.article} segments={loaderData.segments} related={loaderData.related} />;
+  }
   const { article, html, toc, minutes, related, promotesProduct } = loaderData;
   const hero = articleImage(article.image);
   const Hero = hero?.default;
 
   return (
-    <article className="ivory bg-background text-foreground">
-      <header className="mx-auto max-w-300 px-5 pt-8 min-[900px]:pt-12">
+    <article className="bg-background text-foreground">
+      <header className={cn(CONTAINER, "pt-8 min-[900px]:pt-12")}>
         <nav aria-label="Навигационна пътека" className="mb-8 text-sm text-muted-foreground">
           <ol className="flex flex-wrap gap-x-2">
             <li>
@@ -158,17 +234,10 @@ export default function BlogArticle({ loaderData }: Route.ComponentProps) {
               <Link to={paths.blog} className="hover:text-brand">
                 Блог
               </Link>
-              <span aria-hidden> /</span>
-            </li>
-            <li aria-current="page" className="text-foreground">
-              {article.title}
             </li>
           </ol>
         </nav>
         <div className="max-w-200">
-          <p className="mb-4 text-[13px] font-semibold tracking-[0.14em] text-brand uppercase">
-            {TOPICS[article.product]}
-          </p>
           <h1 className="text-[clamp(34px,4.6vw,58px)] leading-[1.04] tracking-[-0.01em] text-balance">
             {article.title}
           </h1>
@@ -178,12 +247,13 @@ export default function BlogArticle({ loaderData }: Route.ComponentProps) {
           <p className="mt-6 text-sm text-muted-foreground">
             <Link to={paths.editorial} className="underline underline-offset-2 hover:text-brand">
               {AUTHOR}
-            </Link>{" "}
-            · <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time> · {minutes} мин четене
+            </Link>
+            , <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
+            <br />
+            {TOPICS[article.product]}, {minutes} мин четене
             {article.dateModified && (
               <>
-                <br />
-                Последна проверка: <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
+                , последна проверка: <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
               </>
             )}
           </p>
@@ -199,19 +269,19 @@ export default function BlogArticle({ loaderData }: Route.ComponentProps) {
         )}
       </header>
 
-      <div className="mx-auto grid max-w-300 gap-10 px-5 py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-16">
+      <div className={cn(CONTAINER, "grid gap-10 py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-16")}>
         {toc.length > 0 && (
           <nav aria-label="Съдържание" className="lg:sticky lg:top-24 lg:self-start">
             {/* Closed on phones, so the article starts on the first screen; always open beside it on desktop. */}
             <details className="group border-y py-3 lg:hidden">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[13px] font-semibold tracking-[0.14em] text-brand uppercase [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[15px] font-medium [&::-webkit-details-marker]:hidden">
                 Съдържание
                 <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
               </summary>
               <TableOfContents toc={toc} />
             </details>
             <div className="max-lg:hidden">
-              <p className="mb-2 text-[13px] font-semibold tracking-[0.14em] text-brand uppercase">Съдържание</p>
+              <p className="mb-2 text-[15px] font-medium">Съдържание</p>
               <TableOfContents toc={toc} />
             </div>
           </nav>
@@ -231,11 +301,11 @@ export default function BlogArticle({ loaderData }: Route.ComponentProps) {
               <div className="border-t">
                 {article.faq.map(({ question, answer }) => (
                   <details key={question} className="group border-b">
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
                       {question}
                       <ChevronDown
                         aria-hidden
-                        className="size-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180"
+                        className="size-5 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-open:rotate-180"
                       />
                     </summary>
                     <p className="pb-5 text-base/relaxed text-muted-foreground">{answer}</p>
@@ -278,7 +348,7 @@ export default function BlogArticle({ loaderData }: Route.ComponentProps) {
 
       {related.length > 0 && (
         <section aria-labelledby="related" className="border-t bg-ivory-deep">
-          <div className="mx-auto max-w-300 px-5 py-12 min-[900px]:py-16">
+          <div className={cn(CONTAINER, "py-12 min-[900px]:py-16")}>
             <h2 id="related" className="mb-8 text-[clamp(28px,3vw,38px)] leading-tight">
               Прочетете още
             </h2>

@@ -7,10 +7,17 @@ export default [
     route("collections", "routes/collections.tsx"),
     route("collections/:handle", "routes/collection.tsx"),
     route("products/:handle", "routes/product.tsx"),
+    route("pregled", "routes/pregled.tsx"),
+    route("nauka", "routes/nauka.tsx"),
+    // Short links for clips, one per pillar (official transliteration).
+    ...["tyalo", "kozha", "dalgoletie"].map((anchor) =>
+      route(anchor, "routes/pillar-redirect.tsx", { id: `pillar-${anchor}` }),
+    ),
     route("blog", "routes/blog-index.tsx"),
     route("blog/kak-pishem", "routes/blog-editorial.tsx"),
     route("blog/:slug", "routes/blog-article.tsx"),
     route("blogs/:handle", "routes/blog.tsx"),
+    route("blogs/:handle/:article", "routes/blog-article-redirect.tsx"),
     route("pages/:handle", "routes/page.tsx"),
     route("policies/:handle", "routes/policy.tsx"),
     route("cart", "routes/cart.tsx"),

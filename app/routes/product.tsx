@@ -1,10 +1,10 @@
 import { AnalyticsEvent, getSelectedProductOptions, gql } from "@shopify/hydrogen";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { ArticleCard } from "~/components/blog/article-card";
 import { ProductGallery } from "~/components/product/product-gallery";
 import { ProductInfoTabs } from "~/components/product/product-info-tabs";
 import { ProductPurchase, variantUrl } from "~/components/product/product-purchase";
+import { ProtocolProduct } from "~/components/product/protocol-product";
 import { cardsForProduct } from "~/lib/blog.server";
 import { pageTitle } from "~/lib/meta";
 import { ProductProvider } from "~/lib/product";
@@ -124,7 +124,7 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
   if (protocol) {
     return {
       product: { ...data.product, description: "", descriptionHtml: "" },
-      articles: cardsForProduct(protocol.key),
+      articles: cardsForProduct(protocol.key).slice(0, 3),
     };
   }
   return { product: data.product, articles: [] };
@@ -196,6 +196,7 @@ function ProductViewedTracker({ product }: { product: ProductData }) {
 
 export default function Product({ loaderData }: Route.ComponentProps) {
   const { product } = loaderData;
+  const protocol = protocolByHandle(product.handle);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -220,32 +221,20 @@ export default function Product({ loaderData }: Route.ComponentProps) {
       }}
     >
       <ProductViewedTracker product={product} />
-      <div className="font-sans">
-        <div className="mx-auto grid max-w-300 items-start gap-8 px-5 py-15 md:grid-cols-[1.2fr_0.8fr] md:gap-15">
-          <ProductGallery images={product.images.nodes} />
-          <div className="pt-2.5">
-            <h1 className="mb-5 text-[28px] leading-[1.1] font-bold tracking-[1px] uppercase md:text-[40px]">
-              {product.title}
-            </h1>
-            <ProductPurchase product={product} />
-          </div>
-        </div>
-        <ProductInfoTabs descriptionHtml={product.descriptionHtml} protocol={protocolByHandle(product.handle)} />
-        {loaderData.articles.length > 0 && (
-          <section aria-labelledby="product-articles" className="border-t bg-muted">
-            <div className="mx-auto max-w-200 px-5 py-12">
-              <h2 id="product-articles" className="mb-6 text-[clamp(26px,3vw,34px)] leading-tight">
-                За съставките в блога
-              </h2>
-              <div className="flex flex-col gap-6">
-                {loaderData.articles.map((card) => (
-                  <ArticleCard key={card.slug} card={card} layout="row" />
-                ))}
-              </div>
+      {protocol ? (
+        <ProtocolProduct product={product} protocol={protocol} articles={loaderData.articles} />
+      ) : (
+        <div className="font-sans">
+          <div className="mx-auto grid max-w-300 items-start gap-8 px-5 py-15 md:grid-cols-[1.2fr_0.8fr] md:gap-15">
+            <ProductGallery images={product.images.nodes} />
+            <div className="pt-2.5">
+              <h1 className="mb-5 text-[clamp(36px,4vw,56px)] leading-[1.05] font-medium">{product.title}</h1>
+              <ProductPurchase product={product} />
             </div>
-          </section>
-        )}
-      </div>
+          </div>
+          <ProductInfoTabs descriptionHtml={product.descriptionHtml} />
+        </div>
+      )}
     </ProductProvider>
   );
 }
